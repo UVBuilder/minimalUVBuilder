@@ -1,7 +1,8 @@
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/design/logo/UVBuilderLogo-dark.png">
-    <img src="docs/design/logo/UVBuilderLogo-dark.png" alt="UV Builder logo" width="200" align="middle">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/design/logo/UVBuilderLogo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/design/logo/UVBuilderLogo-light.svg">
+    <img src="docs/design/logo/UVBuilderLogo-light.svg" alt="UV Builder logo" width="200" align="middle">
   </picture>
   Minimal UV Builder
 </h1>

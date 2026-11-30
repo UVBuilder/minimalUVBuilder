@@ -1,6 +1,6 @@
 % UV Builder logo -- standalone TikZ building blocks.
 % Compile with: pdflatex UVBuilderLogo.tex  (one page per tikzpicture)
-\documentclass[tikz,border=24pt]{standalone}
+\documentclass[crop,tikz,convert={outext=.svg,command=\unexpanded{pdf2svg \infile\space\outfile}},multi=false]{standalone}
 \usepackage[T1]{fontenc}
 \usepackage{tgpagella} % Palatino (TeX Gyre Pagella), scalable, for the logo text
 \usepackage{mathrsfs}  % \mathscr: curly script L for the Lagrangians
@@ -193,7 +193,7 @@
 % curly Ls (Lagrangians) under the photon, between the two lower legs
 \def\lagCount{3}
 \def\lagSize{0.9}        % font size, in box sizes
-\def\lagSpacing{1.3}     % distance between neighbouring Ls, in box sizes
+\def\lagSpacing{1.6}     % distance between neighbouring Ls, in box sizes
 \def\lagDrop{0.17}       % how far below the photon line, in diagram widths
 \def\lagDip{0.3}         % extra drop of the middle L(s), in box sizes (they sit on an arc)
 \def\lagColor{black}
@@ -372,7 +372,7 @@
       at ({\trolleyX+(\k-(\lagCount+1)/2)*\lagSpacing*\s},
           {\fdY-\lagDrop*\loadW
            -\lagDip*\s*(1-((\k-(\lagCount+1)/2)/max((\lagCount-1)/2,0.5))^2)})
-      {$\mathscr{L}$};
+      {$\mathscr{L}_{\csname @alph\endcsname{\k}}$};
 \end{tikzpicture}
 
 \end{document}
