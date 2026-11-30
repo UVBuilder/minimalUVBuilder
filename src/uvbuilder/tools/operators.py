@@ -274,8 +274,12 @@ class Operator:
 
     @property
     def is_hermitian(self) -> bool:
-        '''O^dagger = O: conjugating every field maps the singlet expansion onto itself.'''
+        '''O^dagger = O: conjugating every field maps the singlet expansion onto itself.
+        Never for fermions, nor for a pseudo-real multiplet (self-conjugate with
+        half-integer isospin), which has no conjugation (see is_scalar_mass_term).'''
         if any(isinstance(m.rep.spin, (WeylSpinor, DiracSpinor)) for m in self.multiplets):
+            return False
+        if any(m.selfConjugate and m.isospin.dim % 2 == 0 for m in self.multiplets):
             return False
         conj = self._conjugated(self.singlets)
         return (conj.keys() == self.singlets.keys()
@@ -336,9 +340,12 @@ class Operator:
                                     if sp.Symbol(old) in self.parameter.free_symbols})
 
     def fr_term(self, tracker=None) -> str:
-        '''Multiplet-level FeynRules term::
+        '''Multiplet-level FeynRules term, as written in the .fr::
 
             <param> <SU3CG[...]> <SU2CG[...]> <multiplet symbols with indices>
+
+        with param halved for a hermitian operator (the .fr adds the hermitian conjugate
+        of each piece of the Lagrangian, and O + HC[O] = 2 O).
 
         The SU(3) contraction head (if any) is emitted first, then the SU(2)
         singlet CG tensor (if any non-singlet isospin), then the multiplets in
@@ -353,7 +360,8 @@ class Operator:
         products with a shared spin index, e.g.
         ``(DdLw[sp, i1].DuLw[sp, i2])``; left+right pairs conjugate the
         right-handed Weyl. The returned term is the bare product (the caller
-        adds the hermitian conjugate, e.g. ``- term - HC[term]``).'''
+        writes it once; FeynRulesModel adds the hermitian conjugate of each piece
+        of the Lagrangian).'''
 
         if not self.contains_singlet:
             warnings.warn(
@@ -419,7 +427,8 @@ class Operator:
                 color.setdefault(su3.reps[j], []).append(lab)
             color = {rep: iter(labs) for rep, labs in color.items()}
 
-        parts = [mathematica_code(self.output_parameter(tracker))]
+        half = sp.Rational(1, 2) if self.is_hermitian else 1
+        parts = [mathematica_code(half * self.output_parameter(tracker))]
         if su3_render:
             parts.append(su3_render)
         if su2.dims:
@@ -491,8 +500,9 @@ class Operator:
         return ' '.join(parts)
 
     def fr_mass_term(self, tracker) -> str:
-        '''Scalar mass term without CG tensor: M^2 Xbar[i] X[i] (complex),
-        1/2 M^2 Xbar[i] X[i] (real, isospin dim > 1), 1/2 M^2 X[i] X[i] (real).'''
+        '''Scalar mass term without CG tensor, as written in the .fr: half of M^2 Xbar[i] X[i]
+        (complex), 1/2 M^2 Xbar[i] X[i] (real, isospin dim > 1) or 1/2 M^2 X[i] X[i] (real),
+        since the term is hermitian and the .fr adds its conjugate.'''
         tracker.reset_symbols()
         declared = max(self.multiplets, key=lambda m: m.rep)
         symbol = declared.fr_symbol()
@@ -500,7 +510,7 @@ class Operator:
         idx = f'[{", ".join(labels)}]' if labels else ''
         real = declared.selfConjugate and not declared.is_real_nontrivial
         left = symbol if real else symbol + DAGGER_SUFFIX
-        return f'{mathematica_code(self.output_parameter(tracker))} {left}{idx} {symbol}{idx}'
+        return f'{mathematica_code(sp.Rational(1, 2) * self.output_parameter(tracker))} {left}{idx} {symbol}{idx}'
 
     @property
     def sector(self) -> str:
@@ -528,8 +538,10 @@ class Operator:
                 else f'Dirac mass of {first.label} {second.label}')
 
     def to_feynrules(self, tracker) -> Dict[str, list]:
-        '''FeynRules chunk for this operator: the Lagrangian term(s) with its
-        hermitian conjugate, the coupling parameter(s) and the CG tensor.'''
+        '''FeynRules chunk for this operator: its Lagrangian term, written once (the
+        pieces of the Lagrangian add their hermitian conjugate, LBSMMass := LBSMMassTerms
+        + HC[LBSMMassTerms], so a hermitian term carries a factor 1/2), the coupling
+        parameter(s) and the CG tensor.'''
 
         from uvbuilder.tools.fr_utils import parameter_block, SECTOR_BLOCK
 
@@ -539,10 +551,10 @@ class Operator:
         elif self.singlets and self._flipped:
             # the CG singlet with the sign of the mass convention (Multiplet.mass_partner)
             term = self.fr_term(tracker)
-            interaction = f'+ {term} + HC[{term}]'
+            interaction = f'+ {term}'
         else:
             term = self.fr_term(tracker)
-            interaction = f'- {term}' if self.is_hermitian else f'- {term} - HC[{term}]'
+            interaction = f'- {term}'
         sector, block = self.sector, SECTOR_BLOCK[self.sector]
         chunk: Dict[str, list] = {f'{sector}Terms': [interaction] if term else [],
                                   'Parameters': []}

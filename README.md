@@ -52,7 +52,7 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    $FeynRulesPath = SetDirectory["/path/to/feynrules-current"];
    << FeynRules`
    LoadModel["SMMod.fr", "/path/to/<model>.fr"];
-   WriteUFO[LSM + WeylToDirac[LBSM], Output -> "/path/to/<model>_UFO", AddDecays -> False];
+   WriteUFO[LSM + LBSM, Output -> "/path/to/<model>_UFO", AddDecays -> False];
    ```
    Then generate the UFO's `param_card.dat` with MadGraph5 (see `docs/tutorial.md`).
 3. **Choose the inputs.** The model report lists the input parameters (param_card block
@@ -82,7 +82,7 @@ its classes and indices, and are loaded together with it.
   - no `NP` interaction order;
   - particle names, PDG codes, masses and SM parameters are those of `SM.fr`.
 - **Where it is used:** in FeynRules, `LoadModel["SMMod.fr", "<model>.fr"]` and
-  `WriteUFO[LSM + WeylToDirac[LBSM], ...]`; by `uvbuilder build`, which reads it to map the
+  `WriteUFO[LSM + LBSM, ...]`; by `uvbuilder build`, which reads it to map the
   SM fields to its classes and to rename new labels or parameters that would clash with
   its names (with a warning).
 

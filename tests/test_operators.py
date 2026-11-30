@@ -1,6 +1,7 @@
 """Operators of the multiplet models (tools/operators.py)."""
 
 import sympy as sp
+from sympy.printing.mathematica import mathematica_code
 
 from tests._sddm import DOUBLET_PARTNER, MAJORANA, REAL_TRIPLET, multiplet_model
 
@@ -91,14 +92,18 @@ def test_hermitian_conjugate_of_a_trilinear_at_the_vev():
     assert op._conjugated(op._conjugated(op.singlets)) == op.singlets
 
 
-def test_lagrangian_terms_add_the_hc_exactly_where_the_fr_writes_it():
+def test_fr_halves_exactly_the_hermitian_operators():
+    '''The .fr writes each term once and adds HC per piece: an operator whose Lagrangian
+    terms equal its own expansion (hermitian) is halved, the others are not.'''
     from uvbuilder.models.feynrulesmodel import IndexTracker
     for names in (DOUBLET_PARTNER, REAL_TRIPLET, MAJORANA):
         for op in multiplet_model(names).lagrangian_operators:
             (interaction,) = next(v for k, v in op.to_feynrules(IndexTracker()).items()
                                   if k.endswith('Terms'))
             with_hc = len(op.lagrangian_terms()) > len(op.expand_singlets())
-            assert with_hc == ('HC[' in interaction), op._description()
+            assert 'HC[' not in interaction, op._description()
+            coefficient = op.parameter * (1 if with_hc else sp.Rational(1, 2))
+            assert interaction[2:].startswith(f'{mathematica_code(coefficient)} '), op._description()
 
 
 def test_majorana_mass_of_a_fermion_triplet_is_positive_for_every_component():
@@ -117,4 +122,5 @@ def test_majorana_mass_of_a_fermion_triplet_is_positive_for_every_component():
     assert {tuple(sorted(t.fields, key=str)): t.coeff for t in op.expand_singlets()} == {
         tuple(sorted((minus, plus), key=str)): -M, (zero, zero): M / 2}
     interaction = op.to_feynrules(IndexTracker())['MassTerms'][0]
-    assert interaction.startswith('+ (1/2)*M SU2CG33') and '+ HC[' in interaction
+    # a Majorana mass is not hermitian: its 1/2 is the parameter's, the .fr adds HC
+    assert interaction.startswith('+ (1/2)*M SU2CG33') and 'HC[' not in interaction

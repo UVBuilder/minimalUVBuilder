@@ -227,32 +227,37 @@ def test_complex_component_in_real_block_uses_two_rows():
 # -- mass terms, two-index invariants, hermitian operators --
 
 def _lint_lines(fr):
-    '''Mass and interaction terms (LBSMMass, LBSMInt), one per line, without comments.'''
+    '''Mass and interaction terms (LBSMMassTerms, LBSMIntTerms), one per line, without
+    comments.'''
     lines = []
-    for piece in ('LBSMMass', 'LBSMInt'):
+    for piece in ('LBSMMassTerms', 'LBSMIntTerms'):
         body = re.search(rf'{piece} := ExpandIndices\[\n(.*?)\n\s*, FlavorExpand', fr, re.S)
         if body:
             lines += [l.strip() for l in body.group(1).splitlines() if not l.strip().startswith('(*')]
     return lines
 
 
-def test_scalar_mass_terms_have_no_cg_and_no_hc():
+def test_scalar_mass_terms_have_no_cg_and_are_halved():
+    # hermitian: LBSMMass adds the conjugate, so the coefficient is halved (1/2 M^2 for a
+    # real scalar becomes 1/4 M^2)
     lines = _lint_lines(_sddm_doublet_partner_fr())
-    assert '- (1/2)*MPhiI1Y0^2 PhiI1Y0 PhiI1Y0' in lines
-    assert '- MPhiI2Y3^2 PhiI2Y3bar[i1] PhiI2Y3[i1]' in lines
+    assert '- (1/4)*MPhiI1Y0^2 PhiI1Y0 PhiI1Y0' in lines
+    assert '- (1/2)*MPhiI2Y3^2 PhiI2Y3bar[i1] PhiI2Y3[i1]' in lines
     lines = _lint_lines(_sddm_fr({'PhiI1Y0F1', 'PhiI1Y0F2', 'PhiI3Y0'}))
-    assert '- (1/2)*MPhiI3Y0^2 PhiI3Y0bar[i1] PhiI3Y0[i1]' in lines
+    assert '- (1/4)*MPhiI3Y0^2 PhiI3Y0bar[i1] PhiI3Y0[i1]' in lines
 
 
-def test_hermitian_operators_without_hc_and_conjugates_emitted_once():
+def test_hermitian_operators_halved_and_conjugates_emitted_once():
     fr = _sddm_doublet_partner_fr()
-    (quartic,) = [l for l in _lint_lines(fr) if l.startswith('- lambdaPhiI1Y0PhiI1Y0 ')]
-    assert 'HC[' not in quartic                                   # S S H^dagger H
+    lines = _lint_lines(fr)
+    assert not any('HC[' in l for l in lines)                     # added per piece only
+    assert 'LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];' in fr
+    assert 'LBSMInt := LBSMIntTerms + HC[LBSMIntTerms];' in fr
+    assert any(l.startswith('- (1/2)*lambdaPhiI1Y0PhiI1Y0 ') for l in lines)  # S S H^dagger H
     assert 'muPhiI1Y0PhiI2Y3bar' not in fr and 'lambdaPhiI2Y3barPhiI2Y3bar' not in fr
-    (mu,) = [l for l in _lint_lines(fr) if l.startswith('- muPhiI1Y0PhiI2Y3 ')]
-    assert 'HC[' in mu
+    assert any(l.startswith('- muPhiI1Y0PhiI2Y3 ') for l in lines)           # not hermitian
     fr = _sddm_fr({'PhiI1Y0F1', 'PhiI1Y0F2', 'PhiI3Y0'})
-    assert not any('HC[' in l for l in _lint_lines(fr))          # real fields only
+    assert all(l.startswith(('- (1/2)*', '- (1/4)*')) for l in _lint_lines(fr))  # real fields only
 
 
 def test_two_index_invariants_have_unit_entries():
@@ -314,10 +319,11 @@ def test_several_invariants_and_complex_couplings_in_output():
     fr = _sddm_doublet_partner_fr()
     lines = _lint_lines(fr)
     for k in (1, 2):
-        (line,) = [l for l in lines if l.startswith(f'- lambdaPhiI2Y3PhiI2Y3barP{k} ')]
-        assert f'SU2CG2222P{k}[' in line and 'HC[' not in line          # hermitian, real
+        (line,) = [l for l in lines if l.startswith(f'- (1/2)*lambdaPhiI2Y3PhiI2Y3barP{k} ')]
+        assert f'SU2CG2222P{k}[' in line                                # hermitian, real: halved
+    # single invariant, no suffix; not hermitian: written once, not halved
     (l5,) = [l for l in lines if l.startswith('- lambdaPhiI2Y3PhiI2Y3 ')]
-    assert 'HC[' in l5                                                   # single invariant, no suffix
+    assert 'HC[' not in l5
     assert 'muPhiI1Y0PhiI2Y3 == {' in fr and 'RmuPhiI1Y0PhiI2Y3 + I*ImuPhiI1Y0PhiI2Y3' in fr
     fr = _sddm_fr({'ChiI1Y0Lw', 'ChiI2Y3Lw', 'ChiI2Ym3Lw'})
     assert 'P1' not in fr                                                # one invariant everywhere

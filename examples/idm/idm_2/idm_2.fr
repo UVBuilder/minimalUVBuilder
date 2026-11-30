@@ -188,12 +188,16 @@ LBSMKin := Block[{mu}, ExpandIndices[
     + I sibar[mu, sp1, sp2] (ChiI2Ym3Lwbar[sp1, i1].DC[ChiI2Ym3Lw[sp2, i1], mu])
   , FlavorExpand -> {FGenQ0C1, SU2D, SU2W}]];
 
-(* Mass terms *)
-LBSMMass := ExpandIndices[
-    + MChiI2Y3ChiI2Ym3 SU2CG22[i1, i2] (ChiI2Ym3Lw[sp1, i1].ChiI2Y3Lw[sp1, i2]) + HC[MChiI2Y3ChiI2Ym3 SU2CG22[i1, i2] (ChiI2Ym3Lw[sp1, i1].ChiI2Y3Lw[sp1, i2])]
+(* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)
+LBSMMassTerms := ExpandIndices[
+    + MChiI2Y3ChiI2Ym3 SU2CG22[i1, i2] (ChiI2Ym3Lw[sp1, i1].ChiI2Y3Lw[sp1, i2])
   , FlavorExpand -> {FGenQ0C1, SU2D, SU2W}];
+LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];
 
-(* Interactions *)
-LBSMInt := 0;
+(* Interactions, each written once: LBSMInt adds the hermitian conjugate *)
+LBSMIntTerms := 0;
+LBSMInt := LBSMIntTerms + HC[LBSMIntTerms];
 
-LBSM := LBSMKin + LBSMMass + LBSMInt;
+(* in Weyl spinors, and converted to Dirac and Majorana spinors for the UFO *)
+LBSMWeyl := LBSMKin + LBSMMass + LBSMInt;
+LBSM := WeylToDirac[LBSMWeyl];

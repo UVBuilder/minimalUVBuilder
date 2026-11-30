@@ -226,20 +226,24 @@ LBSMKin := Block[{mu}, ExpandIndices[
     + I sibar[mu, sp1, sp2] (ChiI1Y0Lwbar[sp1].DC[ChiI1Y0Lw[sp2], mu])
   , FlavorExpand -> {SU2D, SU2W}]];
 
-(* Mass terms *)
-LBSMMass := ExpandIndices[
-    - (1/2)*MChiI1Y0 (ChiI1Y0Lw[sp1].ChiI1Y0Lw[sp1]) - HC[(1/2)*MChiI1Y0 (ChiI1Y0Lw[sp1].ChiI1Y0Lw[sp1])]
-    - MPhiC3I1Y4B1^2 PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1]
+(* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)
+LBSMMassTerms := ExpandIndices[
+    - (1/2)*MChiI1Y0 (ChiI1Y0Lw[sp1].ChiI1Y0Lw[sp1])
+    - (1/2)*MPhiC3I1Y4B1^2 PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1]
   , FlavorExpand -> {SU2D, SU2W}];
+LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];
 
-(* Interactions *)
-LBSMInt := ExpandIndices[
+(* Interactions, each written once: LBSMInt adds the hermitian conjugate *)
+LBSMIntTerms := ExpandIndices[
     (* Yukawa couplings *)
-    - zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1])]
-    - zPhiC3I1Y4B1ChiI1Y0cRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 2, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0cRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 2, c1])]
-    - zPhiC3I1Y4B1ChiI1Y0tRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 3, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0tRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 3, c1])]
+    - zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1])
+    - zPhiC3I1Y4B1ChiI1Y0cRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 2, c1])
+    - zPhiC3I1Y4B1ChiI1Y0tRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 3, c1])
     (* Quartic couplings *)
-    - lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar SU2CG22[i1, i2] PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1] Phitilde[i1] Phi[i2]
+    - (1/2)*lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar SU2CG22[i1, i2] PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1] Phitilde[i1] Phi[i2]
   , FlavorExpand -> {SU2D, SU2W}];
+LBSMInt := LBSMIntTerms + HC[LBSMIntTerms];
 
-LBSM := LBSMKin + LBSMMass + LBSMInt;
+(* in Weyl spinors, and converted to Dirac and Majorana spinors for the UFO *)
+LBSMWeyl := LBSMKin + LBSMMass + LBSMInt;
+LBSM := WeylToDirac[LBSMWeyl];

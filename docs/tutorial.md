@@ -186,12 +186,14 @@ FR$Parallel = False;
 $FeynRulesPath = SetDirectory["/path/to/feynrules-current"];
 << FeynRules`
 LoadModel["SMMod.fr", "/path/to/examples/stop/stop_2/stop_2.fr"];
-WriteUFO[LSM + WeylToDirac[LBSM], Output -> "/path/to/examples/stop/stop_2/stop_2_UFO",
+WriteUFO[LSM + LBSM, Output -> "/path/to/examples/stop/stop_2/stop_2_UFO",
          AddDecays -> False];
 ```
 
-`LBSM` is the Lagrangian of the new fields, written with Weyl spinors; `WeylToDirac`
-turns it into Dirac and Majorana spinors.
+`LBSMWeyl` is the Lagrangian of the new fields, written with Weyl spinors, and
+`LBSM = WeylToDirac[LBSMWeyl]` the same in Dirac and Majorana spinors; `LSM` is the SM
+Lagrangian of `SMMod.fr`, converted the same way. Each mass and interaction term is
+written once in the `.fr`, and `LBSMMass`, `LBSMInt` add the hermitian conjugate.
 
 ### Generating the param_card
 

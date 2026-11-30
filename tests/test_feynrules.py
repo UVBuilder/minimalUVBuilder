@@ -399,15 +399,15 @@ class TestInteractionTerms:
         joined = ''.join(terms)
         bilinear = [t for t in terms if 'MDuDd' in t][0]
         assert '(DdLw[sp' in bilinear and '.DuLw[sp' in bilinear
-        assert ' + HC[' in bilinear            # mass convention: charged Dirac mass +M
+        assert bilinear.startswith('+ ') and 'HC[' not in bilinear   # mass convention: +M
         assert 'ncc[' not in joined
         yukawa = [t for t in terms if 'yDuS0' in t][0]
         assert '(S0Lw[sp' in yukawa and '.DuLw[sp' in yukawa
         assert 'Phitilde[' in yukawa        # conjugate Higgs as H~, never Phibar
-        assert ' - HC[' in yukawa
+        assert yukawa.startswith('- y') and 'HC[' not in yukawa   # written once, no 1/2
         lint = frm.get_lagrangian()
-        assert '+ MDuDd SU2CG22[i1, i2] (DdLw[sp1, i1].DuLw[sp1, i2]) + HC[' \
-               'MDuDd SU2CG22[i1, i2] (DdLw[sp1, i1].DuLw[sp1, i2])]' in lint
+        assert '    + MDuDd SU2CG22[i1, i2] (DdLw[sp1, i1].DuLw[sp1, i2])\n' in lint
+        assert 'LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];' in lint
 
     def test_flavor_expand_includes_su2w(self):
         frm = _sddm_frm()
@@ -416,10 +416,10 @@ class TestInteractionTerms:
 
     def test_lint_block_and_lbsm(self):
         fr = _sddm_frm().to_feynrules()
-        for piece in ('LBSMKin', 'LBSMMass', 'LBSMInt'):
+        for piece in ('LBSMKin', 'LBSMMassTerms', 'LBSMMass', 'LBSMIntTerms', 'LBSMInt'):
             assert f'{piece} := ' in fr
         assert 'ExpandIndices[' in fr
-        assert 'LBSM := LBSMKin + LBSMMass + LBSMInt;' in fr
+        assert 'LBSMWeyl := LBSMKin + LBSMMass + LBSMInt;\nLBSM := WeylToDirac[LBSMWeyl];' in fr
 
 
 

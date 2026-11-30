@@ -365,23 +365,27 @@ LBSMKin := Block[{mu}, ExpandIndices[
     + DC[PhiI2Y3F2bar[i1], mu].DC[PhiI2Y3F2[i1], mu]
   , FlavorExpand -> {SGenQ0C1, SGenQ3C1, SU2D, SU2W}]];
 
-(* Mass terms *)
-LBSMMass := ExpandIndices[
-    - MPhiI2Y3F1^2 PhiI2Y3F1bar[i1] PhiI2Y3F1[i1]
-    - MPhiI2Y3F2^2 PhiI2Y3F2bar[i1] PhiI2Y3F2[i1]
+(* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)
+LBSMMassTerms := ExpandIndices[
+    - (1/2)*MPhiI2Y3F1^2 PhiI2Y3F1bar[i1] PhiI2Y3F1[i1]
+    - (1/2)*MPhiI2Y3F2^2 PhiI2Y3F2bar[i1] PhiI2Y3F2[i1]
   , FlavorExpand -> {SGenQ0C1, SGenQ3C1, SU2D, SU2W}];
+LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];
 
-(* Interactions *)
-LBSMInt := ExpandIndices[
-    - lambdaPhiI2Y3F1PhiI2Y3F1 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F1[i2] Phitilde[i3] Phitilde[i4] - HC[lambdaPhiI2Y3F1PhiI2Y3F1 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F1[i2] Phitilde[i3] Phitilde[i4]]
-    - lambdaPhiI2Y3F1PhiI2Y3F1barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F1tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
-    - lambdaPhiI2Y3F1PhiI2Y3F1barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
-    - lambdaPhiI2Y3F1PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4] - HC[lambdaPhiI2Y3F1PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4]]
-    - lambdaPhiI2Y3F1PhiI2Y3F2barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4] - HC[lambdaPhiI2Y3F1PhiI2Y3F2barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]]
-    - lambdaPhiI2Y3F1PhiI2Y3F2barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4] - HC[lambdaPhiI2Y3F1PhiI2Y3F2barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]]
-    - lambdaPhiI2Y3F2PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4] - HC[lambdaPhiI2Y3F2PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4]]
-    - lambdaPhiI2Y3F2PhiI2Y3F2barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F2[i2] Phitilde[i3] Phi[i4]
-    - lambdaPhiI2Y3F2PhiI2Y3F2barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F2[i2] Phitilde[i3] Phi[i4]
+(* Interactions, each written once: LBSMInt adds the hermitian conjugate *)
+LBSMIntTerms := ExpandIndices[
+    - (1/2)*lambdaPhiI2Y3F1PhiI2Y3F1barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F1tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
+    - (1/2)*lambdaPhiI2Y3F1PhiI2Y3F1barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
+    - (1/2)*lambdaPhiI2Y3F2PhiI2Y3F2barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F2[i2] Phitilde[i3] Phi[i4]
+    - (1/2)*lambdaPhiI2Y3F2PhiI2Y3F2barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F2[i2] Phitilde[i3] Phi[i4]
+    - lambdaPhiI2Y3F1PhiI2Y3F1 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F1[i2] Phitilde[i3] Phitilde[i4]
+    - lambdaPhiI2Y3F1PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F1[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4]
+    - lambdaPhiI2Y3F1PhiI2Y3F2barP1 SU2CG2222P1[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
+    - lambdaPhiI2Y3F1PhiI2Y3F2barP2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2tilde[i1] PhiI2Y3F1[i2] Phitilde[i3] Phi[i4]
+    - lambdaPhiI2Y3F2PhiI2Y3F2 SU2CG2222P2[i1, i2, i3, i4] PhiI2Y3F2[i1] PhiI2Y3F2[i2] Phitilde[i3] Phitilde[i4]
   , FlavorExpand -> {SGenQ0C1, SGenQ3C1, SU2D, SU2W}];
+LBSMInt := LBSMIntTerms + HC[LBSMIntTerms];
 
-LBSM := LBSMKin + LBSMMass + LBSMInt;
+(* in Weyl spinors, and converted to Dirac and Majorana spinors for the UFO *)
+LBSMWeyl := LBSMKin + LBSMMass + LBSMInt;
+LBSM := WeylToDirac[LBSMWeyl];

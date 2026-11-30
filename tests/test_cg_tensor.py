@@ -161,7 +161,7 @@ class TestFrTerm:
     def test_pure_singlets_no_cg(self):
         P1 = self._multiplet('P1', SCALAR, SU3Rep(0, 0), SU2Rep(0,), U1Rep(0,), 1)
         P2 = self._multiplet('P2', SCALAR, SU3Rep(0, 0), SU2Rep(0,), U1Rep(0,), 2)
-        assert Operator(P1, P2).fr_term() == '1 P1 P2'
+        assert Operator(P1, P2).fr_term() == '1/2 P1 P2'        # hermitian (real fields): halved
 
     def test_no_singlet_warns_and_returns_empty(self):
         # 2 (x) 2 (x) 2 has no SU(2) singlet: fr_term() warns and yields ''. 
@@ -178,7 +178,7 @@ class TestFrTerm:
         T = self._multiplet('SI3Y0', SCALAR, SU3Rep(0, 0), SU2Rep(2,), U1Rep(0,), 1)
         op = Operator(T, T, HiggsDoublet, HiggsDoublet.conjugateMultiplet)
         assert op.fr_term() == \
-            '1 SU2CG2233[m1, m2, m3, m4] SI3Y0[m3] SI3Y0[m4] Phitilde[m1] Phi[m2]'
+            '1/2 SU2CG2233[m1, m2, m3, m4] SI3Y0[m3] SI3Y0[m4] Phitilde[m1] Phi[m2]'   # hermitian
 
     def test_repeated_colored_multiplet_distinct_indices(self):
         # Two identical color triplets under K3: per-occurrence color labels.
@@ -201,7 +201,7 @@ class TestFrTerm:
         T = self._multiplet('T', SCALAR, SU3Rep(1, 0), SU2Rep(0,), U1Rep(0,), 1)
         Tb = self._multiplet('Tb', SCALAR, SU3Rep(0, 1), SU2Rep(0,), U1Rep(0,), 2)
         term = Operator(T, Tb).fr_term(IndexTracker())
-        assert term == '1 Tb[c1] T[c1]'
+        assert term == '1/2 Tb[c1] T[c1]'                       # hermitian: halved
 
     def test_tracker_head_gets_distinct_labels_per_slot(self):
         # A real SU(3) head (K3) still gets one distinct fresh label per slot.

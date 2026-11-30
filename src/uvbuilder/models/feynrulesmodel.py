@@ -476,8 +476,10 @@ class FeynRulesModel(object):
         return f"FlavorExpand -> {{{', '.join(sorted(expand))}}}"
 
     def get_lagrangian(self) -> str:
-        '''LBSM = LBSMKin + LBSMMass + LBSMInt; the interaction terms grouped by
-        sector, each group sorted.'''
+        '''The Lagrangian of the new fields: LBSMWeyl = LBSMKin + LBSMMass + LBSMInt, in Weyl
+        spinors, and LBSM = WeylToDirac[LBSMWeyl]. The mass and interaction terms are
+        written once (LBSMMassTerms, LBSMIntTerms) and LBSMMass, LBSMInt add their hermitian
+        conjugate; the interaction terms are grouped by sector, each group sorted.'''
         indent = 4*' '
 
         def piece(name, groups, block=None):
@@ -500,11 +502,15 @@ class FeynRulesModel(object):
                "(* ************************** *)", "",
                "(* Kinetic terms *)",
                piece('LBSMKin', [('', chunks.get('KineticTerms', []))], block='mu'), "",
-               "(* Mass terms *)",
-               piece('LBSMMass', [('', chunks.get('MassTerms', []))]), "",
-               "(* Interactions *)",
-               piece('LBSMInt', interactions), "",
-               "LBSM := LBSMKin + LBSMMass + LBSMInt;"]
+               "(* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)",
+               piece('LBSMMassTerms', [('', chunks.get('MassTerms', []))]),
+               "LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];", "",
+               "(* Interactions, each written once: LBSMInt adds the hermitian conjugate *)",
+               piece('LBSMIntTerms', interactions),
+               "LBSMInt := LBSMIntTerms + HC[LBSMIntTerms];", "",
+               "(* in Weyl spinors, and converted to Dirac and Majorana spinors for the UFO *)",
+               "LBSMWeyl := LBSMKin + LBSMMass + LBSMInt;",
+               "LBSM := WeylToDirac[LBSMWeyl];"]
         return '\n'.join(out) + '\n'
 
     # -- model description ----------------------------------------------

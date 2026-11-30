@@ -46,7 +46,7 @@ FR$RmDblExt = { ymb -> MB, ymc -> MC, ymdo -> MD, yme -> Me,
 (*         BSM SU(2) representations of dimension 3..10 (SU2d<d>, generators TSU2d<d>) live here. *)
 (*         All SU(3) indices live here (Colour, Sextet with generators T6, Gluon): generated BSM   *)
 (*         files declare none; antitriplets/antisextets enter as conjugates (Xbar) of 3/6 fields.  *)
-(*         UFO: WriteUFO[LSM + WeylToDirac[LBSM]]  (LSM already contains WeylToDirac[LSMWeyl]).  *)
+(*         UFO: WriteUFO[LSM + LBSM]  (both already converted: WeylToDirac[LSMWeyl], [LBSMWeyl]).  *)
 (* v1.4.7: Index issue with the ghost Lagrangian (special thanks to S. Iwamoto *)
 (* v1.4.6: NLO variable added.                                               *)
 (* v1.4.5: Added widths for ghosts.                                          *)
@@ -853,6 +853,6 @@ ExpandIndices[ LGhs + If[FeynmanGauge, LGh1 + LGhw + LGhphi,0], FlavorExpand->SU
 
 
 (* Weyl -> Dirac conversion for UFO output: WeylToDirac replaces the Weyl fields by the Dirac fields *)
-(* of their WeylComponents. Apply it to every Weyl Lagrangian: WriteUFO[LSM + WeylToDirac[LBSM]].     *)
+(* of their WeylComponents. Applied to every Weyl Lagrangian (LSMWeyl here, LBSMWeyl in the models).   *)
 LSMWeyl := LFermions + LYukawa;
 LSM := LGauge + WeylToDirac[LSMWeyl] + LHiggs + LGhost;
