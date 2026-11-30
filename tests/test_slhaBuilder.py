@@ -279,6 +279,11 @@ def test_card_rejects_a_template_of_another_model_or_vev(tmp_path):
     template = _template(frm, tmp_path / 'template.dat', gf='1.166380e-05')
     with pytest.raises(ValueError, match='does not give the vev'):
         write_card(frm, template, tmp_path / 'card.dat', SDDM_POINT)
+    template = _template(frm, tmp_path / 'template.dat')
+    text = template.read_text()
+    template.write_text(text.replace('e+00 # MChiI1Y0\n', 'x # MChiI1Y0\n', 1))
+    with pytest.raises(ValueError, match=r"BSMMASS 1 \(MChiI1Y0\) is '1\.000000x', not a number"):
+        write_card(frm, template, tmp_path / 'card.dat')
     assert not (tmp_path / 'card.dat').exists()
 
 

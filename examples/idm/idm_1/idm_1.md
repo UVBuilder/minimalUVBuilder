@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | H0 | 1000022 | real scalar | 0 | 1.00E+02 [GeV] |
 | A0 | 1000023 | real scalar | 0 | 2.00E+02 [GeV] |
@@ -12,13 +12,13 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MPhiI2Y3 | BSMMASS 1 | M² | CHp, RH0A0 |
-| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC 1 | Re | RH0A0 |
-| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC 1 | Im | RH0A0 |
-| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC 2 | coupling | CHp, RH0A0 |
-| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC 3 | coupling | CHp, RH0A0 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MPhiI2Y3 | BSMMASS | 1 | mass² | MASS, UMIXRH0A0 |
+| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 1 | Re quartic | MASS, UMIXRH0A0 |
+| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 1 | Im quartic | MASS, UMIXRH0A0 |
+| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 2 | quartic | MASS, UMIXRH0A0 |
+| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 3 | quartic | MASS, UMIXRH0A0 |
 
 ## Mass matrices
 
@@ -46,9 +46,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | multiplet | spin | SU(2) | Y | color | global charges |
 | --- | --- | --- | --- | --- | --- |
 | PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
-
-## Notes
-
-- v = 246.220569073486 GeV.
-- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.
-- Real scalar blocks are in the real basis Phi = (Phi_R + i Phi_I)/sqrt(2).

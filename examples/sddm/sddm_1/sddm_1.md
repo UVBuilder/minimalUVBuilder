@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | Z1 | 1000022 | real scalar | 0 | 1.09E+02 [GeV] |
 | Z2 | 1000023 | real scalar | 0 | 2.90E+02 [GeV] |
@@ -13,17 +13,17 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MPhiI1Y0 | BSMMASS 1 | M² | RZ1Z2Z3 |
-| MPhiI2Y3 | BSMMASS 2 | M² | CW1, RZ1Z2Z3 |
-| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR 1 | Re | RZ1Z2Z3 |
-| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR 1 | Im | RZ1Z2Z3 |
-| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC 1 | coupling | RZ1Z2Z3 |
-| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC 2 | Re | RZ1Z2Z3 |
-| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC 2 | Im | RZ1Z2Z3 |
-| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC 3 | coupling | CW1, RZ1Z2Z3 |
-| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC 4 | coupling | CW1, RZ1Z2Z3 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MPhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRZ1Z2Z3 |
+| MPhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXRZ1Z2Z3 |
+| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRZ1Z2Z3 |
+| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRZ1Z2Z3 |
+| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC | 1 | quartic | MASS, UMIXRZ1Z2Z3 |
+| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 2 | Re quartic | MASS, UMIXRZ1Z2Z3 |
+| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 2 | Im quartic | MASS, UMIXRZ1Z2Z3 |
+| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 3 | quartic | MASS, UMIXRZ1Z2Z3 |
+| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 4 | quartic | MASS, UMIXRZ1Z2Z3 |
 
 ## Mass matrices
 
@@ -53,9 +53,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | --- | --- | --- | --- | --- | --- |
 | PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
 | PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
-
-## Notes
-
-- v = 246.220569073486 GeV.
-- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.
-- Real scalar blocks are in the real basis Phi = (Phi_R + i Phi_I)/sqrt(2).

@@ -9,7 +9,7 @@ import re
 
 import sympy as sp
 
-from uvbuilder.models.slhaBuilder import VEV, _declared, input_parameters, mass_matrices
+from uvbuilder.models.slhaBuilder import _declared, input_parameters, mass_matrices
 
 KIND = {'MajoranaSpinor': 'Majorana fermion', 'DiracSpinor': 'Dirac fermion',
         'RealScalar': 'real scalar', 'ComplexScalar': 'complex scalar'}
@@ -67,18 +67,27 @@ def _table(rows, header) -> list:
 
 
 def _parameter_type(p) -> str:
-    '''Type of an input in the report: mass, M² (a scalar mass, entering squared), Re or Im
-    (part of a complex coupling), or coupling.'''
-    if p.part:
-        return 'Re' if p.part == 'R' else 'Im'
+    '''Type of an input in the report: mass, mass² (a scalar mass, entering squared), or
+    the kind of coupling (yukawa, trilinear, quartic), with Re or Im for the parts of a
+    complex coupling.'''
     if p.sector == 'Mass':
-        return 'M²' if p.description.strip('"').startswith('Mass of') else 'mass'
-    return 'coupling'
+        return 'mass²' if p.description.strip('"').startswith('Mass of') else 'mass'
+    part = {'R': 'Re ', 'I': 'Im '}.get(p.part, '')
+    return part + p.sector.lower()
+
+
+def _card_blocks(key, block) -> list:
+    '''param_card blocks written by fill for a mixing block: MASS, and its mixing matrices
+    (UMIX..., and VMIX... for a Dirac block) unless it holds a single state.'''
+    if block.dim == 1:
+        return ['MASS']
+    return ['MASS', key.upper()] + ([key.replace('UMix', 'VMix', 1).upper()]
+                                    if block.type == 'DiracSpinor' else [])
 
 
 def model_report(fr_model) -> str:
-    '''Markdown report of the model: mass eigenstates, input parameters (param_card entry,
-    type, the mass matrices they enter), mass matrices in LaTeX, multiplets and notes.'''
+    '''Markdown report of the model: mass eigenstates, input parameters (param_card block
+    and key, type, the blocks they appear on), mass matrices in LaTeX and multiplets.'''
     mm = fr_model.multiplet_model
     label = lambda q: fr_model.renames['particle'].get(q.label, q.label)
     # where a coupling enters with its conjugate (real scalar blocks), the matrix is written
@@ -87,22 +96,22 @@ def model_report(fr_model) -> str:
     blocks = {key: (b, sp.simplify(M.xreplace(card)) if M.has(sp.conjugate) else M)
               for key, (b, M) in mass_matrices(fr_model).items()}
     declared = _declared(fr_model)
-    short = lambda key: key[4:] if key.startswith('UMix') else key
     out = [f'# {fr_model.name}', '', 'Inputs for `uvbuilder fill`. Conventions: '
            '`docs/conventions.md` (uvbuilder repository).', '', '## Mass eigenstates', '']
     kind = {q: KIND[b.type] for (b, *_), _ in blocks.values() for q in b.particles}
     states = sorted(kind, key=lambda q: q.pdg)
     out += _table([[label(q), str(q.pdg), kind[q], str(q.eCharge), f'{q.mass}'] for q in states],
-                  ['state', 'PDG', 'kind', 'charge', 'mass (input)']) + ['']
-    # which mass matrices each parameter enters
-    entering = {}
-    for key, (_, M) in blocks.items():
+                  ['particle', 'PDG', 'spin', 'charge', 'mass (input)']) + ['']
+    # the param_card blocks (masses, mixing matrices) each parameter appears on
+    appearing = {}
+    for key, ((block, *_), M) in blocks.items():
         for s in M.free_symbols:
-            entering.setdefault(str(s), set()).add(short(key))
-    rows = [[p.name, f'{p.block.upper()} {p.order_block}', _parameter_type(p),
-             ', '.join(sorted(entering.get(p.name, set()) | entering.get(p.base, set()))) or '-']
+            appearing.setdefault(str(s), set()).update(_card_blocks(key, block))
+    rows = [[p.name, p.block.upper(), str(p.order_block), _parameter_type(p),
+             ', '.join(sorted(appearing.get(p.name, set()) | appearing.get(p.base, set()))) or '-']
             for p in input_parameters(fr_model)]
-    out += ['## Input parameters', ''] + _table(rows, ['name', 'card', 'type', 'enters']) + ['']
+    out += ['## Input parameters', ''] + _table(rows, ['parameter', 'block', 'key', 'type',
+                                                       'appears on block']) + ['']
     out += ['## Mass matrices', '']
     for key, (blocks_, M) in blocks.items():
         block = blocks_[0]
@@ -121,10 +130,5 @@ def model_report(fr_model) -> str:
     out += ['## Multiplets', '']
     out += _table([[m.fr_symbol(), str(m.rep.spin), str(m.rep.isospin.dim), str(m.rep.hypercharge),
                     str(m.rep.colordim), str(m.rep.globalU1s)] for m in mm.non_conjugated_multiplets],
-                  ['multiplet', 'spin', 'SU(2)', 'Y', 'color', 'global charges']) + ['']
-    notes = [f'- v = {VEV} GeV.']
-    if any(p.part for p in input_parameters(fr_model)):
-        notes.append('- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.')
-    if any(b.type == 'RealScalar' for (b, *_), _ in blocks.values()):
-        notes.append('- Real scalar blocks are in the real basis Phi = (Phi_R + i Phi_I)/sqrt(2).')
-    return '\n'.join(out + ['## Notes', ''] + notes) + '\n'
+                  ['multiplet', 'spin', 'SU(2)', 'Y', 'color', 'global charges'])
+    return '\n'.join(out) + '\n'

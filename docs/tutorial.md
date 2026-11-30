@@ -141,27 +141,29 @@ above. The rest of this section follows `stop_2`.
 ### Reading the model report
 
 [`stop_2/stop_2.md`](../examples/stop/stop_2/stop_2.md) lists the mass eigenstates, the input parameters with their
-param_card entries, and the mass matrices. The inputs:
+param_card block and key, and the mass matrices. The inputs:
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS 1 | mass | MX1 |
-| MPhiC3I1Y4B1 | BSMMASS 2 | M² | CT1 |
-| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA 1 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA 1 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA 2 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA 2 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA 3 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA 3 | Im | - |
-| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC 1 | coupling | CT1 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MChiI1Y0 | BSMMASS | 1 | mass | MASS |
+| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS |
+| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - |
+| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA | 2 | Im yukawa | - |
+| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA | 3 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA | 3 | Im yukawa | - |
+| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC | 1 | quartic | MASS |
 
 - `MChiI1Y0`: the Majorana mass of X1.
 - `MPhiC3I1Y4B1`: the mass parameter of the stop, which enters squared.
-- `z...tRbar`, `z...cRbar`, `z...uRbar`: the couplings of the stop to X1 and the
-  right-handed top, charm and up quarks. They are complex, so their real (`R`) and
+- `z...uRbar`, `z...cRbar`, `z...tRbar`: the couplings of the stop to X1 and the
+  right-handed up, charm and top quarks. They are complex, so their real (`R`) and
   imaginary (`I`) parts are separate entries, in the blocks `BSMYUKAWA` and
-  `IMBSMYUKAWA`. The decay to a top needs only the first.
+  `IMBSMYUKAWA`. The decay to a top needs only the last.
 - `lambda...`: the coupling of the stop to the Higgs, which shifts its mass.
+- The last column gives the param_card blocks where the parameter shows up after
+  `uvbuilder fill`: here only the masses (`MASS`), since each state is alone in its block.
 
 The parameter names and blocks are described in [`docs/conventions.md`](conventions.md#parameter-names). Each state is
 alone in its mass matrix, so its mass is a single entry of the report:
@@ -228,13 +230,13 @@ Block BSMMASS
 Block BSMQUARTIC
     1 5.00000000e-01 # lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar
 Block BSMYUKAWA
-    1 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0cRbar
-    2 5.00000000e-01 # RzPhiC3I1Y4B1ChiI1Y0tRbar
-    3 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0uRbar
+    1 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0uRbar
+    2 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0cRbar
+    3 5.00000000e-01 # RzPhiC3I1Y4B1ChiI1Y0tRbar
 Block IMBSMYUKAWA
-    1 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0cRbar
-    2 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0tRbar
-    3 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0uRbar
+    1 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0uRbar
+    2 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0cRbar
+    3 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0tRbar
 ```
 
 ### Filling the param_card

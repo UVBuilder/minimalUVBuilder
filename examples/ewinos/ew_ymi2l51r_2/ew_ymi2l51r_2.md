@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | N1 | 1000022 | real scalar | 0 | 2.57E+02 [GeV] |
 | N2 | 1000023 | real scalar | 0 | 6.17E+02 [GeV] |
@@ -15,22 +15,22 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MPhiI1Y0 | BSMMASS 1 | M² | RN1N2N3N4 |
-| MPhiI2Y3 | BSMMASS 2 | M² | CC1C2, RN1N2N3N4 |
-| MPhiI3Y0 | BSMMASS 3 | M² | CC1C2, RN1N2N3N4 |
-| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR 1 | Re | RN1N2N3N4 |
-| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR 1 | Im | RN1N2N3N4 |
-| RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR 2 | Re | CC1C2, RN1N2N3N4 |
-| ImuPhiI2Y3PhiI3Y0 | IMBSMTRILINEAR 2 | Im | CC1C2, RN1N2N3N4 |
-| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC 1 | coupling | RN1N2N3N4 |
-| lambdaPhiI1Y0PhiI3Y0 | BSMQUARTIC 2 | coupling | RN1N2N3N4 |
-| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC 3 | Re | RN1N2N3N4 |
-| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC 3 | Im | RN1N2N3N4 |
-| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC 4 | coupling | CC1C2, RN1N2N3N4 |
-| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC 5 | coupling | CC1C2, RN1N2N3N4 |
-| lambdaPhiI3Y0PhiI3Y0 | BSMQUARTIC 6 | coupling | CC1C2, RN1N2N3N4 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MPhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 |
+| MPhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| MPhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 |
+| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 |
+| RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| ImuPhiI2Y3PhiI3Y0 | IMBSMTRILINEAR | 2 | Im trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC | 1 | quartic | MASS, UMIXRN1N2N3N4 |
+| lambdaPhiI1Y0PhiI3Y0 | BSMQUARTIC | 2 | quartic | MASS, UMIXRN1N2N3N4 |
+| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 3 | Re quartic | MASS, UMIXRN1N2N3N4 |
+| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 3 | Im quartic | MASS, UMIXRN1N2N3N4 |
+| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 4 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 5 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| lambdaPhiI3Y0PhiI3Y0 | BSMQUARTIC | 6 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
 
 ## Mass matrices
 
@@ -63,9 +63,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
 | PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
 | PhiI3Y0 | Scalar | 3 | 0 | 1 | () |
-
-## Notes
-
-- v = 246.220569073486 GeV.
-- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.
-- Real scalar blocks are in the real basis Phi = (Phi_R + i Phi_I)/sqrt(2).

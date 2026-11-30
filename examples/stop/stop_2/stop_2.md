@@ -4,24 +4,24 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | T1 | 1000006 | complex scalar | 2/3 | 1.00E+03 [GeV] |
 | X1 | 1000022 | Majorana fermion | 0 | 2.00E+02 [GeV] |
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS 1 | mass | MX1 |
-| MPhiC3I1Y4B1 | BSMMASS 2 | M² | CT1 |
-| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA 1 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA 1 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA 2 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA 2 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA 3 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA 3 | Im | - |
-| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC 1 | coupling | CT1 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MChiI1Y0 | BSMMASS | 1 | mass | MASS |
+| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS |
+| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - |
+| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA | 2 | Im yukawa | - |
+| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA | 3 | Re yukawa | - |
+| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA | 3 | Im yukawa | - |
+| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC | 1 | quartic | MASS |
 
 ## Mass matrices
 
@@ -49,8 +49,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | --- | --- | --- | --- | --- | --- |
 | PhiC3I1Y4B1 | Scalar | 1 | 2/3 | 3 | (B=1/3) |
 | ChiI1Y0Lw | LH WeylSpinor | 1 | 0 | 1 | (B=0) |
-
-## Notes
-
-- v = 246.220569073486 GeV.
-- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.

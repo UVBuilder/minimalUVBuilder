@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | H0 | 1000022 | Majorana fermion | 0 | 1.00E+02 [GeV] |
 | A0 | 1000023 | Majorana fermion | 0 | 2.00E+02 [GeV] |
@@ -12,9 +12,9 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MChiI2Y3ChiI2Ym3 | BSMMASS 1 | mass | DHp, MH0A0 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MChiI2Y3ChiI2Ym3 | BSMMASS | 1 | mass | MASS, UMIXMH0A0 |
 
 ## Mass matrices
 
@@ -43,7 +43,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | --- | --- | --- | --- | --- | --- |
 | ChiI2Ym3Lw | LH WeylSpinor | 2 | -1/2 | 1 | () |
 | ChiI2Y3Lw | LH WeylSpinor | 2 | 1/2 | 1 | () |
-
-## Notes
-
-- v = 246.220569073486 GeV.

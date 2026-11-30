@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (input) |
+| particle | PDG | spin | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | Z1 | 1000022 | Majorana fermion | 0 | 1.09E+02 [GeV] |
 | Z2 | 1000023 | Majorana fermion | 0 | 2.90E+02 [GeV] |
@@ -13,14 +13,14 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Input parameters
 
-| name | card | type | enters |
-| --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS 1 | mass | MZ1Z2Z3 |
-| MChiI2Y3ChiI2Ym3 | BSMMASS 2 | mass | DW1, MZ1Z2Z3 |
-| RyChiI1Y0ChiI2Y3 | BSMYUKAWA 1 | Re | MZ1Z2Z3 |
-| IyChiI1Y0ChiI2Y3 | IMBSMYUKAWA 1 | Im | MZ1Z2Z3 |
-| RyChiI1Y0ChiI2Ym3 | BSMYUKAWA 2 | Re | MZ1Z2Z3 |
-| IyChiI1Y0ChiI2Ym3 | IMBSMYUKAWA 2 | Im | MZ1Z2Z3 |
+| parameter | block | key | type | appears on block |
+| --- | --- | --- | --- | --- |
+| MChiI1Y0 | BSMMASS | 1 | mass | MASS, UMIXMZ1Z2Z3 |
+| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXMZ1Z2Z3 |
+| RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa | MASS, UMIXMZ1Z2Z3 |
+| IyChiI1Y0ChiI2Y3 | IMBSMYUKAWA | 1 | Im yukawa | MASS, UMIXMZ1Z2Z3 |
+| RyChiI1Y0ChiI2Ym3 | BSMYUKAWA | 2 | Re yukawa | MASS, UMIXMZ1Z2Z3 |
+| IyChiI1Y0ChiI2Ym3 | IMBSMYUKAWA | 2 | Im yukawa | MASS, UMIXMZ1Z2Z3 |
 
 ## Mass matrices
 
@@ -51,8 +51,3 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | ChiI1Y0Lw | LH WeylSpinor | 1 | 0 | 1 | () |
 | ChiI2Ym3Lw | LH WeylSpinor | 2 | -1/2 | 1 | () |
 | ChiI2Y3Lw | LH WeylSpinor | 2 | 1/2 | 1 | () |
-
-## Notes
-
-- v = 246.220569073486 GeV.
-- Complex couplings: y = Re y + i Im y, card entries `Ry...`, `Iy...`.

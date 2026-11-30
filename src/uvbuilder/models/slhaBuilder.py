@@ -235,8 +235,14 @@ def write_card(fr_model, card, path=None, values=None) -> Path:
 
     given = values is not None
     if not given:
-        values = {name: _number(lines[found[key]].split('#', 1)[0].split()[-1])
-                  for key, name in inputs.items()}
+        values, bad = {}, []
+        for key, name in inputs.items():
+            text = lines[found[key]].split('#', 1)[0].split()[-1]
+            values[name] = _number(text)
+            if not _finite(values[name]):
+                bad.append(f'{key[0]} {" ".join(map(str, key[1]))} ({name}) is {text!r}, not a number')
+        if bad:
+            raise ValueError(f'{card}: invalid input values:\n  ' + '\n  '.join(bad))
     masses, mixings = numeric_spectrum(fr_model)(values)
     numbers = {key: values[name] for key, name in inputs.items()} if given else {}
     numbers.update({('MASS', (pdg,)): mass for pdg, mass in masses.items()})

@@ -43,9 +43,9 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, its object
    representation `.pkl` (the input of `fill`) and the model report `.md`, and the list of
    models to `FOLDER/summary.txt`.
-2. **UFO.** Load the `.fr` in FeynRules together with the SM file `SMMod.fr` (shipped in
-   `src/uvbuilder/data/`; copy it to the FeynRules folder or give its full path) and
-   write the UFO:
+2. **UFO.** Load the `.fr` in FeynRules together with the SM file `SMMod.fr` (see
+   [The SM model file](#the-sm-model-file-smmodfr); copy it to the FeynRules folder or give
+   its full path) and write the UFO:
    ```
    Unprotect[Commutator, NonCommutativeMultiply, MatrixSymbol];
    FR$Parallel = False;
@@ -55,13 +55,36 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    WriteUFO[LSM + WeylToDirac[LBSM], Output -> "/path/to/<model>_UFO", AddDecays -> False];
    ```
    Then generate the UFO's `param_card.dat` with MadGraph5 (see `docs/tutorial.md`).
-3. **Choose the inputs.** The model report lists the input parameters (param_card entry,
-   type, the mass matrices each one enters) and the symbolic mass matrices. Set the
+3. **Choose the inputs.** The model report lists the input parameters (param_card block
+   and key, type, the blocks they appear on) and the symbolic mass matrices. Set the
    inputs in the param_card.
 4. **Fill.** `uvbuilder fill <model>.pkl <model>_UFO/param_card.dat` computes the masses
    and mixing matrices from the inputs and writes them into the card (over it, or to
    `-o FILE`), with the widths set to `DECAY Auto`; the branching ratios are computed by
    MadGraph5.
+
+## The SM model file (SMMod.fr)
+
+The generated `.fr` files are written for `SMMod.fr`, not for FeynRules' `SM.fr`: they use
+its classes and indices, and are loaded together with it.
+
+- **Where:** `src/uvbuilder/data/SMMod.fr` in the repository, installed with the package
+  (`python -c "import uvbuilder, pathlib; print(pathlib.Path(uvbuilder.__file__).parent / 'data' / 'SMMod.fr')"`).
+- **Differences from `SM.fr` (v1.4.7):**
+  - all fermions are Weyl spinors, like the new fields: left-handed doublets `LLw`, `QLw`,
+    right-handed singlets `eRw`, `uRw`, `dRw` and a right-handed neutrino `vRw` (for the
+    Dirac neutrino class); the left-handed conjugate of a right-handed field is `...Rwbar`
+    (e.g. `uRwbar`). The SM Lagrangian is `LSM := LGauge + WeylToDirac[LSMWeyl] + LHiggs + LGhost`;
+  - baryon and lepton numbers on the fermions, and the conjugate Higgs doublet `Phitilde`;
+  - the SU(2) representations of dimension 3 to 10 (indices `SU2d3`, ..., `SU2d10`, with
+    their generators) and the color sextet, so the generated files declare no gauge
+    representations;
+  - no `NP` interaction order;
+  - particle names, PDG codes, masses and SM parameters are those of `SM.fr`.
+- **Where it is used:** in FeynRules, `LoadModel["SMMod.fr", "<model>.fr"]` and
+  `WriteUFO[LSM + WeylToDirac[LBSM], ...]`; by `uvbuilder build`, which reads it to map the
+  SM fields to its classes and to rename new labels or parameters that would clash with
+  its names (with a warning).
 
 ## Input
 

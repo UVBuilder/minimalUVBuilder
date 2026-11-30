@@ -31,7 +31,8 @@ def test_build_writes_the_fr_and_pickle_of_each_model(tmp_path, capsys):
     assert summary.startswith(f'Generated 1 model at {tmp_path / "out"}\n\nsddm\n  Flavor eigenstates\n')
     report = (tmp_path / 'out' / 'sddm' / 'sddm.md').read_text()
     assert '### UMixMZ1Z2Z3: Majorana fermion, Takagi' in report
-    assert '| MChiI2Y3ChiI2Ym3 | BSMMASS 2 | mass |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
+    assert '| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXMZ1Z2Z3 |' in report
+    assert '| RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
     assert 'M$ModelName = "sddm";' in (tmp_path / 'out' / 'sddm' / 'sddm.fr').read_text()
     assert '[ChiI1Y0Lw, ChiI2Y3Lw, ChiI2Ym3Lw]' in capsys.readouterr().out
 
@@ -188,6 +189,6 @@ def test_report_writes_real_scalar_blocks_in_the_card_entries():
     from uvbuilder.report import model_report
     from tests.test_slhaBuilder import _sddm_model
     report = model_report(_sddm_model({'PhiI1Y0', 'PhiI2Y3'}))
-    assert ': real scalar, orthogonal' in report and '| M² |' in report
+    assert ': real scalar, orthogonal' in report and '| mass² |' in report
     # mu = Rmu + i Imu, no conjugate left
     assert r'\overline' not in report and r'\mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v' in report
