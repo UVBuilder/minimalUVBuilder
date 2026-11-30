@@ -89,9 +89,9 @@ Block BSMQUARTIC
 ## INFORMATION FOR BSMYUKAWA
 ###################################
 Block BSMYUKAWA 
-    1 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0cRbar 
-    2 5.00000000e-01 # RzPhiC3I1Y4B1ChiI1Y0tRbar 
-    3 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0uRbar 
+    1 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0uRbar 
+    2 0.00000000e+00 # RzPhiC3I1Y4B1ChiI1Y0cRbar 
+    3 5.00000000e-01 # RzPhiC3I1Y4B1ChiI1Y0tRbar 
 
 ###################################
 ## INFORMATION FOR CKMBLOCK
@@ -103,9 +103,9 @@ Block CKMBLOCK
 ## INFORMATION FOR IMBSMYUKAWA
 ###################################
 Block IMBSMYUKAWA 
-    1 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0cRbar 
-    2 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0tRbar 
-    3 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0uRbar 
+    1 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0uRbar 
+    2 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0cRbar 
+    3 0.000000e+00 # IzPhiC3I1Y4B1ChiI1Y0tRbar 
 
 ###################################
 ## INFORMATION FOR YUKAWA

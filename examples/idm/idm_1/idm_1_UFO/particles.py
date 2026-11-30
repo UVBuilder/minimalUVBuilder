@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Tue 24 Nov 2026 15:17:29
+# Date: Mon 30 Nov 2026 11:10:37
 
 
 from __future__ import division

@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Thu 26 Nov 2026 14:44:09
+# Date: Mon 30 Nov 2026 10:56:35
 
 
 
@@ -20,7 +20,7 @@ ZERO = Parameter(name = 'ZERO',
 MChiC3I1Y4B1ChiC3bI1Ym4Bm1 = Parameter(name = 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
                                        nature = 'external',
                                        type = 'real',
-                                       value = 1,
+                                       value = 1000,
                                        texname = '\\text{MChiC3I1Y4B1ChiC3bI1Ym4Bm1}',
                                        lhablock = 'BSMMASS',
                                        lhacode = [ 1 ])
@@ -28,7 +28,7 @@ MChiC3I1Y4B1ChiC3bI1Ym4Bm1 = Parameter(name = 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
 MPhiI1Y0 = Parameter(name = 'MPhiI1Y0',
                      nature = 'external',
                      type = 'real',
-                     value = 1,
+                     value = 1000,
                      texname = '\\text{MPhiI1Y0}',
                      lhablock = 'BSMMASS',
                      lhacode = [ 2 ])
@@ -41,27 +41,27 @@ lambdaPhiI1Y0PhiI1Y0 = Parameter(name = 'lambdaPhiI1Y0PhiI1Y0',
                                  lhablock = 'BSMQUARTIC',
                                  lhacode = [ 1 ])
 
+RzChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'RzChiC3I1Y4B1PhiI1Y0uRbar',
+                                      nature = 'external',
+                                      type = 'real',
+                                      value = 1,
+                                      texname = '\\text{RzChiC3I1Y4B1PhiI1Y0uRbar}',
+                                      lhablock = 'BSMYUKAWA',
+                                      lhacode = [ 1 ])
+
 RzChiC3I1Y4B1PhiI1Y0cRbar = Parameter(name = 'RzChiC3I1Y4B1PhiI1Y0cRbar',
                                       nature = 'external',
                                       type = 'real',
                                       value = 1,
                                       texname = '\\text{RzChiC3I1Y4B1PhiI1Y0cRbar}',
                                       lhablock = 'BSMYUKAWA',
-                                      lhacode = [ 1 ])
+                                      lhacode = [ 2 ])
 
 RzChiC3I1Y4B1PhiI1Y0tRbar = Parameter(name = 'RzChiC3I1Y4B1PhiI1Y0tRbar',
                                       nature = 'external',
                                       type = 'real',
                                       value = 1,
                                       texname = '\\text{RzChiC3I1Y4B1PhiI1Y0tRbar}',
-                                      lhablock = 'BSMYUKAWA',
-                                      lhacode = [ 2 ])
-
-RzChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'RzChiC3I1Y4B1PhiI1Y0uRbar',
-                                      nature = 'external',
-                                      type = 'real',
-                                      value = 1,
-                                      texname = '\\text{RzChiC3I1Y4B1PhiI1Y0uRbar}',
                                       lhablock = 'BSMYUKAWA',
                                       lhacode = [ 3 ])
 
@@ -73,27 +73,27 @@ cabi = Parameter(name = 'cabi',
                  lhablock = 'CKMBLOCK',
                  lhacode = [ 1 ])
 
+IzChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'IzChiC3I1Y4B1PhiI1Y0uRbar',
+                                      nature = 'external',
+                                      type = 'real',
+                                      value = 0,
+                                      texname = '\\text{IzChiC3I1Y4B1PhiI1Y0uRbar}',
+                                      lhablock = 'IMBSMYUKAWA',
+                                      lhacode = [ 1 ])
+
 IzChiC3I1Y4B1PhiI1Y0cRbar = Parameter(name = 'IzChiC3I1Y4B1PhiI1Y0cRbar',
                                       nature = 'external',
                                       type = 'real',
                                       value = 0,
                                       texname = '\\text{IzChiC3I1Y4B1PhiI1Y0cRbar}',
                                       lhablock = 'IMBSMYUKAWA',
-                                      lhacode = [ 1 ])
+                                      lhacode = [ 2 ])
 
 IzChiC3I1Y4B1PhiI1Y0tRbar = Parameter(name = 'IzChiC3I1Y4B1PhiI1Y0tRbar',
                                       nature = 'external',
                                       type = 'real',
                                       value = 0,
                                       texname = '\\text{IzChiC3I1Y4B1PhiI1Y0tRbar}',
-                                      lhablock = 'IMBSMYUKAWA',
-                                      lhacode = [ 2 ])
-
-IzChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'IzChiC3I1Y4B1PhiI1Y0uRbar',
-                                      nature = 'external',
-                                      type = 'real',
-                                      value = 0,
-                                      texname = '\\text{IzChiC3I1Y4B1PhiI1Y0uRbar}',
                                       lhablock = 'IMBSMYUKAWA',
                                       lhacode = [ 3 ])
 
@@ -411,6 +411,12 @@ CKM3x3 = Parameter(name = 'CKM3x3',
                    value = '1',
                    texname = '\\text{CKM3x3}')
 
+zChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'zChiC3I1Y4B1PhiI1Y0uRbar',
+                                     nature = 'internal',
+                                     type = 'complex',
+                                     value = 'complex(0,1)*IzChiC3I1Y4B1PhiI1Y0uRbar + RzChiC3I1Y4B1PhiI1Y0uRbar',
+                                     texname = '\\text{zChiC3I1Y4B1PhiI1Y0uRbar}')
+
 zChiC3I1Y4B1PhiI1Y0cRbar = Parameter(name = 'zChiC3I1Y4B1PhiI1Y0cRbar',
                                      nature = 'internal',
                                      type = 'complex',
@@ -422,12 +428,6 @@ zChiC3I1Y4B1PhiI1Y0tRbar = Parameter(name = 'zChiC3I1Y4B1PhiI1Y0tRbar',
                                      type = 'complex',
                                      value = 'complex(0,1)*IzChiC3I1Y4B1PhiI1Y0tRbar + RzChiC3I1Y4B1PhiI1Y0tRbar',
                                      texname = '\\text{zChiC3I1Y4B1PhiI1Y0tRbar}')
-
-zChiC3I1Y4B1PhiI1Y0uRbar = Parameter(name = 'zChiC3I1Y4B1PhiI1Y0uRbar',
-                                     nature = 'internal',
-                                     type = 'complex',
-                                     value = 'complex(0,1)*IzChiC3I1Y4B1PhiI1Y0uRbar + RzChiC3I1Y4B1PhiI1Y0uRbar',
-                                     texname = '\\text{zChiC3I1Y4B1PhiI1Y0uRbar}')
 
 PT1 = Parameter(name = 'PT1',
                 nature = 'internal',

@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Wed 25 Nov 2026 09:43:14
+# Date: Mon 30 Nov 2026 11:09:53
 
 
 
@@ -20,7 +20,7 @@ ZERO = Parameter(name = 'ZERO',
 MChiI1Y0 = Parameter(name = 'MChiI1Y0',
                      nature = 'external',
                      type = 'real',
-                     value = 1,
+                     value = 1000,
                      texname = '\\text{MChiI1Y0}',
                      lhablock = 'BSMMASS',
                      lhacode = [ 1 ])
@@ -28,7 +28,7 @@ MChiI1Y0 = Parameter(name = 'MChiI1Y0',
 MChiI2Y3ChiI2Ym3 = Parameter(name = 'MChiI2Y3ChiI2Ym3',
                              nature = 'external',
                              type = 'real',
-                             value = 1,
+                             value = 1000,
                              texname = '\\text{MChiI2Y3ChiI2Ym3}',
                              lhablock = 'BSMMASS',
                              lhacode = [ 2 ])
@@ -36,7 +36,7 @@ MChiI2Y3ChiI2Ym3 = Parameter(name = 'MChiI2Y3ChiI2Ym3',
 MChiI3Y0 = Parameter(name = 'MChiI3Y0',
                      nature = 'external',
                      type = 'real',
-                     value = 1,
+                     value = 1000,
                      texname = '\\text{MChiI3Y0}',
                      lhablock = 'BSMMASS',
                      lhacode = [ 3 ])
