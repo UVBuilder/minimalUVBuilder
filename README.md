@@ -7,7 +7,7 @@
   Minimal UV Builder
 </h1>
 
-Minimal UV Lagrangians from LHC signatures. Given a *protomodel* (the masses of new states and their decays), `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with its object representation (`.pkl`) and a model report (`.md`).
+Minimal UV Lagrangians from LHC signatures. Input: particle spectra and decays. Output: UV models of the input spectrum. Given the masses of new states and their decays, `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with its object representation (`.pkl`) and a model report (`.md`).
 
 ## Installation
 
@@ -25,10 +25,10 @@ UFO and generate its ```param_card```.
 ## Workflow
 
 ```
-protomodel (.dict)
-   |  uvbuilder build -o FOLDER
+input spectrum and decays (.dict)
+   |  uvbuilder build INPUT.dict -o FOLDER
    v
-FOLDER/<model>/<model>.fr .pkl .md         one set per model
+FOLDER/<model>/<model>.fr .pkl .md         one set per model; FOLDER/summary.txt
    |  FeynRules: WriteUFO; MadGraph5: param_card.dat
    v
 <model>_UFO/param_card.dat                 set the input parameters
@@ -37,10 +37,12 @@ FOLDER/<model>/<model>.fr .pkl .md         one set per model
 param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
 ```
 
-1. **Build.** `uvbuilder build PROTOMODEL.dict` lists the models, with their multiplets
-   and the gauge components of each state; with `-o FOLDER` it writes, for each, a
-   folder `<model>` with the FeynRules file `.fr`, its object representation `.pkl` (the
-   input of `fill`) and the model report `.md`.
+1. **Build.** `uvbuilder build INPUT.dict` lists the models: for each, its flavor
+   eigenstates (the multiplets) and its mass eigenstates (the input particles, as linear
+   combinations of gauge components). `uvbuilder build INPUT.dict -o FOLDER` writes, for
+   each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, its object
+   representation `.pkl` (the input of `fill`) and the model report `.md`, and the list of
+   models to `FOLDER/summary.txt`.
 2. **UFO.** Load the `.fr` in FeynRules together with the SM file `SMMod.fr` (shipped in
    `src/uvbuilder/data/`; copy it to the FeynRules folder or give its full path) and
    write the UFO:
@@ -61,9 +63,9 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    `-o FILE`), with the widths set to `DECAY Auto`; the branching ratios are computed by
    MadGraph5.
 
-## Protomodels
+## Input
 
-A protomodel is a `.dict` file holding a dictionary of masses, decays and labels, with
+The input is a `.dict` file holding a dictionary of masses, decays and labels, with
 optional settings of the models. The stop example of the tutorial
 (`examples/stop/stop.dict`), with every option:
 
@@ -89,21 +91,21 @@ optional settings of the models. The stop example of the tutorial
 ## Command line
 
 ```
-uvbuilder build PROTOMODEL.dict [-o FOLDER] [--name NAME] [-s scalar|fermion|both]
-                                [-q none|B=0,D=1 ...] [--author NAME ...] [--version V]
+uvbuilder build INPUT.dict [-o FOLDER] [--name NAME] [-s scalar|fermion|both]
+                           [-q none|B=0,D=1 ...] [--author NAME ...] [--version V]
 uvbuilder fill MODEL.pkl CARD [-o OUTPUT]
 uvbuilder -v ...             debug messages, e.g. why candidate models were rejected
 ```
 
 - `-o`, `--out`: folder of the models, one subfolder per model.
-- `--name`: model name, default the protomodel file name (`model-1.dict` -> `model_1`);
+- `--name`: model name, default the input file name (`model-1.dict` -> `model_1`);
   the models are numbered `<name>_1`, `<name>_2`, ...
 - `-s`, `--dm-spin`: spin of the DM candidate, default both.
 - `-q`, `--dm-charges`: global U(1) charges of the DM (`B`, `L`, `D`); default `none`, no
   charge tracked. Repeat the option for alternatives.
 - `--author`, `--version`: `M$Information` of the `.fr` files, default `UVBuilder` and
   `1.0`; repeat `--author` for several authors.
-- These options override those of the protomodel file.
+- These options override those of the input file.
 
 Note: nothing is written without `--out`.
 
@@ -117,16 +119,17 @@ eigenstates given by U times the mass eigenstates and the columns in ascending m
 param_card blocks of the mixing matrices; the real basis of neutral complex scalars; the
 treatment of complex couplings; and the notation of the model reports.
 
-Validity is checked at tree level: a decay of one new state into another and an SM
-particle needs a coupling between their fields that emits that particle. The masses are
-not checked: a valid model may be unable to reproduce the protomodel's spectrum.
+A model is kept when every decay of the input comes from a tree-level coupling: a decay
+of one new state into another and an SM particle needs a coupling between their fields
+that emits that particle. The masses are not checked: a model may be unable to reproduce
+the input spectrum.
 
 ## Examples
 
-`examples/` holds the protomodels and their models (`.fr`, `.pkl`, `.md`, UFOs); the
+`examples/` holds the input spectra and their models (`.fr`, `.pkl`, `.md`, UFOs); the
 tutorial (`docs/tutorial.md`) goes through them.
 
-| folder | protomodel |
+| folder | input |
 |---|---|
 | `stop` | stop -> top + DM |
 | `sddm` | singlet-doublet dark matter |
@@ -145,7 +148,7 @@ pytest -m slow      # long-running tests
 ```
 src/uvbuilder/
   cli.py              command line interface
-  modelBuilder/       protomodel -> candidate multiplet models (ModelBuilder)
+  modelBuilder/       input spectrum -> candidate multiplet models (ModelBuilder)
   models/             final states, particles, multiplets, FeynRules output; param_card
                       builder
   partition/          partitions of states into multiplets, mixing blocks
@@ -158,7 +161,7 @@ src/uvbuilder/
   data/SMMod.fr       SM model file for FeynRules
 docs/conventions.md   conventions
 docs/tutorial.md      tutorial
-examples/             protomodels and their models
+examples/             input spectra and their models
 scripts/dump_reserved_symbols.wl
                       dumps the Mathematica and FeynRules symbol lists into
                       src/uvbuilder/tools/reserved/ (names a model must not use)

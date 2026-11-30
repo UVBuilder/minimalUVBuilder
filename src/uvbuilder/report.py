@@ -93,7 +93,7 @@ def model_report(fr_model) -> str:
     kind = {q: KIND[b.type] for (b, *_), _ in blocks.values() for q in b.particles}
     states = sorted(kind, key=lambda q: q.pdg)
     out += _table([[label(q), str(q.pdg), kind[q], str(q.eCharge), f'{q.mass}'] for q in states],
-                  ['state', 'PDG', 'kind', 'charge', 'mass (protomodel)']) + ['']
+                  ['state', 'PDG', 'kind', 'charge', 'mass (input)']) + ['']
     # which mass matrices each parameter enters
     entering = {}
     for key, (_, M) in blocks.items():

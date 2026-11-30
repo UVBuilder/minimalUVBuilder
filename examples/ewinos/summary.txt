@@ -1,0 +1,65 @@
+Generated 5 models at examples/ewinos
+
+ew_ymi2l51r_1
+  Flavor eigenstates
+    spin    SU(3)  SU(2)  Y    charges  multiplet label
+    Scalar  1      1      0             PhiI1Y0F1
+    Scalar  1      1      0             PhiI1Y0F2
+    Scalar  1      1      1             PhiI1Y6
+    Scalar  1      2      1/2           PhiI2Y3
+
+  Mass eigenstates
+    Particle     spin            Linear combination of
+    C1 C2        complex scalar  PhiI1Y6q3, PhiI2Y3q3
+    N1 N2 N3 N4  real scalar     PhiI1Y0q0F1, PhiI1Y0q0F2, PhiI2Y3q0_R, PhiI2Y3q0_I
+
+ew_ymi2l51r_2
+  Flavor eigenstates
+    spin    SU(3)  SU(2)  Y    charges  multiplet label
+    Scalar  1      1      0             PhiI1Y0
+    Scalar  1      2      1/2           PhiI2Y3
+    Scalar  1      3      0             PhiI3Y0
+
+  Mass eigenstates
+    Particle     spin            Linear combination of
+    C1 C2        complex scalar  PhiI2Y3q3, PhiI3Y0q3
+    N1 N2 N3 N4  real scalar     PhiI1Y0q0, PhiI2Y3q0_R, PhiI2Y3q0_I, PhiI3Y0q0
+
+ew_ymi2l51r_3
+  Flavor eigenstates
+    spin    SU(3)  SU(2)  Y    charges  multiplet label
+    Scalar  1      2      1/2           PhiI2Y3F1
+    Scalar  1      2      1/2           PhiI2Y3F2
+
+  Mass eigenstates
+    Particle     spin            Linear combination of
+    C1 C2        complex scalar  PhiI2Y3q3F1, PhiI2Y3q3F2
+    N1 N2 N3 N4  real scalar     PhiI2Y3q0F1_R, PhiI2Y3q0F1_I, PhiI2Y3q0F2_R, PhiI2Y3q0F2_I
+
+ew_ymi2l51r_4
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y     charges  multiplet label
+    LH WeylSpinor  1      1      0              ChiI1Y0F1Lw
+    LH WeylSpinor  1      1      0              ChiI1Y0F2Lw
+    LH WeylSpinor  1      1      1              ChiI1Y6Lw
+    LH WeylSpinor  1      1      -1             ChiI1Ym6Lw
+    LH WeylSpinor  1      2      1/2            ChiI2Y3Lw
+    LH WeylSpinor  1      2      -1/2           ChiI2Ym3Lw
+
+  Mass eigenstates
+    Particle     spin              Linear combination of
+    C1 C2        Dirac fermion     ChiI1Y6q3, ChiI2Y3q3 | ChiI1Ym6qm3, ChiI2Ym3qm3
+    N1 N2 N3 N4  Majorana fermion  ChiI1Y0q0F1, ChiI1Y0q0F2, ChiI2Y3q0, ChiI2Ym3q0
+
+ew_ymi2l51r_5
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y     charges  multiplet label
+    LH WeylSpinor  1      1      0              ChiI1Y0Lw
+    LH WeylSpinor  1      2      1/2            ChiI2Y3Lw
+    LH WeylSpinor  1      2      -1/2           ChiI2Ym3Lw
+    LH WeylSpinor  1      3      0              ChiI3Y0Lw
+
+  Mass eigenstates
+    Particle     spin              Linear combination of
+    C1 C2        Dirac fermion     ChiI2Y3q3, ChiI3Y0q3 | ChiI2Ym3qm3, ChiI3Y0qm3
+    N1 N2 N3 N4  Majorana fermion  ChiI1Y0q0, ChiI2Y3q0, ChiI2Ym3q0, ChiI3Y0q0

@@ -20,9 +20,12 @@ def _undated(text):
 @pytest.mark.parametrize('protomodel', PROTOMODELS, ids=lambda p: p.stem)
 def test_example_is_reproduced(protomodel, tmp_path):
     assert main(['build', str(protomodel), '-o', str(tmp_path)] + AUTHORS) == 0
-    built = sorted(p.name for p in tmp_path.iterdir())
+    built = sorted(p.name for p in tmp_path.iterdir() if p.is_dir())
     stored = sorted(p.name for p in protomodel.parent.iterdir() if p.is_dir())
     assert built == stored
+    # the summary, below its first line (which names the output folder)
+    summary = lambda folder: (folder / 'summary.txt').read_text(encoding='utf-8').split('\n', 1)[1]
+    assert summary(tmp_path) == summary(protomodel.parent)
     for name in built:
         for suffix in ('.fr', '.md'):
             new = (tmp_path / name / f'{name}{suffix}').read_text(encoding='utf-8')

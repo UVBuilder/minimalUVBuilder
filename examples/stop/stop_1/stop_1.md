@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (protomodel) |
+| state | PDG | kind | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | T1 | 1000006 | Dirac fermion | 2/3 | 1.00E+03 [GeV] |
 | X1 | 1000022 | real scalar | 0 | 2.00E+02 [GeV] |

@@ -4,7 +4,7 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 
 ## Mass eigenstates
 
-| state | PDG | kind | charge | mass (protomodel) |
+| state | PDG | kind | charge | mass (input) |
 | --- | --- | --- | --- | --- |
 | Z1 | 1000022 | Majorana fermion | 0 | 1.09E+02 [GeV] |
 | Z2 | 1000023 | Majorana fermion | 0 | 2.90E+02 [GeV] |

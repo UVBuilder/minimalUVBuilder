@@ -1,0 +1,22 @@
+Generated 2 models at examples/idm
+
+idm_1
+  Flavor eigenstates
+    spin    SU(3)  SU(2)  Y    charges  multiplet label
+    Scalar  1      2      1/2           PhiI2Y3
+
+  Mass eigenstates
+    Particle  spin            Linear combination of
+    Hp        complex scalar  PhiI2Y3q3
+    H0 A0     real scalar     PhiI2Y3q0_R, PhiI2Y3q0_I
+
+idm_2
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y     charges  multiplet label
+    LH WeylSpinor  1      2      1/2            ChiI2Y3Lw
+    LH WeylSpinor  1      2      -1/2           ChiI2Ym3Lw
+
+  Mass eigenstates
+    Particle  spin              Linear combination of
+    Hp        Dirac fermion     ChiI2Y3q3 | ChiI2Ym3qm3
+    H0 A0     Majorana fermion  ChiI2Y3q0, ChiI2Ym3q0

@@ -14,9 +14,9 @@ import warnings
 from pathlib import Path
 
 USAGE = '''
-  uvbuilder build PROTOMODEL.dict [-o FOLDER] [-s SPIN] [-q CHARGES]
-                                 [--name N] [--author A] [--version V]
-                                  valid models of a protomodel (<model>/<model>.fr, .pkl, .md with --out)
+  uvbuilder build INPUT.dict [-o FOLDER] [-s SPIN] [-q CHARGES]
+                            [--name N] [--author A] [--version V]
+                                  UV models of the input spectrum (<model>/<model>.fr, .pkl, .md with -o)
   uvbuilder fill MODEL.pkl CARD   masses, mixing matrices and DECAY Auto from the inputs
 '''
 
@@ -27,7 +27,7 @@ def _protomodel(path: Path) -> dict:
     builder, with the optional keys `name`, `author`, `version`, `dm_spin` and
     `dm_charges` (values as on the command line). Read as a literal, never executed.'''
     if path.suffix != '.dict':
-        raise ValueError(f'{path}: the protomodel is a .dict file')
+        raise ValueError(f'{path}: the input is a .dict file (particle spectrum and decays)')
     try:
         data = ast.literal_eval(path.read_text(encoding='utf-8'))
     except (SyntaxError, ValueError) as error:
@@ -89,28 +89,29 @@ def _dm_reps(args, given: dict) -> dict:
     return dm
 
 
-def _columns(rows) -> list:
+def _columns(rows, indent='    ') -> list:
     '''rows as lines of left-aligned columns.'''
     widths = [max(len(r[i]) for r in rows) for i in range(len(rows[0]))]
-    return ['  ' + '  '.join(c.ljust(w) for c, w in zip(r, widths)).rstrip() for r in rows]
+    return [indent + '  '.join(c.ljust(w) for c, w in zip(r, widths)).rstrip() for r in rows]
 
 
 def _describe(fr_model) -> str:
-    '''The model's multiplets (spin, SU(3), SU(2), Y, global charges) and its states (kind
-    and the gauge components of their mixing block; the two sides of a Dirac block are
-    separated by |).'''
+    '''The model's flavor eigenstates (the multiplets: spin, SU(3), SU(2), Y, global charges,
+    label) and its mass eigenstates (the input particles: kind, and the linear combination
+    of gauge components they are made of; the two sides of a Dirac block are separated
+    by |).'''
     from uvbuilder.models.slhaBuilder import _declared
     from uvbuilder.report import KIND
-    multiplets = [['multiplet', 'spin', 'SU(3)', 'SU(2)', 'Y', 'charges']]
+    multiplets = [['spin', 'SU(3)', 'SU(2)', 'Y', 'charges', 'multiplet label']]
     for m in sorted(fr_model.multiplet_model.non_conjugated_multiplets, key=lambda m: m.fr_symbol()):
         r = m.rep
-        multiplets.append([m.fr_symbol(), str(r.spin), str(r.colordim), str(r.isospin.dim),
-                           str(r.hypercharge), str(r.globalU1s).strip('()')])
+        multiplets.append([str(r.spin), str(r.colordim), str(r.isospin.dim),
+                           str(r.hypercharge), str(r.globalU1s).strip('()'), m.fr_symbol()])
     label = lambda q: fr_model.renames['particle'].get(q.label, q.label)
     declared = _declared(fr_model)
     matrices = fr_model.mixings.get_mixing_matrices()
     rights = {m.particles: m for m in matrices if m.is_right_block}
-    states = [['state', 'kind', 'components']]
+    states = [['Particle', 'spin', 'Linear combination of']]
     for m in sorted((m for m in matrices if not m.is_right_block), key=lambda m: m.standard_symbol):
         if m.type == 'ComplexScalar':
             components = [f.label for f in m.f_components]
@@ -120,12 +121,14 @@ def _describe(fr_model) -> str:
         if m.type == 'DiracSpinor':
             components += ' | ' + ', '.join(f.label for f in rights[m.particles].f_components)
         states.append([' '.join(label(q) for q in m.particles), KIND[m.type], components])
-    return '\n'.join([fr_model.name] + _columns(multiplets) + _columns(states))
+    return '\n'.join([fr_model.name, '  Flavor eigenstates'] + _columns(multiplets)
+                     + ['', '  Mass eigenstates'] + _columns(states))
 
 
 def build(args):
-    '''`uvbuilder build`: lists the valid models of the protomodel; with --out, writes each
-    to <out>/<model>/ as .fr, .pkl and .md. Exit code 1 if there is no valid model.'''
+    '''`uvbuilder build`: lists the UV models of the input spectrum; with -o, writes each
+    to <out>/<model>/ as .fr, .pkl and .md, and their descriptions to <out>/summary.txt.
+    Exit code 1 if no model is found.'''
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
     options = _protomodel(args.protomodel)
@@ -142,12 +145,13 @@ def build(args):
     out = Path(args.out or '.')
     models = ModelBuilder(**options).generateFeynRulesModels(
         outputFile=str(out / f'{name}.fr'), name=name, **info)
-    count = 0
+    count, descriptions = 0, []
     for fr_model in models:
         multiplets = ', '.join(sorted(m.fr_symbol() for m in
                                       fr_model.multiplet_model.non_conjugated_multiplets))
+        descriptions.append(_describe(fr_model))
         if args.out is None:
-            print(_describe(fr_model) + '\n')
+            print(descriptions[-1] + '\n')
         else:
             # each model in its own folder: <out>/<model>/<model>.fr, .pkl, .md
             folder = out / fr_model.name
@@ -159,10 +163,14 @@ def build(args):
             print(f'{folder}/  {Path(fr_model.output_file).name}  {pickle.name}  {report.name}  [{multiplets}]')
         count += 1
     if not count:
-        print('no valid model (run with -v to see why the candidates were rejected)')
+        print('no UV model found for this input (run with -v to see why the candidates were rejected)')
         return 1
     if args.out is None:
         print("nothing written: use -o FOLDER to write each model's .fr, .pkl and .md")
+    else:
+        header = f'Generated {count} model{"s" if count > 1 else ""} at {out}'
+        (out / 'summary.txt').write_text('\n\n'.join([header] + descriptions) + '\n', encoding='utf-8')
+        print(f'{header} (summary in {out / "summary.txt"})')
     return 0
 
 
@@ -179,7 +187,8 @@ def main(argv=None) -> int:
     '''Entry point of the `uvbuilder` command. Returns the exit code; errors in the input
     are printed, not raised.'''
     parser = argparse.ArgumentParser(prog='uvbuilder', epilog='commands:' + USAGE,
-                                     description='Minimal UV Lagrangians from protomodels.',
+                                     description='Input: particle spectra and decays. '
+                                                 'Output: UV models of the input spectrum.',
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('-v', '--verbose', action='store_true', help='debug messages')
     # -v also after the command (uvbuilder build x.dict -v); SUPPRESS keeps the value given before it
@@ -188,10 +197,10 @@ def main(argv=None) -> int:
                          help='debug messages, e.g. why candidate models were rejected')
     commands = parser.add_subparsers(dest='command', required=True)
 
-    p = commands.add_parser('build', help='FeynRules models of a protomodel', parents=[verbose])
-    p.add_argument('protomodel', type=Path,
-                   help='.dict file with the protomodel')
-    p.add_argument('--name', help='model name (default: the protomodel file name)')
+    p = commands.add_parser('build', help='UV models of an input spectrum', parents=[verbose])
+    p.add_argument('protomodel', type=Path, metavar='INPUT',
+                   help='.dict file with the particle spectrum and decays')
+    p.add_argument('--name', help='model name (default: the input file name)')
     p.add_argument('--author', action='append',
                    help='author of the models (default: UVBuilder); repeat for several')
     p.add_argument('--version', help='version of the models (default: 1.0)')

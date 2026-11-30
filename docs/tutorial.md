@@ -15,14 +15,14 @@ The examples, from [`examples/`](../examples/):
 1. a stop decaying to a top and the dark matter: the full workflow, from the dictionary
    to a filled param_card;
 2. singlet-doublet dark matter: a mass matrix with mixing;
-3. a dictionary whose valid model cannot reproduce its masses.
+3. an input spectrum that a model can only reproduce with degenerate masses.
 
 They assume `uvbuilder` is installed (see the [README](../README.md)), and FeynRules and MadGraph5 for
 the UFO steps. The conventions are in [`docs/conventions.md`](conventions.md).
 
 ## 1. Stop -> top + DM
 
-### Writing the protomodel
+### Writing the input
 
 [`examples/stop/stop.dict`](../examples/stop/stop.dict):
 
@@ -59,28 +59,35 @@ uvbuilder build stop.dict
 
 ```
 stop_1
-  multiplet         spin           SU(3)  SU(2)  Y     charges
-  ChiC3I1Y4B1Lw     LH WeylSpinor  3      1      2/3   B=1/3
-  ChiC3bI1Ym4Bm1Lw  LH WeylSpinor  3*     1      -2/3  B=-1/3
-  PhiI1Y0           Scalar         1      1      0     B=0
-  state  kind           components
-  T1     Dirac fermion  ChiC3I1Y4B1q2 | ChiC3bI1Ym4Bm1qm2
-  X1     real scalar    PhiI1Y0q0
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y     charges  multiplet label
+    LH WeylSpinor  3      1      2/3   B=1/3    ChiC3I1Y4B1Lw
+    LH WeylSpinor  3*     1      -2/3  B=-1/3   ChiC3bI1Ym4Bm1Lw
+    Scalar         1      1      0     B=0      PhiI1Y0
+
+  Mass eigenstates
+    Particle  spin           Linear combination of
+    T1        Dirac fermion  ChiC3I1Y4B1q2 | ChiC3bI1Ym4Bm1qm2
+    X1        real scalar    PhiI1Y0q0
 
 stop_2
-  multiplet    spin           SU(3)  SU(2)  Y    charges
-  ChiI1Y0Lw    LH WeylSpinor  1      1      0    B=0
-  PhiC3I1Y4B1  Scalar         3      1      2/3  B=1/3
-  state  kind              components
-  T1     complex scalar    PhiC3I1Y4B1q2
-  X1     Majorana fermion  ChiI1Y0q0
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y    charges  multiplet label
+    LH WeylSpinor  1      1      0    B=0      ChiI1Y0Lw
+    Scalar         3      1      2/3  B=1/3    PhiC3I1Y4B1
+
+  Mass eigenstates
+    Particle  spin              Linear combination of
+    T1        complex scalar    PhiC3I1Y4B1q2
+    X1        Majorana fermion  ChiI1Y0q0
 
 nothing written: use -o FOLDER to write each model's .fr, .pkl and .md
 ```
 
-Each model lists its multiplets, with their quantum numbers, and the states of the
-protomodel, with the gauge components they are made of (for a Dirac fermion, the two
-Weyl spinors separated by `|`; states that mix share a line). The builder finds two
+Each model lists its flavor eigenstates, the multiplets with their quantum numbers and
+labels, and its mass eigenstates: the particles of the input, each the linear combination
+of gauge components it is made of (for a Dirac fermion, the two Weyl spinors separated by
+`|`; particles that mix share a line). The builder finds two
 models in which T1 -> t X1 comes from a renormalizable coupling:
 
 - `stop_1`: T1 is a Dirac fermion, a color triplet with hypercharge 2/3 and baryon
@@ -103,12 +110,15 @@ uvbuilder build stop.dict -q none
 ```
 ...
 stop_2
-  multiplet  spin           SU(3)  SU(2)  Y    charges
-  ChiI1Y0Lw  LH WeylSpinor  1      1      0
-  PhiC3I1Y4  Scalar         3      1      2/3
-  state  kind              components
-  T1     complex scalar    PhiC3I1Y4q2
-  X1     Majorana fermion  ChiI1Y0q0
+  Flavor eigenstates
+    spin           SU(3)  SU(2)  Y    charges  multiplet label
+    LH WeylSpinor  1      1      0             ChiI1Y0Lw
+    Scalar         3      1      2/3           PhiC3I1Y4
+
+  Mass eigenstates
+    Particle  spin              Linear combination of
+    T1        complex scalar    PhiC3I1Y4q2
+    X1        Majorana fermion  ChiI1Y0q0
 ```
 
 Here the Lagrangians are the same: no coupling of these fields violates baryon number.
@@ -121,11 +131,12 @@ uvbuilder build stop.dict -o .
 ```
 stop_1/  stop_1.fr  stop_1.pkl  stop_1.md  [ChiC3I1Y4B1Lw, ChiC3bI1Ym4Bm1Lw, PhiI1Y0]
 stop_2/  stop_2.fr  stop_2.pkl  stop_2.md  [ChiI1Y0Lw, PhiC3I1Y4B1]
+Generated 2 models at . (summary in summary.txt)
 ```
 
 Each folder holds the FeynRules model file (`.fr`), its object representation (`.pkl`,
-read by `uvbuilder fill`) and the model report (`.md`). The rest of this section follows
-`stop_2`.
+read by `uvbuilder fill`) and the model report (`.md`); `summary.txt` lists the models as
+above. The rest of this section follows `stop_2`.
 
 ### Reading the model report
 
@@ -199,7 +210,7 @@ python write_param_card.py
 
 ### Choosing the inputs
 
-To reproduce the protomodel masses, take X1 at 200 GeV and the couplings of the stop to
+To reproduce the input masses, take X1 at 200 GeV and the couplings of the stop to
 the top and to the Higgs at 0.5; the stop mass parameter then follows from the formula
 above:
 
@@ -306,7 +317,7 @@ With the inputs
 | IyChiI1Y0ChiI2Y3, IyChiI1Y0ChiI2Ym3 | 0 |
 
 `uvbuilder fill` (after the UFO and param_card steps of section 1) gives the masses of
-the protomodel, Z1 = 109.281, Z2 = 289.840, W1 = 200 and Z3 = 430.559 GeV, and the mixing
+the input, Z1 = 109.281, Z2 = 289.840, W1 = 200 and Z3 = 430.559 GeV, and the mixing
 matrix U, with the gauge eigenstates given by U times the mass eigenstates:
 
 ```
@@ -323,13 +334,13 @@ neutralino mixing matrix in `NMIX` and `IMNMIX`). The column of Z2 is imaginary:
 real symmetric mass matrix has a negative eigenvalue there, and the factor i makes the
 physical mass positive.
 
-## 3. A valid model that cannot reproduce the masses
+## 3. A model that cannot reproduce the masses
 
 [`examples/idm/idm.dict`](../examples/idm/idm.dict) has the states of an inert doublet ([Deshpande, Ma](https://doi.org/10.1103/PhysRevD.18.2574);
 [Barbieri, Hall, Rychkov](https://arxiv.org/abs/hep-ph/0603188)): H0 (100 GeV),
 A0 (200 GeV) and Hp (250 GeV), with A0 -> H0 Z and Hp -> H0 W. Besides the inert doublet
 itself (`idm_1`), the builder finds a pair of fermion doublets (`idm_2`,
-`[ChiI2Y3Lw, ChiI2Ym3Lw]`). Its report ([`idm_2/idm_2.md`](../examples/idm/idm_2/idm_2.md)) shows that it cannot reproduce the protomodel: a
+`[ChiI2Y3Lw, ChiI2Ym3Lw]`). Its report ([`idm_2/idm_2.md`](../examples/idm/idm_2/idm_2.md)) shows that it cannot reproduce the input: a
 single parameter fixes every mass,
 
 ```math
@@ -342,7 +353,7 @@ single parameter fixes every mass,
 
 so H0 and A0 are degenerate, and Hp has the same mass: two doublets with opposite
 hypercharge have no renormalizable coupling to the Higgs that would split them. The
-model is valid, since validity checks the couplings at tree level and not the masses,
+builder keeps the model, since it checks the couplings at tree level and not the masses,
 but `fill` warns:
 
 ```

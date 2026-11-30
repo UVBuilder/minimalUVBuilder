@@ -27,6 +27,8 @@ def test_build_writes_the_fr_and_pickle_of_each_model(tmp_path, capsys):
     source = _sddm(tmp_path)
     assert main(['build', str(source), '--out', str(tmp_path / 'out')]) == 0
     assert sorted(p.name for p in (tmp_path / 'out' / 'sddm').iterdir()) == ['sddm.fr', 'sddm.md', 'sddm.pkl']
+    summary = (tmp_path / 'out' / 'summary.txt').read_text()
+    assert summary.startswith(f'Generated 1 model at {tmp_path / "out"}\n\nsddm\n  Flavor eigenstates\n')
     report = (tmp_path / 'out' / 'sddm' / 'sddm.md').read_text()
     assert '### UMixMZ1Z2Z3: Majorana fermion, Takagi' in report
     assert '| MChiI2Y3ChiI2Ym3 | BSMMASS 2 | mass |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
@@ -90,9 +92,10 @@ def test_build_writes_nothing_without_out(tmp_path, monkeypatch, capsys):
     assert main(['build', str(source)]) == 0
     out = capsys.readouterr().out
     assert out.startswith('sddm\n') and 'nothing written' in out
-    assert '  ChiI2Ym3Lw  LH WeylSpinor  1      2      -1/2' in out
-    assert '  W1        Dirac fermion     ChiI2Y3q3 | ChiI2Ym3qm3' in out
-    assert '  Z1 Z2 Z3  Majorana fermion  ChiI1Y0q0, ChiI2Y3q0, ChiI2Ym3q0' in out
+    assert '  Flavor eigenstates\n' in out and '\n\n  Mass eigenstates\n' in out
+    assert '    LH WeylSpinor  1      2      -1/2  ' in out and out.count('ChiI2Ym3Lw') == 1
+    assert '    W1        Dirac fermion     ChiI2Y3q3 | ChiI2Ym3qm3' in out
+    assert '    Z1 Z2 Z3  Majorana fermion  ChiI1Y0q0, ChiI2Y3q0, ChiI2Ym3q0' in out
     assert sorted(p.name for p in tmp_path.iterdir()) == ['sddm.dict']
 
 
@@ -123,7 +126,7 @@ def test_build_reads_a_dict_file(tmp_path):
 def test_build_needs_a_dict_file_with_the_protomodel(tmp_path, capsys):
     (tmp_path / 'model.slha').write_text('BLOCK MASS\n')
     assert main(['build', str(tmp_path / 'model.slha')]) == 1
-    assert 'the protomodel is a .dict file' in capsys.readouterr().err
+    assert 'the input is a .dict file' in capsys.readouterr().err
     (tmp_path / 'code.dict').write_text("__import__('os').system('echo hi')")
     assert main(['build', str(tmp_path / 'code.dict')]) == 1
     assert 'is not a dictionary literal' in capsys.readouterr().err
