@@ -27,7 +27,7 @@ M$ModelName = "ew_ymi2l51r_2";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "25.11.2026"
+  Date    -> "30.11.2026"
 };
 
 FeynmanGauge = True;
@@ -52,7 +52,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Mass of PhiI1Y0"
   },
@@ -60,7 +60,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Mass of PhiI2Y3"
   },
@@ -68,7 +68,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 3,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Mass of PhiI3Y0"
   },

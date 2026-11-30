@@ -30,7 +30,7 @@ M$ModelName = "ew_ymi2l51r_4";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "25.11.2026"
+  Date    -> "30.11.2026"
 };
 
 FeynmanGauge = True;
@@ -55,7 +55,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Majorana mass of ChiI1Y0F1"
   },
@@ -63,7 +63,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Majorana mass of ChiI1Y0F2"
   },
@@ -71,7 +71,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 3,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Dirac mass of ChiI1Ym6 ChiI1Y6"
   },
@@ -79,7 +79,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 4,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Dirac mass of ChiI2Ym3 ChiI2Y3"
   },

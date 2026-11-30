@@ -30,6 +30,22 @@ from uvbuilder.states.particle import Particle
 
 REPOSITORY = 'https://github.com/UVBuilder/minimalUVBuilder'
 
+
+def _family_blind(text: str) -> str:
+    '''text with the SM labels of the second and third families replaced by the first
+    (zXcRbar, zXtRbar -> zXuRbar). Sorting by it keeps the couplings that differ only by
+    family together and in the order they are created: u, c, t, as in SM_MULTIPLETS.'''
+    from uvbuilder.states.SMfields import SM_MULTIPLETS
+    first = {m.rep: m for m in SM_MULTIPLETS if m.index == 1}
+    later = {}
+    for m in SM_MULTIPLETS:
+        if m.index > 1 and m.rep in first:
+            later[m.label] = first[m.rep].label
+            later[m.conjugateMultiplet.label] = first[m.rep].conjugateMultiplet.label
+    # longest labels first, so that tRbar is not read as tR + bar
+    pattern = '|'.join(sorted(map(re.escape, later), key=len, reverse=True))
+    return re.sub(pattern, lambda match: later[match.group(0)], text)
+
 class FRIndex(object):
     """
     Describes a single FeynRules Index and its style.
@@ -411,16 +427,21 @@ class FeynRulesModel(object):
 
     def parameters(self) -> List[FRParameter]:
         '''M$Parameters in output order: by sector (SECTORS order), External then
-        Internal, sorted by name (real and imaginary parts adjacent). OrderBlock
+        Internal, sorted by name (real and imaginary parts adjacent; the SM families of one
+        coupling in generation order, see _family_blind). OrderBlock
         numbers the scalar External entries within each block; the two parts of a
         complex coupling share their number (BLOCK, IMBLOCK).'''
         parameters = self._chunks.get('Parameters', [])
+        created = {}
+        for p in parameters:
+            created.setdefault(p.base, len(created))
         ordered = []
         for sector, _, _ in SECTORS:
             for kind in ('External', 'Internal'):
                 numbers = {}
+                # by name, the families of one coupling in generation order (u, c, t)
                 for p in sorted((p for p in parameters if p.sector == sector and p.kind == kind),
-                                key=lambda p: p.sort_key):
+                                key=lambda p: (_family_blind(p.base), created[p.base], p.sort_key[1])):
                     options = dict(p.options)
                     if kind == 'External' and 'BlockName' in options and 'Indices' not in options:
                         number = numbers.setdefault(p.base, len(numbers) + 1)
@@ -464,7 +485,7 @@ class FeynRulesModel(object):
             for title, terms in groups:
                 if len(groups) > 1:
                     lines.append(f'{indent}(* {title} *)')
-                terms = sorted(t.strip() for t in terms)
+                terms = sorted((t.strip() for t in terms), key=_family_blind)
                 lines += [f'{indent}{t if t.startswith(("+", "-")) else "+ " + t}' for t in terms]
             if not lines:
                 return f'{name} := 0;'

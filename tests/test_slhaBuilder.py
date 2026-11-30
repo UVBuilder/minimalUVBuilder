@@ -123,7 +123,7 @@ def test_numeric_matrices_at_the_default_values():
     frm = _sddm_model(MAJORANA)
     values = {p.name: float(p.value) for p in input_parameters(frm)}
     matrices = numeric_mass_matrices(frm)(values)
-    assert np.allclose(matrices['UMixDW1'], [[1]])
+    assert np.allclose(matrices['UMixDW1'], [[1000]])        # masses default to 1000 GeV
 
 
 # top-down point MB0 = 250, M = 200, y(B0 Hd) = 1.5, y(B0 Hu) = 0.2: here ChiI2Ym3 = Hd,

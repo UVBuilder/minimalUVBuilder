@@ -559,8 +559,10 @@ class Operator:
         for symbol in self.output_parameter(tracker).free_symbols:
             name = str(symbol)
             if real:
+                # masses default to 1000 GeV, couplings to 1
                 chunk['Parameters'].append(parameter_block(
-                    name, sector, value=1, description=description, complex_parameter=False,
+                    name, sector, value=1000 if sector == 'Mass' else 1, description=description,
+                    complex_parameter=False,
                     interaction_order=order, block_name=block))
                 continue
             for part, value, label in (('R', 1, 'real'), ('I', 0, 'imaginary')):

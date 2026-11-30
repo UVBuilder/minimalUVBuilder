@@ -15,12 +15,12 @@ Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repos
 | --- | --- | --- | --- |
 | MChiI1Y0 | BSMMASS 1 | mass | MX1 |
 | MPhiC3I1Y4B1 | BSMMASS 2 | M² | CT1 |
-| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA 1 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA 1 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA 2 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA 2 | Im | - |
-| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA 3 | Re | - |
-| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA 3 | Im | - |
+| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA 1 | Re | - |
+| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA 1 | Im | - |
+| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA 2 | Re | - |
+| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA 2 | Im | - |
+| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA 3 | Re | - |
+| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA 3 | Im | - |
 | lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC 1 | coupling | CT1 |
 
 ## Mass matrices

@@ -27,7 +27,7 @@ M$ModelName = "sddm_2";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "25.11.2026"
+  Date    -> "30.11.2026"
 };
 
 FeynmanGauge = True;
@@ -50,7 +50,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Majorana mass of ChiI1Y0"
   },
@@ -58,7 +58,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Dirac mass of ChiI2Ym3 ChiI2Y3"
   },

@@ -26,7 +26,7 @@ M$ModelName = "stop_2";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "26.11.2026"
+  Date    -> "30.11.2026"
 };
 
 FeynmanGauge = True;
@@ -48,7 +48,7 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Majorana mass of ChiI1Y0"
   },
@@ -56,48 +56,16 @@ M$Parameters = {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
-    Value            -> 1,
+    Value            -> 1000,
     ComplexParameter -> False,
     Description      -> "Mass of PhiC3I1Y4B1"
   },
 
   (* Yukawa couplings: external parameters *)
-  RzPhiC3I1Y4B1ChiI1Y0cRbar == {
-    ParameterType    -> External,
-    BlockName        -> BSMYUKAWA,
-    OrderBlock       -> 1,
-    Value            -> 1,
-    ComplexParameter -> False,
-    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 cRbar (real part)"
-  },
-  IzPhiC3I1Y4B1ChiI1Y0cRbar == {
-    ParameterType    -> External,
-    BlockName        -> IMBSMYUKAWA,
-    OrderBlock       -> 1,
-    Value            -> 0,
-    ComplexParameter -> False,
-    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 cRbar (imaginary part)"
-  },
-  RzPhiC3I1Y4B1ChiI1Y0tRbar == {
-    ParameterType    -> External,
-    BlockName        -> BSMYUKAWA,
-    OrderBlock       -> 2,
-    Value            -> 1,
-    ComplexParameter -> False,
-    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 tRbar (real part)"
-  },
-  IzPhiC3I1Y4B1ChiI1Y0tRbar == {
-    ParameterType    -> External,
-    BlockName        -> IMBSMYUKAWA,
-    OrderBlock       -> 2,
-    Value            -> 0,
-    ComplexParameter -> False,
-    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 tRbar (imaginary part)"
-  },
   RzPhiC3I1Y4B1ChiI1Y0uRbar == {
     ParameterType    -> External,
     BlockName        -> BSMYUKAWA,
-    OrderBlock       -> 3,
+    OrderBlock       -> 1,
     Value            -> 1,
     ComplexParameter -> False,
     Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 uRbar (real part)"
@@ -105,13 +73,52 @@ M$Parameters = {
   IzPhiC3I1Y4B1ChiI1Y0uRbar == {
     ParameterType    -> External,
     BlockName        -> IMBSMYUKAWA,
-    OrderBlock       -> 3,
+    OrderBlock       -> 1,
     Value            -> 0,
     ComplexParameter -> False,
     Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 uRbar (imaginary part)"
   },
+  RzPhiC3I1Y4B1ChiI1Y0cRbar == {
+    ParameterType    -> External,
+    BlockName        -> BSMYUKAWA,
+    OrderBlock       -> 2,
+    Value            -> 1,
+    ComplexParameter -> False,
+    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 cRbar (real part)"
+  },
+  IzPhiC3I1Y4B1ChiI1Y0cRbar == {
+    ParameterType    -> External,
+    BlockName        -> IMBSMYUKAWA,
+    OrderBlock       -> 2,
+    Value            -> 0,
+    ComplexParameter -> False,
+    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 cRbar (imaginary part)"
+  },
+  RzPhiC3I1Y4B1ChiI1Y0tRbar == {
+    ParameterType    -> External,
+    BlockName        -> BSMYUKAWA,
+    OrderBlock       -> 3,
+    Value            -> 1,
+    ComplexParameter -> False,
+    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 tRbar (real part)"
+  },
+  IzPhiC3I1Y4B1ChiI1Y0tRbar == {
+    ParameterType    -> External,
+    BlockName        -> IMBSMYUKAWA,
+    OrderBlock       -> 3,
+    Value            -> 0,
+    ComplexParameter -> False,
+    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 tRbar (imaginary part)"
+  },
 
   (* Yukawa couplings: internal parameters *)
+  zPhiC3I1Y4B1ChiI1Y0uRbar == {
+    ParameterType    -> Internal,
+    Value            -> RzPhiC3I1Y4B1ChiI1Y0uRbar + I*IzPhiC3I1Y4B1ChiI1Y0uRbar,
+    ComplexParameter -> True,
+    InteractionOrder -> {QED, 1},
+    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 uRbar"
+  },
   zPhiC3I1Y4B1ChiI1Y0cRbar == {
     ParameterType    -> Internal,
     Value            -> RzPhiC3I1Y4B1ChiI1Y0cRbar + I*IzPhiC3I1Y4B1ChiI1Y0cRbar,
@@ -125,13 +132,6 @@ M$Parameters = {
     ComplexParameter -> True,
     InteractionOrder -> {QED, 1},
     Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 tRbar"
-  },
-  zPhiC3I1Y4B1ChiI1Y0uRbar == {
-    ParameterType    -> Internal,
-    Value            -> RzPhiC3I1Y4B1ChiI1Y0uRbar + I*IzPhiC3I1Y4B1ChiI1Y0uRbar,
-    ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
-    Description      -> "Yukawa coupling PhiC3I1Y4B1 ChiI1Y0 uRbar"
   },
 
   (* Quartic couplings: external parameters *)
@@ -235,9 +235,9 @@ LBSMMass := ExpandIndices[
 (* Interactions *)
 LBSMInt := ExpandIndices[
     (* Yukawa couplings *)
+    - zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1])]
     - zPhiC3I1Y4B1ChiI1Y0cRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 2, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0cRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 2, c1])]
     - zPhiC3I1Y4B1ChiI1Y0tRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 3, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0tRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 3, c1])]
-    - zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1]) - HC[zPhiC3I1Y4B1ChiI1Y0uRbar PhiC3I1Y4B1[c1] (ChiI1Y0Lw[sp1].uRwbar[sp1, 1, c1])]
     (* Quartic couplings *)
     - lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar SU2CG22[i1, i2] PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1] Phitilde[i1] Phi[i2]
   , FlavorExpand -> {SU2D, SU2W}];
