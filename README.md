@@ -26,7 +26,7 @@ UFO and generate its ```param_card```.
 
 ```
 input spectrum and decays (.dict)
-   |  uvbuilder build INPUT.dict -o FOLDER
+   |  uvbuilder build -i INPUT.dict -o FOLDER [-c config.ini]
    v
 FOLDER/<model>/<model>.fr .pkl .md         one set per model; FOLDER/summary.txt
    |  FeynRules: WriteUFO; MadGraph5: param_card.dat
@@ -37,9 +37,9 @@ FOLDER/<model>/<model>.fr .pkl .md         one set per model; FOLDER/summary.txt
 param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
 ```
 
-1. **Build.** `uvbuilder build INPUT.dict` lists the models: for each, its flavor
+1. **Build.** `uvbuilder build -i INPUT.dict` lists the models: for each, its flavor
    eigenstates (the multiplets) and its mass eigenstates (the input particles, as linear
-   combinations of gauge components). `uvbuilder build INPUT.dict -o FOLDER` writes, for
+   combinations of gauge components). `uvbuilder build -i INPUT.dict -o FOLDER` writes, for
    each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, its object
    representation `.pkl` (the input of `fill`) and the model report `.md`, and the list of
    models to `FOLDER/summary.txt`.
@@ -88,49 +88,50 @@ its classes and indices, and are loaded together with it.
 
 ## Input
 
-The input is a `.dict` file holding a dictionary of masses, decays and labels, with
-optional settings of the models. The stop example of the tutorial
-(`examples/stop/stop.dict`), with every option:
+The input is a `.dict` file holding a dictionary of masses, decays and labels. The stop
+example of the tutorial (`examples/stop/stop.dict`):
 
 ```
 {
     "masses": {1000022: 200.0, 1000006: 1000.0},          # GeV
     "decays": {1000022: {}, 1000006: {(1000022, 6): 1.0}}, # {mother: {(daughters): BR}}
     "labels": {1000022: 'X1', 1000006: 'T1'},              # default X<pdg>
-    "name": 'stop',                                        # (optional)
-    "author": ['Andre Lessa', 'Lucas Heck'],               # (optional) default UVBuilder
-    "version": '1.0',                                      # (optional)
-    "dm_spin": 'both',                                     # (optional) scalar, fermion or both
-    "dm_charges": ['B=0'],                                 # (optional) e.g. ['B=0,D=1']
 }
 ```
 
 - PDG 1000022 is always the dark matter candidate.
 - Decays are two-body; an off-shell decay is written with its virtual boson, e.g.
   `(1000022, 23)` instead of `(1000022, 12, -12)`. Decays to SM states only are skipped.
-- The options take the values of the command-line options of the same name, which
-  override them.
 
 ## Command line
 
 ```
-uvbuilder build INPUT.dict [-o FOLDER] [--name NAME] [-s scalar|fermion|both]
-                           [-q none|B=0,D=1 ...] [--author NAME ...] [--version V]
+uvbuilder build -i INPUT.dict [-o FOLDER] [-c config.ini]
 uvbuilder fill MODEL.pkl CARD [-o OUTPUT]
 uvbuilder -v ...             debug messages, e.g. why candidate models were rejected
 ```
 
-- `-o`, `--out`: folder of the models, one subfolder per model.
-- `--name`: model name, default the input file name (`model-1.dict` -> `model_1`);
-  the models are numbered `<name>_1`, `<name>_2`, ...
-- `-s`, `--dm-spin`: spin of the DM candidate, default both.
-- `-q`, `--dm-charges`: global U(1) charges of the DM (`B`, `L`, `D`); default `none`, no
-  charge tracked. Repeat the option for alternatives.
-- `--author`, `--version`: `M$Information` of the `.fr` files, default `UVBuilder` and
-  `1.0`; repeat `--author` for several authors.
-- These options override those of the input file.
+- `-i`, `--input`: the `.dict` file.
+- `-o`, `--out`: folder of the models, one subfolder per model, and `summary.txt`.
+  Nothing is written without it.
+- `-c`, `--config`: the build options to change (see [Configuration](#configuration)).
 
-Note: nothing is written without `--out`.
+## Configuration
+
+The build options and their defaults are in `src/uvbuilder/data/config.ini`. To change
+some, copy it, keep the options you change and pass the copy with `-c`; the options left
+out keep their defaults. The stop example (`examples/stop/config.ini`):
+
+```ini
+[model]
+author: Andre Lessa, Lucas Heck
+
+[dm]
+charges: B=0
+```
+
+The models are named after the input file (`model-1.dict` -> `model_1_1`, `model_1_2`,
+...) unless `name` is set.
 
 ## Conventions
 

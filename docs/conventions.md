@@ -119,7 +119,7 @@ A multiplet name lists its quantum numbers, e.g. `ChiC3I1Y4Lw`, `PhiI2Y3`:
 | `C<c>`, `C<c>b`, ... | color representation of dimension $c$ (`b`: conjugate); absent for a singlet |
 | `I<n>` | SU(2) dimension $n$ |
 | `Y<k>` | hypercharge $k/6$; `m` stands for a minus sign (`Ym3`: $-1/2$) |
-| `B<k>`, `L<k>`, `D<k>` | global charges, when tracked (`-q`): baryon number $k/3$, lepton number and dark charge $k$ (`Bm1`: $B = -1/3$) |
+| `B<k>`, `L<k>`, `D<k>` | global charges, when tracked (`charges` in `config.ini`): baryon number $k/3$, lepton number and dark charge $k$ (`Bm1`: $B = -1/3$) |
 | `F1`, `F2`, ... | copies of the same representation |
 | `Lw`, `Rw` | left- and right-handed Weyl spinor |
 

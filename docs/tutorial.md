@@ -31,30 +31,36 @@ the UFO steps. The conventions are in [`docs/conventions.md`](conventions.md).
     "masses": {1000022: 200.0, 1000006: 1000.0},          # GeV
     "decays": {1000022: {}, 1000006: {(1000022, 6): 1.0}}, # {mother: {(daughters): BR}}
     "labels": {1000022: 'X1', 1000006: 'T1'},              # default X<pdg>
-    "name": 'stop',                                        # (optional)
-    "author": ['Andre Lessa', 'Lucas Heck'],               # (optional) default UVBuilder
-    "version": '1.0',                                      # (optional)
-    "dm_spin": 'both',                                     # (optional) scalar, fermion or both
-    "dm_charges": ['B=0'],                                 # (optional) e.g. ['B=0,D=1']
 }
 ```
 
 A state T1 of 1000 GeV decays to a top quark and the dark matter (DM) candidate X1 of
-200 GeV; PDG 1000022 is always the DM candidate. The last two entries set the options
-`-s` (`--dm-spin`) and `-q` (`--dm-charges`), which the command line overrides:
+200 GeV; PDG 1000022 is always the DM candidate.
 
-- `dm_spin: 'both'` (`-s both`, the default): the DM candidate may be a scalar or a
-  fermion; `-s scalar` or `-s fermion` keeps one;
-- `dm_charges: ['B=0']` (`-q B=0`): the DM has baryon number 0 and baryon number is
-  tracked: every new multiplet is assigned the baryon number its couplings require, and
-  only couplings that conserve it are written. The default, `-q none`, tracks no global
-  charge.
+The build options are set in [`examples/stop/config.ini`](../examples/stop/config.ini),
+which changes two of the defaults of `src/uvbuilder/data/config.ini`:
+
+```ini
+[model]
+author: Andre Lessa, Lucas Heck
+
+[dm]
+charges: B=0
+```
+
+- `author`: the authors written in the `.fr` files (default `UVBuilder`);
+- `charges: B=0`: the DM has baryon number 0 and baryon number is tracked: every new
+  multiplet is assigned the baryon number its couplings require, and only couplings that
+  conserve it are written. The default, `none`, tracks no global charge.
+
+The DM spins keep their default, `spins: scalar, fermion`: the DM candidate may be a
+scalar or a fermion.
 
 ### Building the models
 
 ```
 cd examples/stop
-uvbuilder build stop.dict
+uvbuilder build -i stop.dict -c config.ini
 ```
 
 ```
@@ -81,7 +87,7 @@ stop_2
     T1        complex scalar    PhiC3I1Y4B1q2
     X1        Majorana fermion  ChiI1Y0q0
 
-nothing written: use -o FOLDER to write each model's .fr, .pkl and .md
+Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt
 ```
 
 Each model lists its flavor eigenstates, the multiplets with their quantum numbers and
@@ -101,10 +107,11 @@ a fermion, `Lw` a left-handed Weyl spinor, `C3` (`C3b`) a color triplet (antitri
 `I<n>` the SU(2) dimension, `Y<k>` the hypercharge in units of 1/6, `B<k>` the baryon
 number in units of 1/3, `m` a minus sign.
 
-Without baryon number, the same models are found, without the `B` tags, e.g.
+Without baryon number, the same models are found, without the `B` tags. Building with
+the defaults, i.e. without `-c`, tracks no charge:
 
 ```
-uvbuilder build stop.dict -q none
+uvbuilder build -i stop.dict
 ```
 
 ```
@@ -119,13 +126,16 @@ stop_2
     Particle  spin              Linear combination of
     T1        complex scalar    PhiC3I1Y4q2
     X1        Majorana fermion  ChiI1Y0q0
+
+Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt
+To customize the build, copy /path/to/uvbuilder/data/config.ini, edit it and pass it with -c config.ini
 ```
 
 Here the Lagrangians are the same: no coupling of these fields violates baryon number.
-The rest of this section uses `stop.dict` as it is. Write the models:
+The rest of this section uses `config.ini`. Write the models:
 
 ```
-uvbuilder build stop.dict -o .
+uvbuilder build -i stop.dict -c config.ini -o .
 ```
 
 ```
@@ -286,7 +296,7 @@ Z2 -> Z1 Z, W1 -> Z1 W and Z3 -> Z2 h. The builder finds a scalar and a fermion 
 
 ```
 cd examples/sddm
-uvbuilder build sddm.dict -o .
+uvbuilder build -i sddm.dict -c config.ini -o .
 ```
 
 ```

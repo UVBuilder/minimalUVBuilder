@@ -7,6 +7,7 @@
 
 import argparse
 import ast
+import configparser
 import logging
 import re
 import sys
@@ -14,18 +15,19 @@ import warnings
 from pathlib import Path
 
 USAGE = '''
-  uvbuilder build INPUT.dict [-o FOLDER] [-s SPIN] [-q CHARGES]
-                            [--name N] [--author A] [--version V]
-                                  UV models of the input spectrum (<model>/<model>.fr, .pkl, .md with -o)
+  uvbuilder build -i INPUT.dict [-o FOLDER] [-c config.ini]
+                                  UV models of the input spectrum (written with -o)
   uvbuilder fill MODEL.pkl CARD   masses, mixing matrices and DECAY Auto from the inputs
 '''
 
 
+OPTIONS = ('name', 'author', 'version', 'dm_spin', 'dm_charges')
+
+
 def _protomodel(path: Path) -> dict:
-    '''ModelBuilder arguments of a .dict protomodel file: the dictionary of masses, decays
-    and labels (see FinalStateModel.fromDict), as written by the SModelS protomodel
-    builder, with the optional keys `name`, `author`, `version`, `dm_spin` and
-    `dm_charges` (values as on the command line). Read as a literal, never executed.'''
+    '''The dictionary of masses, decays and labels of a .dict protomodel file (see
+    FinalStateModel.fromDict), as written by the SModelS protomodel builder. Read as a
+    literal, never executed.'''
     if path.suffix != '.dict':
         raise ValueError(f'{path}: the input is a .dict file (particle spectrum and decays)')
     try:
@@ -34,59 +36,10 @@ def _protomodel(path: Path) -> dict:
         raise ValueError(f'{path} is not a dictionary literal: {error}') from None
     if not isinstance(data, dict):
         raise ValueError(f'{path} is not a dictionary literal')
-    return _dict_options(data)
-
-
-SPINS = {'scalar': 'SCALAR', 'fermion': 'DIRAC_SPINOR'}
-
-
-def _dict_options(data: dict) -> dict:
-    '''ModelBuilder arguments of a .dict protomodel: its options taken out, the rest is
-    the protomodel.'''
-    from uvbuilder.tools import reps
-    data = dict(data)
-    options = {f'_{key}': data.pop(key) for key in ('name', 'author', 'version') if key in data}
-    dm = {}
-    if 'dm_spin' in data:
-        spin = data.pop('dm_spin')
-        if spin not in (*SPINS, 'both'):
-            raise ValueError(f'dm_spin {spin!r}: scalar, fermion or both')
-        dm['spin'] = [getattr(reps, SPINS[s]) for s in (SPINS if spin == 'both' else [spin])]
-    if 'dm_charges' in data:
-        charges = data.pop('dm_charges')
-        try:
-            dm['globalU1s'] = [_dm_charges(c) for c in ([charges] if isinstance(charges, str) else charges)]
-        except argparse.ArgumentTypeError as error:
-            raise ValueError(f'dm_charges {error}') from None
-    if dm:
-        options['possible_dm_reps'] = dm
-    return dict(modelData=data, **options)
-
-
-def _dm_charges(text: str):
-    '''GlobalU1s of the DM from 'none' (no charge tracked) or e.g. 'B=0,D=1'.'''
-    from uvbuilder.tools.reps import GlobalU1s
-    if text.strip().lower() == 'none':
-        return GlobalU1s()
-    try:
-        charges = dict(item.split('=') for item in text.replace(' ', '').split(','))
-        return GlobalU1s(**charges)
-    except (ValueError, TypeError):
-        raise argparse.ArgumentTypeError(
-            f'{text!r}: none, or charges of B, L, D as in B=0,D=1') from None
-
-
-def _dm_reps(args, given: dict) -> dict:
-    '''possible_dm_reps: spins and global charges of the command line, else those of
-    the protomodel file (given), else both spins and no charge.'''
-    from uvbuilder.tools import reps
-    dm = dict(given)
-    if args.dm_spin or 'spin' not in dm:
-        spins = list(SPINS) if args.dm_spin in (None, 'both') else [args.dm_spin]
-        dm['spin'] = [getattr(reps, SPINS[s]) for s in spins]
-    if args.dm_charges or 'globalU1s' not in dm:
-        dm['globalU1s'] = args.dm_charges or [_dm_charges('none')]
-    return dm
+    for key in OPTIONS:
+        if key in data:
+            raise ValueError(f'{path.name}: {key!r} is a build option, set in config.ini (-c), not in the input')
+    return data
 
 
 def _columns(rows, indent='    ') -> list:
@@ -126,25 +79,20 @@ def _describe(fr_model) -> str:
 
 
 def build(args):
-    '''`uvbuilder build`: lists the UV models of the input spectrum; with -o, writes each
-    to <out>/<model>/ as .fr, .pkl and .md, and their descriptions to <out>/summary.txt.
-    Exit code 1 if no model is found.'''
+    '''`uvbuilder build`: lists the UV models of the input spectrum, at most n_max of them;
+    with -o, writes each to <out>/<model>/ as .fr, .pkl and .md, and their descriptions to
+    <out>/summary.txt. Exit code 1 if no model is found.'''
+    from uvbuilder.config import DEFAULT, build_options, read_config
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
-    options = _protomodel(args.protomodel)
-    options['possible_dm_reps'] = _dm_reps(args, options.get('possible_dm_reps', {}))
+    data = _protomodel(args.input)
     # the default name is the file name made a valid model name: pmodel-2 -> pmodel_2
-    stem = re.sub(r'\W', '_', args.protomodel.stem)
-    name = args.name or options.pop('_name', None) or (stem if stem[:1].isalpha() else f'M{stem}')
-    options.pop('_name', None)
-    # author and version: the command line, else the protomodel file, else the defaults
-    # of FeynRulesModel
-    info = {key: getattr(args, key) or options.pop(f'_{key}') for key in ('author', 'version')
-            if getattr(args, key) or f'_{key}' in options}
-    options.pop('_author', None), options.pop('_version', None)
+    stem = re.sub(r'\W', '_', args.input.stem)
+    options = build_options(read_config(stem if stem[:1].isalpha() else f'M{stem}', args.config))
+    name, info = options['name'], {key: options[key] for key in ('author', 'version')}
     out = Path(args.out or '.')
-    models = ModelBuilder(**options).generateFeynRulesModels(
-        outputFile=str(out / f'{name}.fr'), name=name, **info)
+    builder = ModelBuilder(modelData=data, possible_dm_reps=options['possible_dm_reps'])
+    models = builder.generateFeynRulesModels(outputFile=str(out / f'{name}.fr'), name=name, **info)
     count, descriptions = 0, []
     for fr_model in models:
         multiplets = ', '.join(sorted(m.fr_symbol() for m in
@@ -162,15 +110,23 @@ def build(args):
             report.write_text(model_report(fr_model), encoding='utf-8')
             print(f'{folder}/  {Path(fr_model.output_file).name}  {pickle.name}  {report.name}  [{multiplets}]')
         count += 1
+        if count == options['n_max']:
+            break
+    # the cap is mentioned only if it left models out
+    capped = count == options['n_max'] and next(models, None) is not None
+    note = f' (n_max = {count}: more models exist)' if capped else ''
     if not count:
         print('no UV model found for this input (run with -v to see why the candidates were rejected)')
         return 1
     if args.out is None:
-        print("nothing written: use -o FOLDER to write each model's .fr, .pkl and .md")
+        print(f'Found {count} model{"s" if count > 1 else ""}{note}. No files generated: '
+              'use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt')
     else:
-        header = f'Generated {count} model{"s" if count > 1 else ""} at {out}'
+        header = f'Generated {count} model{"s" if count > 1 else ""} at {out}{note}'
         (out / 'summary.txt').write_text('\n\n'.join([header] + descriptions) + '\n', encoding='utf-8')
         print(f'{header} (summary in {out / "summary.txt"})')
+    if args.config is None:
+        print(f'To customize the build, copy {DEFAULT}, edit it and pass it with -c config.ini')
     return 0
 
 
@@ -198,19 +154,12 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest='command', required=True)
 
     p = commands.add_parser('build', help='UV models of an input spectrum', parents=[verbose])
-    p.add_argument('protomodel', type=Path, metavar='INPUT',
+    p.add_argument('-i', '--input', type=Path, required=True, metavar='INPUT.dict',
                    help='.dict file with the particle spectrum and decays')
-    p.add_argument('--name', help='model name (default: the input file name)')
-    p.add_argument('--author', action='append',
-                   help='author of the models (default: UVBuilder); repeat for several')
-    p.add_argument('--version', help='version of the models (default: 1.0)')
-    p.add_argument('-o', '--out', help='folder for the models, one subfolder each with its .fr, .pkl '
-                   'and .md (default: none written)')
-    p.add_argument('-s', '--dm-spin', choices=['scalar', 'fermion', 'both'],
-                   help='spin of the DM candidate (default: both)')
-    p.add_argument('-q', '--dm-charges', type=_dm_charges, action='append', metavar='CHARGES',
-                   help='global charges of the DM: none (default), or e.g. B=0,D=1 '
-                        '(charges not given are not tracked); repeat for alternatives')
+    p.add_argument('-o', '--out', metavar='FOLDER', help='folder for the models, one subfolder each with its .fr, .pkl '
+                   'and .md, and summary.txt (default: nothing written)')
+    p.add_argument('-c', '--config', type=Path, metavar='config.ini',
+                   help='options overriding the default config.ini (default: none)')
     p.set_defaults(run=build)
 
     p = commands.add_parser('fill', help='fill a param_card from its inputs', parents=[verbose])
@@ -226,7 +175,7 @@ def main(argv=None) -> int:
     warnings.formatwarning = lambda message, *_, **__: f'uvbuilder {args.command}: warning: {message}\n'
     try:
         return args.run(args)
-    except (FileNotFoundError, ValueError, TypeError) as error:
+    except (FileNotFoundError, ValueError, TypeError, configparser.Error) as error:
         print(f'uvbuilder {args.command}: {error}', file=sys.stderr)
         return 1
 

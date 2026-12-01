@@ -1,5 +1,6 @@
 """The examples are the reference: building each examples/<folder>/<name>.dict gives exactly
-the .fr and .md files stored in examples/ (the date of the .fr aside)."""
+the .fr and .md files stored in examples/ (the date of the .fr aside), with the
+config.ini of its folder."""
 
 import re
 from pathlib import Path
@@ -10,7 +11,6 @@ from uvbuilder.cli import main
 
 EXAMPLES = Path(__file__).resolve().parents[1] / 'examples'
 PROTOMODELS = sorted(EXAMPLES.glob('*/*.dict'))
-AUTHORS = ['--author', 'Andre Lessa', '--author', 'Lucas Heck']
 
 
 def _undated(text):
@@ -19,7 +19,8 @@ def _undated(text):
 
 @pytest.mark.parametrize('protomodel', PROTOMODELS, ids=lambda p: p.stem)
 def test_example_is_reproduced(protomodel, tmp_path):
-    assert main(['build', str(protomodel), '-o', str(tmp_path)] + AUTHORS) == 0
+    config = protomodel.parent / 'config.ini'
+    assert main(['build', '-i', str(protomodel), '-o', str(tmp_path), '-c', str(config)]) == 0
     built = sorted(p.name for p in tmp_path.iterdir() if p.is_dir())
     stored = sorted(p.name for p in protomodel.parent.iterdir() if p.is_dir())
     assert built == stored
