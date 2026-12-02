@@ -12,6 +12,7 @@ import logging
 import re
 import subprocess
 import sys
+import time
 import warnings
 from pathlib import Path
 
@@ -80,13 +81,13 @@ def _describe(fr_model) -> str:
 
 def build(args):
     '''`uvbuilder build`: lists the UV models of the input spectrum, at most n_max of them;
-    with -o, writes each to <out>/<model>/ as .fr, .md, fill_param_card.py and (if
-    [ufo] write) its UFO with param_card.dat, filled if [ufo] fill, and their descriptions
-    to <out>/summary.txt. Exit code 1 if no model is found.'''
+    with -o, writes each to <out>/<model>/ as .fr, .md and fill_param_card.py, and their
+    descriptions to <out>/summary.txt; then, as [ufo] write and fill say (yes, no or ask),
+    each model's UFO with its param_card, and the card filled. Exit code 1 if no model is
+    found.'''
     from uvbuilder.config import DEFAULT, build_options, read_config
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
-    from uvbuilder import ufo
     from uvbuilder.fill_script import write_fill_script
     data = _protomodel(args.input)
     # the default name is the file name made a valid model name: pmodel-2 -> pmodel_2
@@ -96,15 +97,8 @@ def build(args):
     out = Path(args.out or '.')
     builder = ModelBuilder(modelData=data, possible_dm_reps=options['possible_dm_reps'])
     models = builder.generateFeynRulesModels(outputFile=str(out / f'{name}.fr'), name=name, **info)
-    count, descriptions = 0, []
-    # the UFOs are written with -o, if Mathematica and FeynRules are found
-    paths = options['ufo'] if args.out is not None else None
-    if paths and (reason := ufo.missing(**paths)):
-        warnings.warn(f'UFOs not written: {reason}; set the [ufo] paths in config.ini (-c), or write: False')
-        paths = None
+    count, descriptions, folders = 0, [], {}
     for fr_model in models:
-        multiplets = ', '.join(sorted(m.fr_symbol() for m in
-                                      fr_model.multiplet_model.non_conjugated_multiplets))
         descriptions.append(_describe(fr_model))
         if args.out is None:
             print(descriptions[-1] + '\n')
@@ -113,17 +107,9 @@ def build(args):
             folder = out / fr_model.name
             fr_model.output_file = str(folder / Path(fr_model.output_file).name)
             fr_model.save2file()
-            report = Path(fr_model.output_file).with_suffix('.md')
-            report.write_text(model_report(fr_model), encoding='utf-8')
-            script = write_fill_script(fr_model, folder / 'fill_param_card.py')
-            written = [Path(fr_model.output_file).name, report.name, script.name]
-            if paths:
-                written.append(ufo.write_ufo(fr_model.output_file, **paths).name)
-                if options['fill']:
-                    run = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
-                    if run.returncode:
-                        warnings.warn(f'{fr_model.name}: card left unfilled: {run.stderr.strip()}')
-            print(f'{folder}/  {"  ".join(written)}  [{multiplets}]')
+            Path(fr_model.output_file).with_suffix('.md').write_text(model_report(fr_model), encoding='utf-8')
+            write_fill_script(fr_model, folder / 'fill_param_card.py')
+            folders[fr_model.name] = folder
         count += 1
         if count == options['n_max']:
             break
@@ -137,12 +123,77 @@ def build(args):
         print(f'Found {count} model{"s" if count > 1 else ""}{note}. No files generated: '
               'use -o FOLDER to write each model (.fr, .md, fill_param_card.py, UFO) and summary.txt')
     else:
-        header = f'Generated {count} model{"s" if count > 1 else ""} at {out}{note}'
-        (out / 'summary.txt').write_text('\n\n'.join([header] + descriptions) + '\n', encoding='utf-8')
-        print(f'{header} (summary in {out / "summary.txt"})')
+        summary = '\n\n'.join([f'Generated {count} model{"s" if count > 1 else ""} at {out}{note}']
+                              + descriptions) + '\n'
+        (out / 'summary.txt').write_text(summary, encoding='utf-8')
+        print(summary)
+        print(f"Summary in {out / 'summary.txt'}; each model's .fr, .md and fill_param_card.py "
+              f'in {out}/<model>/')
     if args.config is None:
         print(f'To customize the build, copy {DEFAULT}, edit it and pass it with -c config.ini')
+    if folders:
+        _ufos_and_cards(folders, options)
     return 0
+
+
+def _choices(setting: str, what: str, explanation: str):
+    '''ask(model) -> bool for a [ufo] setting: yes, no, or ask (a y/n question per model;
+    Y or N answers it for the remaining models). Without a terminal, ask is no.'''
+    answer = {'yes': True, 'no': False}.get(setting)
+    if answer is None and not sys.stdin.isatty():
+        print(f'{what}: skipped, no terminal to ask (set it to yes or no in config.ini)')
+        answer = False
+    told = False
+
+    def ask(model: str) -> bool:
+        nonlocal answer, told
+        if answer is not None:
+            return answer
+        if not told:
+            print(explanation)
+            told = True
+        while True:
+            try:
+                reply = input(f'{what} of {model}? [y/n, Y/N: all models] ').strip()
+            except EOFError:
+                reply = 'N'
+            if reply in ('Y', 'N'):
+                answer = reply == 'Y'
+                return answer
+            if reply in ('y', 'n'):
+                return reply == 'y'
+    return ask
+
+
+def _ufos_and_cards(folders: dict, options: dict) -> None:
+    '''The UFO of each model ([ufo] write), then its param_card filled ([ufo] fill).'''
+    from uvbuilder import ufo
+    if options['write'] == 'no':
+        return
+    if reason := ufo.missing(**options['ufo']):
+        warnings.warn(f'UFOs not written: {reason}; set the [ufo] paths in config.ini (-c), or write: no')
+        return
+    write = _choices(options['write'], 'Write the UFO',
+                     'A UFO is written by FeynRules (through wolframscript): a few minutes per model.')
+    chosen = [name for name in folders if write(name)]
+    ufos = {}
+    for i, name in enumerate(chosen, 1):
+        print(f'writing the UFO of {name} ({i}/{len(chosen)})...', flush=True)
+        start = time.monotonic()
+        ufos[name] = ufo.write_ufo(folders[name] / f'{name}.fr', **options['ufo'])
+        print(f'{ufos[name]} written ({time.monotonic() - start:.0f} s)')
+    fill = _choices(options['fill'], 'Fill the param_card',
+                    'A new param_card has the default inputs (masses 1000 GeV, couplings 1) but the '
+                    'masses of the protomodel,\nwhich do not follow from them. Filling it recomputes its '
+                    'masses, mixing matrices and widths (DECAY Auto)\nfrom the default inputs, so the card '
+                    'is consistent.')
+    for name in [name for name in ufos if fill(name)]:
+        run = subprocess.run([sys.executable, str(folders[name] / 'fill_param_card.py')],
+                             capture_output=True, text=True)
+        if run.returncode:
+            warnings.warn(f'{name}: card left unfilled: {run.stderr.strip()}')
+        else:
+            print(run.stdout, end='')
 
 
 def main(argv=None) -> int:

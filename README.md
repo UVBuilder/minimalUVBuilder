@@ -43,13 +43,15 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, the model report
    `.md` and the script `fill_param_card.py`, and the list of models to
    `FOLDER/summary.txt`.
-2. **UFO.** With FeynRules, the build also writes each model's UFO, `<model>_UFO`, with
-   its `param_card.dat` (default inputs). FeynRules loads the `.fr` with `SMMod.fr` and runs
+2. **UFO.** With FeynRules, the build then writes each model's UFO, `<model>_UFO`, with
+   its `param_card.dat` (default inputs): it asks for each model, or follows `write` in
+   `[ufo]` (`yes`, `no` or `ask`, the default). FeynRules loads the `.fr` with `SMMod.fr` and runs
    `WriteUFO[LSM + LBSM]`, in a `wolframscript` process of its own for each model. The UFO
    then gets MadGraph5's Python 3 edits (`convert model`), and its `write_param_card.py`
    the number of spin states of the QNUMBERS blocks, 2S+1 (FeynRules' template writes
-   2(2S+1)+1). The card is then filled with the default inputs (`fill` in `[ufo]`).
-   Without `wolframscript` or FeynRules the build warns and writes the rest.
+   2(2S+1)+1). The card can then be filled with its default inputs, so that it is
+   consistent (asked for each model, or `fill` in `[ufo]`). Without `wolframscript` or
+   FeynRules the build warns and writes the rest; without a terminal, `ask` is no.
 3. **Choose the inputs.** The model report lists the input parameters (param_card block
    and key, type, the blocks they appear on) and the symbolic mass matrices. Set the
    inputs in the param_card.

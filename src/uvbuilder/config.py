@@ -48,7 +48,7 @@ def dm_charges(text: str):
 def build_options(config: configparser.ConfigParser) -> dict:
     '''ModelBuilder and FeynRulesModel arguments of the config: name, author (list),
     version, possible_dm_reps, n_max (None for all), ufo (the wolframscript and
-    FeynRules paths, None if the UFOs are not written) and fill.'''
+    FeynRules paths), write and fill (yes, no or ask).'''
     from uvbuilder.tools import reps
     model, dm = config['model'], config['dm']
     spins = [s.strip() for s in dm['spins'].split(',')]
@@ -60,14 +60,13 @@ def build_options(config: configparser.ConfigParser) -> dict:
     n_max = int(n_max)
     ufo = config['ufo']
     for key in ('write', 'fill'):
-        if ufo[key] not in ('True', 'False'):
-            raise ValueError(f"ufo {key} {ufo[key]!r}: True or False")
+        if ufo[key] not in ('yes', 'no', 'ask'):
+            raise ValueError(f"ufo {key} {ufo[key]!r}: yes, no or ask")
     return {'name': model['name'],
             'author': [a.strip() for a in model['author'].split(',')],
             'version': model['version'],
             'possible_dm_reps': {'spin': [getattr(reps, SPINS[s]) for s in spins],
                                  'globalU1s': [dm_charges(c) for c in dm['charges'].split('|')]},
             'n_max': None if n_max == -1 else n_max,
-            'ufo': {'wolframscript': ufo['wolframscript'], 'feynrules': ufo['feynrules']}
-                   if ufo['write'] == 'True' else None,
-            'fill': ufo['fill'] == 'True'}
+            'ufo': {'wolframscript': ufo['wolframscript'], 'feynrules': ufo['feynrules']},
+            'write': ufo['write'], 'fill': ufo['fill']}

@@ -42,7 +42,8 @@ def test_build_writes_the_fr_report_and_script_of_each_model(tmp_path, capsys):
     assert '| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXMZ1Z2Z3 |' in report
     assert '| RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
     assert 'M$ModelName = "sddm";' in (tmp_path / 'out' / 'sddm' / 'sddm.fr').read_text()
-    assert '[ChiI1Y0Lw, ChiI2Y3Lw, ChiI2Ym3Lw]' in capsys.readouterr().out
+    out = capsys.readouterr().out
+    assert out.startswith(summary) and f"Summary in {tmp_path / 'out' / 'summary.txt'}" in out
 
 
 
