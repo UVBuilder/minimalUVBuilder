@@ -94,7 +94,7 @@ stop_2
     T1        complex scalar    PhiC3I1Y4B1q2
     X1        Majorana fermion  ChiI1Y0q0
 
-Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt
+Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .md, fill_param_card.py, UFO) and summary.txt
 ```
 
 Each model lists its flavor eigenstates, the multiplets with their quantum numbers and
@@ -134,7 +134,7 @@ stop_2
     T1        complex scalar    PhiC3I1Y4q2
     X1        Majorana fermion  ChiI1Y0q0
 
-Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt
+Found 2 models. No files generated: use -o FOLDER to write each model (.fr, .md, fill_param_card.py, UFO) and summary.txt
 To customize the build, copy /path/to/uvbuilder/data/config.ini, edit it and pass it with -c config.ini
 ```
 
@@ -146,13 +146,13 @@ uvbuilder build -i stop.dict -c config.ini -o .
 ```
 
 ```
-stop_1/  stop_1.fr  stop_1.pkl  stop_1.md  stop_1_UFO  [ChiC3I1Y4B1Lw, ChiC3bI1Ym4Bm1Lw, PhiI1Y0]
-stop_2/  stop_2.fr  stop_2.pkl  stop_2.md  stop_2_UFO  [ChiI1Y0Lw, PhiC3I1Y4B1]
+stop_1/  stop_1.fr  stop_1.md  fill_param_card.py  stop_1_UFO  [ChiC3I1Y4B1Lw, ChiC3bI1Ym4Bm1Lw, PhiI1Y0]
+stop_2/  stop_2.fr  stop_2.md  fill_param_card.py  stop_2_UFO  [ChiI1Y0Lw, PhiC3I1Y4B1]
 Generated 2 models at . (summary in summary.txt)
 ```
 
-Each folder holds the FeynRules model file (`.fr`), its object representation (`.pkl`,
-read by `uvbuilder fill`), the model report (`.md`) and the UFO with its param_card (see
+Each folder holds the FeynRules model file (`.fr`), the model report (`.md`), the
+script that fills the param_card (`fill_param_card.py`) and the UFO with its param_card (see
 [The UFO and the param_card](#the-ufo-and-the-param_card)); `summary.txt` lists the models as
 above. Each UFO takes FeynRules about two minutes. The rest of this section follows `stop_2`.
 
@@ -181,7 +181,7 @@ param_card block and key, and the mass matrices. The inputs:
   `IMBSMYUKAWA`. The decay to a top needs only the last.
 - `lambda...`: the coupling of the stop to the Higgs, which shifts its mass.
 - The last column gives the param_card blocks where the parameter shows up after
-  `uvbuilder fill`: here only the masses (`MASS`), since each state is alone in its block.
+  filling: here only the masses (`MASS`), since each state is alone in its block.
 
 The parameter names and blocks are described in [`docs/conventions.md`](conventions.md#parameter-names). Each state is
 alone in its mass matrix, so its mass is a single entry of the report:
@@ -211,8 +211,8 @@ applies the edits of MadGraph5's `convert model`
 ([MadGraph5 pull request #446](https://github.com/mg5amcnlo/mg5amcnlo/pull/446)). It then writes the param_card with the
 UFO's `write_param_card.py`, whose QNUMBERS blocks it corrects first: FeynRules' template
 writes `2 * spin + 1` states, but the spin of a UFO particle is already 2S+1. The card,
-`stop_2/stop_2_UFO/param_card.dat`, holds the default inputs: masses of 1000 GeV and
-couplings of 1.
+`stop_2/stop_2_UFO/param_card.dat`, holds the default inputs, masses of 1000 GeV and
+couplings of 1, and is filled with them (`fill` in `[ufo]`; see below).
 
 ### Choosing the inputs
 
@@ -246,11 +246,21 @@ Block IMBSMYUKAWA
 ### Filling the param_card
 
 ```
-uvbuilder fill stop_2/stop_2.pkl stop_2/stop_2_UFO/param_card.dat
+cd stop_2
+python fill_param_card.py
+```
+
+```
+.../stop_2/stop_2_UFO/param_card.dat:
+  MT1 = 1000 GeV
+  MX1 = 200 GeV
+  every change in .../stop_2/fill_param_card.log
 ```
 
 computes the masses (and, for states that mix, the mixing matrices) from the inputs,
-writes them into the card and sets the widths of the new states to `Auto`:
+writes them into the card (`stop_2_UFO/param_card.dat` unless another card is given) and
+sets the widths of the new states to `Auto`; every changed entry, with its old and new
+value, is logged to `fill_param_card.log`:
 
 ```
 Block MASS
@@ -322,7 +332,7 @@ With the inputs
 | RyChiI1Y0ChiI2Ym3 | -1.5 |
 | IyChiI1Y0ChiI2Y3, IyChiI1Y0ChiI2Ym3 | 0 |
 
-`uvbuilder fill` (after the UFO and param_card steps of section 1) gives the masses of
+`fill_param_card.py` (after the UFO and param_card steps of section 1) gives the masses of
 the input, Z1 = 109.281, Z2 = 289.840, W1 = 200 and Z3 = 430.559 GeV, and the mixing
 matrix U, with the gauge eigenstates given by U times the mass eigenstates:
 
@@ -360,11 +370,12 @@ single parameter fixes every mass,
 so H0 and A0 are degenerate, and Hp has the same mass: two doublets with opposite
 hypercharge have no renormalizable coupling to the Higgs that would split them. The
 builder keeps the model, since it checks the couplings at tree level and not the masses,
-but `fill` warns:
+but filling the card warns:
 
 ```
-uvbuilder fill idm_2/idm_2.pkl idm_2/idm_2_UFO/param_card.dat
-uvbuilder fill: warning: UMixMH0A0: degenerate masses (100, 100 GeV): the mixing matrix is not unique
+cd idm_2
+python fill_param_card.py
+fill_param_card: warning: UMixMH0A0: degenerate masses (100, 100 GeV): the mixing matrix is not unique
 ```
 
 It still writes the card, with H0, A0 and Hp all at |M| = 100 GeV: the two neutral

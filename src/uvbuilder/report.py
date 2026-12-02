@@ -96,7 +96,7 @@ def model_report(fr_model) -> str:
     blocks = {key: (b, sp.simplify(M.xreplace(card)) if M.has(sp.conjugate) else M)
               for key, (b, M) in mass_matrices(fr_model).items()}
     declared = _declared(fr_model)
-    out = [f'# {fr_model.name}', '', 'Inputs for `uvbuilder fill`. Conventions: '
+    out = [f'# {fr_model.name}', '', 'Inputs for `fill_param_card.py`. Conventions: '
            '`docs/conventions.md` (uvbuilder repository).', '', '## Mass eigenstates', '']
     kind = {q: KIND[b.type] for (b, *_), _ in blocks.values() for q in b.particles}
     states = sorted(kind, key=lambda q: q.pdg)

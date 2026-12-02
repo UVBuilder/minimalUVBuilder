@@ -1,6 +1,6 @@
 # ew_ymi2l51r_5
 
-Inputs for `uvbuilder fill`. Conventions: `docs/conventions.md` (uvbuilder repository).
+Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder repository).
 
 ## Mass eigenstates
 

@@ -47,8 +47,8 @@ def dm_charges(text: str):
 
 def build_options(config: configparser.ConfigParser) -> dict:
     '''ModelBuilder and FeynRulesModel arguments of the config: name, author (list),
-    version, possible_dm_reps, n_max (None for all) and ufo (the wolframscript and
-    FeynRules paths, None if the UFOs are not written).'''
+    version, possible_dm_reps, n_max (None for all), ufo (the wolframscript and
+    FeynRules paths, None if the UFOs are not written) and fill.'''
     from uvbuilder.tools import reps
     model, dm = config['model'], config['dm']
     spins = [s.strip() for s in dm['spins'].split(',')]
@@ -59,8 +59,9 @@ def build_options(config: configparser.ConfigParser) -> dict:
         raise ValueError(f'n_max {n_max!r}: a positive number, or -1 for all models')
     n_max = int(n_max)
     ufo = config['ufo']
-    if ufo['write'] not in ('True', 'False'):
-        raise ValueError(f"ufo write {ufo['write']!r}: True or False")
+    for key in ('write', 'fill'):
+        if ufo[key] not in ('True', 'False'):
+            raise ValueError(f"ufo {key} {ufo[key]!r}: True or False")
     return {'name': model['name'],
             'author': [a.strip() for a in model['author'].split(',')],
             'version': model['version'],
@@ -68,4 +69,5 @@ def build_options(config: configparser.ConfigParser) -> dict:
                                  'globalU1s': [dm_charges(c) for c in dm['charges'].split('|')]},
             'n_max': None if n_max == -1 else n_max,
             'ufo': {'wolframscript': ufo['wolframscript'], 'feynrules': ufo['feynrules']}
-                   if ufo['write'] == 'True' else None}
+                   if ufo['write'] == 'True' else None,
+            'fill': ufo['fill'] == 'True'}

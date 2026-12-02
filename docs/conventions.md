@@ -1,7 +1,7 @@
 # UV Builder Conventions
 
 The conventions of the models `uvbuilder build` writes and of the masses and mixing
-matrices `uvbuilder fill` computes. Each model report (`<model>.md`) lists the model's
+matrices `fill_param_card.py` computes. Each model report (`<model>.md`) lists the model's
 states, input parameters and mass matrices; this file explains them.
 
 ## Mass terms
@@ -168,4 +168,4 @@ mass eigenstates, e.g. `UMixMZ1Z2Z3`; a Dirac block has a second matrix `VMix...
 the complex parameters, a complex mixing matrix is split into its real and imaginary
 parts, in the blocks `UMIX...` and `IMUMIX...` (as the FeynRules MSSM does with `NMIX`
 and `IMNMIX`); a real scalar block (orthogonal matrix) has only `UMIX...`. These blocks
-and the masses are written by `uvbuilder fill`.
+and the masses are written by `fill_param_card.py`.

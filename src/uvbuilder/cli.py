@@ -1,6 +1,6 @@
 """
 .. module:: cli
-   :synopsis: Command line interface: uvbuilder build and uvbuilder fill.
+   :synopsis: Command line interface: uvbuilder build.
 
 .. moduleauthor:: Lucas Heck <lucasdealexandri.heck@gmail.com>
 """
@@ -10,6 +10,7 @@ import ast
 import configparser
 import logging
 import re
+import subprocess
 import sys
 import warnings
 from pathlib import Path
@@ -17,7 +18,6 @@ from pathlib import Path
 USAGE = '''
   uvbuilder build -i INPUT.dict [-o FOLDER] [-c config.ini]
                                   UV models of the input spectrum (written with -o)
-  uvbuilder fill MODEL.pkl CARD   masses, mixing matrices and DECAY Auto from the inputs
 '''
 
 
@@ -80,13 +80,14 @@ def _describe(fr_model) -> str:
 
 def build(args):
     '''`uvbuilder build`: lists the UV models of the input spectrum, at most n_max of them;
-    with -o, writes each to <out>/<model>/ as .fr, .pkl, .md and (if [ufo] write) its UFO
-    with param_card.dat, and their descriptions to <out>/summary.txt. Exit code 1 if no
-    model is found.'''
+    with -o, writes each to <out>/<model>/ as .fr, .md, fill_param_card.py and (if
+    [ufo] write) its UFO with param_card.dat, filled if [ufo] fill, and their descriptions
+    to <out>/summary.txt. Exit code 1 if no model is found.'''
     from uvbuilder.config import DEFAULT, build_options, read_config
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
     from uvbuilder import ufo
+    from uvbuilder.fill_script import write_fill_script
     data = _protomodel(args.input)
     # the default name is the file name made a valid model name: pmodel-2 -> pmodel_2
     stem = re.sub(r'\W', '_', args.input.stem)
@@ -108,16 +109,20 @@ def build(args):
         if args.out is None:
             print(descriptions[-1] + '\n')
         else:
-            # each model in its own folder: <out>/<model>/<model>.fr, .pkl, .md
+            # each model in its own folder: <out>/<model>/<model>.fr, .md, fill_param_card.py
             folder = out / fr_model.name
             fr_model.output_file = str(folder / Path(fr_model.output_file).name)
             fr_model.save2file()
-            pickle = Path(fr_model.save2pickle())
-            report = pickle.with_suffix('.md')
+            report = Path(fr_model.output_file).with_suffix('.md')
             report.write_text(model_report(fr_model), encoding='utf-8')
-            written = [Path(fr_model.output_file).name, pickle.name, report.name]
+            script = write_fill_script(fr_model, folder / 'fill_param_card.py')
+            written = [Path(fr_model.output_file).name, report.name, script.name]
             if paths:
                 written.append(ufo.write_ufo(fr_model.output_file, **paths).name)
+                if options['fill']:
+                    run = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+                    if run.returncode:
+                        warnings.warn(f'{fr_model.name}: card left unfilled: {run.stderr.strip()}')
             print(f'{folder}/  {"  ".join(written)}  [{multiplets}]')
         count += 1
         if count == options['n_max']:
@@ -130,22 +135,13 @@ def build(args):
         return 1
     if args.out is None:
         print(f'Found {count} model{"s" if count > 1 else ""}{note}. No files generated: '
-              'use -o FOLDER to write each model (.fr, .pkl, .md) and summary.txt')
+              'use -o FOLDER to write each model (.fr, .md, fill_param_card.py, UFO) and summary.txt')
     else:
         header = f'Generated {count} model{"s" if count > 1 else ""} at {out}{note}'
         (out / 'summary.txt').write_text('\n\n'.join([header] + descriptions) + '\n', encoding='utf-8')
         print(f'{header} (summary in {out / "summary.txt"})')
     if args.config is None:
         print(f'To customize the build, copy {DEFAULT}, edit it and pass it with -c config.ini')
-    return 0
-
-
-def fill(args):
-    '''`uvbuilder fill`: writes the masses, mixing matrices and DECAY Auto into the card,
-    from its inputs and the pickled model.'''
-    from uvbuilder.models.feynrulesmodel import FeynRulesModel
-    from uvbuilder.paramCard import ParamCardGenerator
-    print(ParamCardGenerator(FeynRulesModel.load(args.model)).fill(args.card, output=args.output))
     return 0
 
 
@@ -166,17 +162,11 @@ def main(argv=None) -> int:
     p = commands.add_parser('build', help='UV models of an input spectrum', parents=[verbose])
     p.add_argument('-i', '--input', type=Path, required=True, metavar='INPUT.dict',
                    help='.dict file with the particle spectrum and decays')
-    p.add_argument('-o', '--out', metavar='FOLDER', help='folder for the models, one subfolder each with its .fr, .pkl '
-                   'and .md, and summary.txt (default: nothing written)')
+    p.add_argument('-o', '--out', metavar='FOLDER', help='folder for the models, one subfolder each with its .fr, '
+                   '.md, fill_param_card.py and UFO, and summary.txt (default: nothing written)')
     p.add_argument('-c', '--config', type=Path, metavar='config.ini',
                    help='options overriding the default config.ini (default: none)')
     p.set_defaults(run=build)
-
-    p = commands.add_parser('fill', help='fill a param_card from its inputs', parents=[verbose])
-    p.add_argument('model', type=Path, help='.pkl file written by build')
-    p.add_argument('card', type=Path, help='param_card with the inputs set')
-    p.add_argument('-o', '--output', default=None, help='default: over the card')
-    p.set_defaults(run=fill)
 
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.WARNING,

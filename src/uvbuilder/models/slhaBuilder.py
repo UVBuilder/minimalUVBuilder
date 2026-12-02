@@ -5,17 +5,15 @@
 .. moduleauthor:: Lucas Heck <lucasdealexandri.heck@gmail.com>
 """
 
-import math
-import re
 from pathlib import Path
 from typing import Dict, List, Tuple
 
 import numpy as np
 import sympy as sp
 
+from uvbuilder.tools.card import ROWS, check_inputs, fill_card, spectrum
 from uvbuilder.tools.fr_utils import SECTORS, FRParameter
-from uvbuilder.tools.spectrum import (diagonalize_complex_scalar, diagonalize_dirac,
-                            diagonalize_real_scalar, takagi)
+from uvbuilder.tools.spectrum import DIAGONALIZE
 from uvbuilder.tools.reps import WeylSpinor
 
 # Sectors whose External parameters are Lagrangian inputs (mixing matrices,
@@ -28,22 +26,6 @@ def input_parameters(fr_model) -> List[FRParameter]:
     (real and imaginary parts of a complex coupling as separate entries).'''
     return [p for p in fr_model.parameters()
             if p.kind == 'External' and p.sector in INPUT_SECTORS]
-
-
-def _number(text):
-    '''float of text (Fortran exponents d, D accepted), or None.'''
-    try:
-        return float(text.replace('d', 'e').replace('D', 'E'))
-    except ValueError:
-        return None
-
-
-def _finite(x) -> bool:
-    '''True for a finite number.'''
-    try:
-        return math.isfinite(x)
-    except TypeError:
-        return False
 
 
 def _symbol(field) -> sp.Symbol:
@@ -123,25 +105,21 @@ def numeric_mass_matrices(fr_model):
     if unknown:
         raise ValueError(f'mass matrix symbols that are not inputs: {sorted(map(str, unknown))}')
     functions = {key: sp.lambdify(symbols, M, 'numpy') for key, (_, M) in matrices.items()}
-    expected = {p.name for p in entries}
+    expected = [p.name for p in entries]
 
     def evaluate(values):
-        missing = [p.name for p in entries if p.name not in values]
-        unknown = sorted(set(values) - expected)
-        bad = sorted(n for n in expected & set(values) if not _finite(values[n]))
-        if missing or unknown or bad:
-            raise ValueError('input values:\n  ' + '\n  '.join(
-                [f'missing parameter {n}' for n in missing] +
-                [f'unknown parameter {n}' for n in unknown] +
-                [f'{n} = {values[n]!r} is not a finite number' for n in bad]))
+        check_inputs(values, expected)
         args = [complex(values[f'R{n}'], values[f'I{n}']) if n in complex_names else values[n]
                 for n in names] + [VEV]
         return {key: np.array(f(*args), dtype=complex) for key, f in functions.items()}
     return evaluate
 
 
-_DIAGONALIZE = {'RealScalar': diagonalize_real_scalar, 'ComplexScalar': diagonalize_complex_scalar,
-                'MajoranaSpinor': takagi, 'DiracSpinor': diagonalize_dirac}
+def spectrum_blocks(fr_model) -> Dict[str, tuple]:
+    '''{block symbol: (type, pdgs, mixing symbols)} of the mixing blocks: the pdgs in
+    family order, the mixing symbols U (and V for a Dirac pair).'''
+    return {key: (b[0].type, [p.pdg for p in b[0].particles], [m.standard_symbol for m in b])
+            for key, (b, _) in mass_matrices(fr_model).items()}
 
 
 def numeric_spectrum(fr_model):
@@ -152,44 +130,14 @@ def numeric_spectrum(fr_model):
     Column j of a block is its j-th lightest state, the particle with family index j.
     Blocks with one state give only the mass; the sign of their Lagrangian mass is the
     phase P<particle> of the FeynRules model.'''
-    evaluate = numeric_mass_matrices(fr_model)
-    blocks = {key: b for key, (b, _) in mass_matrices(fr_model).items()}
-
-    def compute(values):
-        masses, mixings = {}, {}
-        for key, matrix in evaluate(values).items():
-            block = blocks[key]
-            m, *rotations = _DIAGONALIZE[block[0].type](matrix, block=key)
-            masses.update({p.pdg: float(mass) for p, mass in zip(block[0].particles, m)})
-            if block[0].dim > 1:
-                mixings.update({b.standard_symbol: r for b, r in zip(block, rotations)})
-        return masses, mixings
-    return compute
+    return spectrum(numeric_mass_matrices(fr_model), spectrum_blocks(fr_model), DIAGONALIZE)
 
 
-def _set_value(line, value) -> str:
-    '''line with the last field before # replaced by value; layout and comment kept.'''
-    code, sep, comment = line.partition('#')
-    return re.sub(r'\S+(\s*)$', lambda m: value + m.group(1), code, count=1) + sep + comment
-
-
-_ROWS = '# rows (gauge): '
-
-
-def write_card(fr_model, card, path=None, values=None) -> Path:
-    '''Fill a param_card of this model's UFO from its input blocks (BSMMASS, BSMYUKAWA,
-    IMBSMYUKAWA, ...), or from values ({name: value}, then written into them):
-      MASS entries of the BSM states, mixing blocks <NAME> and IM<NAME> (real blocks:
-      <NAME>, each headed by a comment naming its rows and columns)  <- numeric_spectrum
-      DECAY of the BSM states present in the card                     <- Auto (BR lines dropped)
-    Written to path, by default over card. Everything else is kept; block names are
-    compared without case. Raises if an entry is missing or its name (the comment MG5
-    writes on each entry) is not the parameter it holds here (a card of another model),
-    or if Gf (SMINPUTS 2) gives a vev other than VEV.'''
-    card = Path(card)
-    path = card if path is None else Path(path)
+def card_entries(fr_model) -> dict:
+    '''The entries of the model's param_card that fill_card (tools/card.py) reads and
+    writes: names, inputs, mixing, headers and pdgs.'''
     blocks = {m.standard_symbol: m for m in fr_model.mixings.get_mixing_matrices()}
-    pdgs = {q.pdg for m in blocks.values() for q in m.particles}
+    pdgs = sorted({q.pdg for m in blocks.values() for q in m.particles})
     inputs = {(p.block.upper(), (p.order_block,)): p.name for p in input_parameters(fr_model)}
     names = dict(inputs)
     label = {q.label: fr_model.renames['particle'].get(q.label, q.label)       # output names
@@ -204,68 +152,20 @@ def write_card(fr_model, card, path=None, values=None) -> Path:
             key = (p.block.upper(), (i + 1, j + 1))
             names[key], mixing[key] = f'{p.name}{i + 1}x{j + 1}', (p.base, p.part, i, j)
         rows = m.real_basis(declared)[0]
-        headers[p.block.upper()] = (f'{_ROWS}{" ".join(map(str, rows))}; '
+        headers[p.block.upper()] = (f'{ROWS}{" ".join(map(str, rows))}; '
                                     f'columns (mass): {" ".join(label[q.label] for q in m.particles)}')
+    return dict(names=names, inputs=inputs, mixing=mixing, headers=headers, pdgs=pdgs)
 
-    lines = card.read_text(encoding='utf-8').splitlines()
-    found, wrong, block, gf = {}, [], None, None
-    for n, line in enumerate(lines):
-        fields = line.split('#', 1)[0].split()
-        if fields and fields[0].upper() in ('BLOCK', 'DECAY'):
-            block = fields[1].upper() if fields[0].upper() == 'BLOCK' else None
-            continue
-        try:
-            key = (block, tuple(int(f) for f in fields[:-1]))
-        except ValueError:
-            continue
-        if fields and key == ('SMINPUTS', (2,)):
-            gf = _number(fields[-1])
-        if fields and key in names:
-            written = line.partition('#')[2].split()[:1]
-            if written != [names[key]]:
-                wrong.append(f'{block} {" ".join(map(str, key[1]))} is '
-                             f'{written[0] if written else "unnamed"}, expected {names[key]}')
-            found[key] = n
-    missing = [f'{b} {" ".join(map(str, i))}' for b, i in names if (b, i) not in found]
-    problems = ([f'entries missing: {", ".join(missing)}'] if missing else []) + wrong
-    if problems:
-        raise ValueError(f'{card}:\n  ' + '\n  '.join(problems))
-    if gf is None or abs((math.sqrt(2) * gf) ** -0.5 - VEV) > 1e-6 * VEV:
-        raise ValueError(f'{card}: Gf (SMINPUTS 2) = {gf} does not give the vev {VEV}')
 
-    given = values is not None
-    if not given:
-        values, bad = {}, []
-        for key, name in inputs.items():
-            text = lines[found[key]].split('#', 1)[0].split()[-1]
-            values[name] = _number(text)
-            if not _finite(values[name]):
-                bad.append(f'{key[0]} {" ".join(map(str, key[1]))} ({name}) is {text!r}, not a number')
-        if bad:
-            raise ValueError(f'{card}: invalid input values:\n  ' + '\n  '.join(bad))
-    masses, mixings = numeric_spectrum(fr_model)(values)
-    numbers = {key: values[name] for key, name in inputs.items()} if given else {}
-    numbers.update({('MASS', (pdg,)): mass for pdg, mass in masses.items()})
-    for key, (base, part, i, j) in mixing.items():
-        numbers[key] = (mixings[base].imag if part == 'I' else mixings[base].real)[i, j]
-    replace = {found[key]: _set_value(lines[found[key]], f'{x:.16e}') for key, x in numbers.items()}
-
-    out, block = [], None
-    for n, line in enumerate(lines):
-        fields = line.split('#', 1)[0].split()
-        head = fields[0].upper() if fields else ''
-        if line.startswith(_ROWS):
-            continue
-        if head in ('BLOCK', 'DECAY'):
-            block = fields[1].upper() if head == 'BLOCK' else None
-            if head == 'DECAY' and int(fields[1]) in pdgs:
-                block, line = 'DECAY', _set_value(line, 'Auto')
-            out.append(line)
-            if block in headers:
-                out.append(headers[block])
-            continue
-        if block == 'DECAY' and fields:
-            continue
-        out.append(replace.get(n, line))
-    path.write_text('\n'.join(out) + '\n', encoding='utf-8')
-    return path
+def write_card(fr_model, card, path=None, values=None) -> Path:
+    '''Fill a param_card of this model's UFO from its input blocks (BSMMASS, BSMYUKAWA,
+    IMBSMYUKAWA, ...), or from values ({name: value}, then written into them):
+      MASS entries of the BSM states, mixing blocks <NAME> and IM<NAME> (real blocks:
+      <NAME>, each headed by a comment naming its rows and columns)  <- numeric_spectrum
+      DECAY of the BSM states present in the card                     <- Auto (BR lines dropped)
+    Written to path, by default over card. Everything else is kept; block names are
+    compared without case. Raises if an entry is missing or its name (the comment MG5
+    writes on each entry) is not the parameter it holds here (a card of another model),
+    or if Gf (SMINPUTS 2) gives a vev other than VEV.'''
+    return fill_card(card, path, compute=numeric_spectrum(fr_model), vev=VEV, values=values,
+                     **card_entries(fr_model))

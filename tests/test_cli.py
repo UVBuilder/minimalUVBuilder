@@ -1,10 +1,11 @@
 """Command line interface (cli.py)."""
 
+import subprocess
+import sys
+
 import pytest
 
 from uvbuilder.cli import main
-from uvbuilder.models.feynrulesmodel import FeynRulesModel
-from uvbuilder.paramCard import ParamCardGenerator
 from uvbuilder.models.slhaBuilder import write_card
 from tests.test_slhaBuilder import MAJORANA, SDDM_POINT, _sddm_model, _template
 
@@ -29,10 +30,11 @@ def _config(tmp_path, text=FERMION, name='config.ini'):
     return str(path)
 
 
-def test_build_writes_the_fr_and_pickle_of_each_model(tmp_path, capsys):
+def test_build_writes_the_fr_report_and_script_of_each_model(tmp_path, capsys):
     source = _sddm(tmp_path)
     assert main(['build', '-i', str(source), '--out', str(tmp_path / 'out'), '-c', _config(tmp_path)]) == 0
-    assert sorted(p.name for p in (tmp_path / 'out' / 'sddm').iterdir()) == ['sddm.fr', 'sddm.md', 'sddm.pkl']
+    assert sorted(p.name for p in (tmp_path / 'out' / 'sddm').iterdir()) == ['fill_param_card.py', 'sddm.fr',
+                                                                      'sddm.md']
     summary = (tmp_path / 'out' / 'summary.txt').read_text()
     assert summary.startswith(f'Generated 1 model at {tmp_path / "out"}\n\nsddm\n  Flavor eigenstates\n')
     report = (tmp_path / 'out' / 'sddm' / 'sddm.md').read_text()
@@ -93,16 +95,18 @@ def test_n_max_caps_the_models_and_says_so(tmp_path, capsys):
     assert f'Found {len(every)} models. No files' in capsys.readouterr().out
 
 
-def test_fill_from_the_pickle_of_build(tmp_path):
+def test_script_of_build_fills_like_write_card(tmp_path):
     source = _sddm(tmp_path)
     main(['build', '-i', str(source), '--out', str(tmp_path), '-c', _config(tmp_path)])
-    generator = ParamCardGenerator(FeynRulesModel.load(tmp_path / 'sddm' / 'sddm.pkl'))
-    template = _template(generator.fr_model, tmp_path / 'template.dat')
-    reference = write_card(_sddm_model(MAJORANA), template, tmp_path / 'reference.dat',
-                           SDDM_POINT).read_text()
-    card = generator.fill(template, SDDM_POINT, tmp_path / 'card.dat')     # inputs set
-    assert main(['fill', str(tmp_path / 'sddm' / 'sddm.pkl'), str(card)]) == 0
-    assert card.read_text() == reference
+    frm = _sddm_model(MAJORANA)
+    reference = write_card(frm, _template(frm, tmp_path / 'template.dat'), tmp_path / 'reference.dat',
+                           SDDM_POINT)
+    card = tmp_path / 'card.dat'
+    card.write_text(reference.read_text().replace('Auto', '1.0'))          # inputs set
+    run = subprocess.run([sys.executable, '-I', str(tmp_path / 'sddm' / 'fill_param_card.py'), str(card)],
+                         capture_output=True, text=True)
+    assert run.returncode == 0, run.stderr
+    assert card.read_text() == reference.read_text()
 
 
 def _models(argv, capsys):
@@ -120,7 +124,7 @@ def test_build_writes_nothing_without_out(tmp_path, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert out.startswith('sddm\n') and 'To customize' not in out     # -c given
     assert out.endswith('Found 1 model. No files generated: use -o FOLDER to write each model '
-                        '(.fr, .pkl, .md) and summary.txt\n')
+                        '(.fr, .md, fill_param_card.py, UFO) and summary.txt\n')
     assert '  Flavor eigenstates\n' in out and '\n\n  Mass eigenstates\n' in out
     assert '    LH WeylSpinor  1      2      -1/2  ' in out and out.count('ChiI2Ym3Lw') == 1
     assert '    W1        Dirac fermion     ChiI2Y3q3 | ChiI2Ym3qm3' in out
@@ -148,7 +152,7 @@ def test_build_reads_a_dict_file(tmp_path):
         {**PROTOMODEL_DICT, 'xsecs[fb]': {((1000022, 1000023), 13.0): 1.0}, 'walkerid': 'uphi'}))
     assert main(['build', '-i', str(tmp_path / 'sddm-2.dict'), '--out', str(tmp_path / 'out')]) == 0
     assert (tmp_path / 'out' / 'sddm_2_1' / 'sddm_2_1.fr').is_file()
-    assert (tmp_path / 'out' / 'sddm_2_1' / 'sddm_2_1.pkl').is_file()
+    assert (tmp_path / 'out' / 'sddm_2_1' / 'fill_param_card.py').is_file()
 
 
 def test_build_needs_a_dict_file_with_the_protomodel(tmp_path, capsys):
@@ -158,16 +162,6 @@ def test_build_needs_a_dict_file_with_the_protomodel(tmp_path, capsys):
     (tmp_path / 'code.dict').write_text("__import__('os').system('echo hi')")
     assert main(['build', '-i', str(tmp_path / 'code.dict')]) == 1
     assert 'is not a dictionary literal' in capsys.readouterr().err
-
-
-def test_fill_rejects_a_pickle_of_another_object(tmp_path, capsys):
-    import pickle
-    (tmp_path / 'other.pkl').write_bytes(pickle.dumps({'masses': {}}))
-    assert main(['fill', str(tmp_path / 'other.pkl'), str(tmp_path / 'card.dat')]) == 1
-    assert 'holds a dict, not a FeynRulesModel' in capsys.readouterr().err
-    (tmp_path / 'text.pkl').write_text(repr(PROTOMODEL_DICT))
-    assert main(['fill', str(tmp_path / 'text.pkl'), str(tmp_path / 'card.dat')]) == 1
-    assert 'is not a model written by uvbuilder build' in capsys.readouterr().err
 
 
 def test_build_explains_protomodels_it_cannot_use(tmp_path, capsys):

@@ -134,3 +134,7 @@ def takagi(M, block='Majorana block', max_sweeps=50):
     masses, U = masses[order], U[:, order]
     _check_masses(masses, block)
     return masses, U * _phases(U, sign_only=True)
+
+
+DIAGONALIZE = {'RealScalar': diagonalize_real_scalar, 'ComplexScalar': diagonalize_complex_scalar,
+               'MajoranaSpinor': takagi, 'DiracSpinor': diagonalize_dirac}

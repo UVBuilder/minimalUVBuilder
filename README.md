@@ -7,7 +7,7 @@
   Minimal UV Builder
 </h1>
 
-Minimal UV Lagrangians from LHC signatures. Input: particle spectra and decays. Output: UV models of the input spectrum. Given the masses of new states and their decays, `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with its object representation (`.pkl`), a model report (`.md`) and, with FeynRules, its UFO and param_card.
+Minimal UV Lagrangians from LHC signatures. Input: particle spectra and decays. Output: UV models of the input spectrum. Given the masses of new states and their decays, `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with a model report (`.md`), a script that fills its param_card (`fill_param_card.py`) and, with FeynRules, its UFO and param_card.
 
 ## Installation
 
@@ -30,9 +30,9 @@ events.
 input spectrum and decays (.dict)
    |  uvbuilder build -i INPUT.dict -o FOLDER [-c config.ini]
    v
-FOLDER/<model>/<model>.fr .pkl .md          one set per model; FOLDER/summary.txt
-FOLDER/<model>/<model>_UFO/param_card.dat   with FeynRules; set the input parameters
-   |  uvbuilder fill <model>.pkl param_card.dat
+FOLDER/<model>/<model>.fr .md fill_param_card.py   one set per model; FOLDER/summary.txt
+FOLDER/<model>/<model>_UFO/param_card.dat          with FeynRules; set the input parameters
+   |  python FOLDER/<model>/fill_param_card.py
    v
 param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
 ```
@@ -40,22 +40,26 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
 1. **Build.** `uvbuilder build -i INPUT.dict` lists the models: for each, its flavor
    eigenstates (the multiplets) and its mass eigenstates (the input particles, as linear
    combinations of gauge components). `uvbuilder build -i INPUT.dict -o FOLDER` writes, for
-   each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, its object
-   representation `.pkl` (the input of `fill`) and the model report `.md`, and the list of
-   models to `FOLDER/summary.txt`.
+   each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, the model report
+   `.md` and the script `fill_param_card.py`, and the list of models to
+   `FOLDER/summary.txt`.
 2. **UFO.** With FeynRules, the build also writes each model's UFO, `<model>_UFO`, with
    its `param_card.dat` (default inputs). FeynRules loads the `.fr` with `SMMod.fr` and runs
    `WriteUFO[LSM + LBSM]`, in a `wolframscript` process of its own for each model. The UFO
    then gets MadGraph5's Python 3 edits (`convert model`), and its `write_param_card.py`
    the number of spin states of the QNUMBERS blocks, 2S+1 (FeynRules' template writes
-   2(2S+1)+1). Without `wolframscript` or FeynRules the build warns and writes the rest.
+   2(2S+1)+1). The card is then filled with the default inputs (`fill` in `[ufo]`).
+   Without `wolframscript` or FeynRules the build warns and writes the rest.
 3. **Choose the inputs.** The model report lists the input parameters (param_card block
    and key, type, the blocks they appear on) and the symbolic mass matrices. Set the
    inputs in the param_card.
-4. **Fill.** `uvbuilder fill <model>.pkl <model>_UFO/param_card.dat` computes the masses
-   and mixing matrices from the inputs and writes them into the card (over it, or to
-   `-o FILE`), with the widths set to `DECAY Auto`; the branching ratios are computed by
-   MadGraph5.
+4. **Fill.** `python fill_param_card.py [CARD] [-o OUTPUT]`, in the model's folder,
+   computes the masses and mixing matrices from the inputs and writes them into the card
+   (by default `<model>_UFO/param_card.dat`, over it), with the widths set to `DECAY Auto`;
+   the branching ratios are computed by MadGraph5. It prints the masses and the number of
+   changed entries of each mixing block, and logs every changed entry to
+   `fill_param_card.log`. The script needs only numpy: it can be copied anywhere with the
+   card.
 
 ## The SM model file (SMMod.fr)
 
@@ -101,7 +105,6 @@ example of the tutorial (`examples/stop/stop.dict`):
 
 ```
 uvbuilder build -i INPUT.dict [-o FOLDER] [-c config.ini]
-uvbuilder fill MODEL.pkl CARD [-o OUTPUT]
 uvbuilder -v ...             debug messages, e.g. why candidate models were rejected
 ```
 
@@ -151,7 +154,7 @@ the input spectrum.
 
 ## Examples
 
-`examples/` holds the input spectra and their models (`.fr`, `.pkl`, `.md`, UFOs); the
+`examples/` holds the input spectra and their models (`.fr`, `.md`, `fill_param_card.py`, UFOs); the
 tutorial (`docs/tutorial.md`) goes through them.
 
 | folder | input |
@@ -181,7 +184,8 @@ src/uvbuilder/
   vertices/           decay and particle vertices
   tools/              representations, operators, Clebsch-Gordan tensors, FeynRules names,
                       spectrum (diagonalization)
-  paramCard.py        ParamCardGenerator (uvbuilder fill)
+  fill_script.py      fill_param_card.py of a model
+  ufo.py              UFO and param_card (FeynRules through wolframscript)
   report.py           model report (.md)
   data/SMMod.fr       SM model file for FeynRules
 docs/conventions.md   conventions
