@@ -174,7 +174,7 @@ def _ufos_and_cards(folders: dict, options: dict) -> None:
         warnings.warn(f'UFOs not written: {reason}; set the [ufo] paths in config.ini (-c), or write: no')
         return
     write = _choices(options['write'], 'Write the UFO',
-                     'A UFO is written by FeynRules (through wolframscript): a few minutes per model.')
+                     'A UFO is written by FeynRules (through wolframscript): this can take up to a few minutes depending on the model.')
     chosen = [name for name in folders if write(name)]
     ufos = {}
     for i, name in enumerate(chosen, 1):
@@ -184,7 +184,7 @@ def _ufos_and_cards(folders: dict, options: dict) -> None:
         print(f'{ufos[name]} written ({time.monotonic() - start:.0f} s)')
     fill = _choices(options['fill'], 'Fill the param_card',
                     'A new param_card has the default inputs (masses 1000 GeV, couplings 1) but the '
-                    'masses of the protomodel,\nwhich do not follow from them. Filling it recomputes its '
+                    'masses of the input dictionary,\nwhich do not follow from them. Filling it recomputes its '
                     'masses, mixing matrices and widths (DECAY Auto)\nfrom the default inputs, so the card '
                     'is consistent.')
     for name in [name for name in ufos if fill(name)]:
