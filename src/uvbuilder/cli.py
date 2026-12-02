@@ -80,11 +80,13 @@ def _describe(fr_model) -> str:
 
 def build(args):
     '''`uvbuilder build`: lists the UV models of the input spectrum, at most n_max of them;
-    with -o, writes each to <out>/<model>/ as .fr, .pkl and .md, and their descriptions to
-    <out>/summary.txt. Exit code 1 if no model is found.'''
+    with -o, writes each to <out>/<model>/ as .fr, .pkl, .md and (if [ufo] write) its UFO
+    with param_card.dat, and their descriptions to <out>/summary.txt. Exit code 1 if no
+    model is found.'''
     from uvbuilder.config import DEFAULT, build_options, read_config
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
+    from uvbuilder import ufo
     data = _protomodel(args.input)
     # the default name is the file name made a valid model name: pmodel-2 -> pmodel_2
     stem = re.sub(r'\W', '_', args.input.stem)
@@ -94,6 +96,11 @@ def build(args):
     builder = ModelBuilder(modelData=data, possible_dm_reps=options['possible_dm_reps'])
     models = builder.generateFeynRulesModels(outputFile=str(out / f'{name}.fr'), name=name, **info)
     count, descriptions = 0, []
+    # the UFOs are written with -o, if Mathematica and FeynRules are found
+    paths = options['ufo'] if args.out is not None else None
+    if paths and (reason := ufo.missing(**paths)):
+        warnings.warn(f'UFOs not written: {reason}; set the [ufo] paths in config.ini (-c), or write: False')
+        paths = None
     for fr_model in models:
         multiplets = ', '.join(sorted(m.fr_symbol() for m in
                                       fr_model.multiplet_model.non_conjugated_multiplets))
@@ -108,7 +115,10 @@ def build(args):
             pickle = Path(fr_model.save2pickle())
             report = pickle.with_suffix('.md')
             report.write_text(model_report(fr_model), encoding='utf-8')
-            print(f'{folder}/  {Path(fr_model.output_file).name}  {pickle.name}  {report.name}  [{multiplets}]')
+            written = [Path(fr_model.output_file).name, pickle.name, report.name]
+            if paths:
+                written.append(ufo.write_ufo(fr_model.output_file, **paths).name)
+            print(f'{folder}/  {"  ".join(written)}  [{multiplets}]')
         count += 1
         if count == options['n_max']:
             break
@@ -175,7 +185,7 @@ def main(argv=None) -> int:
     warnings.formatwarning = lambda message, *_, **__: f'uvbuilder {args.command}: warning: {message}\n'
     try:
         return args.run(args)
-    except (FileNotFoundError, ValueError, TypeError, configparser.Error) as error:
+    except (FileNotFoundError, ValueError, TypeError, RuntimeError, configparser.Error) as error:
         print(f'uvbuilder {args.command}: {error}', file=sys.stderr)
         return 1
 

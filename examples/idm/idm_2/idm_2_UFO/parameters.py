@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Mon 30 Nov 2026 11:10:17
+# Date: Wed 2 Dec 2026 09:43:18
 
 
 

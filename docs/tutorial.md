@@ -17,8 +17,8 @@ The examples, from [`examples/`](../examples/):
 2. singlet-doublet dark matter: a mass matrix with mixing;
 3. an input spectrum that a model can only reproduce with degenerate masses.
 
-They assume `uvbuilder` is installed (see the [README](../README.md)), and FeynRules and MadGraph5 for
-the UFO steps. The conventions are in [`docs/conventions.md`](conventions.md).
+They assume `uvbuilder` is installed (see the [README](../README.md)), FeynRules (with Mathematica) for
+the UFOs and MadGraph5 for the events. The conventions are in [`docs/conventions.md`](conventions.md).
 
 ## 1. Stop -> top + DM
 
@@ -54,7 +54,14 @@ charges: B=0
   conserve it are written. The default, `none`, tracks no global charge.
 
 The DM spins keep their default, `spins: scalar, fermion`: the DM candidate may be a
-scalar or a fermion.
+scalar or a fermion. If `wolframscript` is not on the PATH or FeynRules not in
+`~/FeynRules`, add their paths for the UFOs (see the [README](../README.md#configuration)):
+
+```ini
+[ufo]
+wolframscript: /Applications/Wolfram.app/Contents/MacOS/wolframscript
+feynrules: ~/path/to/feynrules-current
+```
 
 ### Building the models
 
@@ -139,14 +146,15 @@ uvbuilder build -i stop.dict -c config.ini -o .
 ```
 
 ```
-stop_1/  stop_1.fr  stop_1.pkl  stop_1.md  [ChiC3I1Y4B1Lw, ChiC3bI1Ym4Bm1Lw, PhiI1Y0]
-stop_2/  stop_2.fr  stop_2.pkl  stop_2.md  [ChiI1Y0Lw, PhiC3I1Y4B1]
+stop_1/  stop_1.fr  stop_1.pkl  stop_1.md  stop_1_UFO  [ChiC3I1Y4B1Lw, ChiC3bI1Ym4Bm1Lw, PhiI1Y0]
+stop_2/  stop_2.fr  stop_2.pkl  stop_2.md  stop_2_UFO  [ChiI1Y0Lw, PhiC3I1Y4B1]
 Generated 2 models at . (summary in summary.txt)
 ```
 
 Each folder holds the FeynRules model file (`.fr`), its object representation (`.pkl`,
-read by `uvbuilder fill`) and the model report (`.md`); `summary.txt` lists the models as
-above. The rest of this section follows `stop_2`.
+read by `uvbuilder fill`), the model report (`.md`) and the UFO with its param_card (see
+[The UFO and the param_card](#the-ufo-and-the-param_card)); `summary.txt` lists the models as
+above. Each UFO takes FeynRules about two minutes. The rest of this section follows `stop_2`.
 
 ### Reading the model report
 
@@ -185,42 +193,26 @@ m_{T1}^2 = M_{\mathrm{PhiC3I1Y4B1}}^2 + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I
 
 with the Higgs vev v = 246.22 GeV.
 
-### Generating the UFO
+### The UFO and the param_card
 
-[FeynRules](https://feynrules.irmp.ucl.ac.be/) writes the [UFO](https://arxiv.org/abs/1108.2040) of the model. In Mathematica, with the SM model file of
-UV Builder ([`src/uvbuilder/data/SMMod.fr`](../src/uvbuilder/data/SMMod.fr)) copied to the FeynRules folder:
-
-```
-Unprotect[Commutator, NonCommutativeMultiply, MatrixSymbol];
-FR$Parallel = False;
-$FeynRulesPath = SetDirectory["/path/to/feynrules-current"];
-<< FeynRules`
-LoadModel["SMMod.fr", "/path/to/examples/stop/stop_2/stop_2.fr"];
-WriteUFO[LSM + LBSM, Output -> "/path/to/examples/stop/stop_2/stop_2_UFO",
-         AddDecays -> False];
-```
+[FeynRules](https://feynrules.irmp.ucl.ac.be/) writes the [UFO](https://arxiv.org/abs/1108.2040) of each model during the build: it loads the
+`.fr` together with the SM model file of UV Builder
+([`src/uvbuilder/data/SMMod.fr`](../src/uvbuilder/data/SMMod.fr)) and runs
+`WriteUFO[LSM + LBSM, AddDecays -> False]`, through
+[`src/uvbuilder/data/write_ufo.wl`](../src/uvbuilder/data/write_ufo.wl).
 
 `LBSMWeyl` is the Lagrangian of the new fields, written with Weyl spinors, and
 `LBSM = WeylToDirac[LBSMWeyl]` the same in Dirac and Majorana spinors; `LSM` is the SM
 Lagrangian of `SMMod.fr`, converted the same way. Each mass and interaction term is
 written once in the `.fr`, and `LBSMMass`, `LBSMInt` add the hermitian conjugate.
 
-### Generating the param_card
-
-`WriteUFO` does not write the param_card. The UFO written by FeynRules uses Python 2
-syntax, which recent MadGraph5 versions (Python 3) convert with the command
-`convert model` ([MadGraph5 pull request #446](https://github.com/mg5amcnlo/mg5amcnlo/pull/446)). In MadGraph5 (`./bin/mg5_aMC`):
-
-```
-convert model /path/to/examples/stop/stop_2/stop_2_UFO
-```
-
-then write the param_card of the UFO:
-
-```
-cd /path/to/examples/stop/stop_2/stop_2_UFO
-python write_param_card.py
-```
+The UFO written by FeynRules uses Python 2 syntax in `object_library.py`; the build
+applies the edits of MadGraph5's `convert model`
+([MadGraph5 pull request #446](https://github.com/mg5amcnlo/mg5amcnlo/pull/446)). It then writes the param_card with the
+UFO's `write_param_card.py`, whose QNUMBERS blocks it corrects first: FeynRules' template
+writes `2 * spin + 1` states, but the spin of a UFO particle is already 2S+1. The card,
+`stop_2/stop_2_UFO/param_card.dat`, holds the default inputs: masses of 1000 GeV and
+couplings of 1.
 
 ### Choosing the inputs
 

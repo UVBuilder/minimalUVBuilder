@@ -7,7 +7,7 @@
   Minimal UV Builder
 </h1>
 
-Minimal UV Lagrangians from LHC signatures. Input: particle spectra and decays. Output: UV models of the input spectrum. Given the masses of new states and their decays, `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with its object representation (`.pkl`) and a model report (`.md`).
+Minimal UV Lagrangians from LHC signatures. Input: particle spectra and decays. Output: UV models of the input spectrum. Given the masses of new states and their decays, `uvbuilder` finds the minimal sets of SU(3) x SU(2) x U(1) multiplets whose renormalizable couplings produce every decay at tree level, and writes each as a FeynRules (`.fr`) file, along with its object representation (`.pkl`), a model report (`.md`) and, with FeynRules, its UFO and param_card.
 
 ## Installation
 
@@ -19,8 +19,10 @@ cd minimalUVBuilder
 pip install -e .            # pip install -e '.[test]' for the tests
 ```
 
-FeynRules (with Mathematica 14) and MadGraph5_aMC@NLO are needed to turn a model into a
-UFO and generate its ```param_card```.
+FeynRules (with Mathematica 14 and its `wolframscript`) is needed for the UFOs and their
+param_cards, which `uvbuilder build` writes when it finds them (see
+[Configuration](#configuration)); MadGraph5_aMC@NLO computes the widths and generates the
+events.
 
 ## Workflow
 
@@ -28,10 +30,8 @@ UFO and generate its ```param_card```.
 input spectrum and decays (.dict)
    |  uvbuilder build -i INPUT.dict -o FOLDER [-c config.ini]
    v
-FOLDER/<model>/<model>.fr .pkl .md         one set per model; FOLDER/summary.txt
-   |  FeynRules: WriteUFO; MadGraph5: param_card.dat
-   v
-<model>_UFO/param_card.dat                 set the input parameters
+FOLDER/<model>/<model>.fr .pkl .md          one set per model; FOLDER/summary.txt
+FOLDER/<model>/<model>_UFO/param_card.dat   with FeynRules; set the input parameters
    |  uvbuilder fill <model>.pkl param_card.dat
    v
 param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
@@ -43,18 +43,12 @@ param_card with masses, mixing matrices, DECAY Auto  ->  MadGraph5
    each model, a folder `FOLDER/<model>` with the FeynRules file `.fr`, its object
    representation `.pkl` (the input of `fill`) and the model report `.md`, and the list of
    models to `FOLDER/summary.txt`.
-2. **UFO.** Load the `.fr` in FeynRules together with the SM file `SMMod.fr` (see
-   [The SM model file](#the-sm-model-file-smmodfr); copy it to the FeynRules folder or give
-   its full path) and write the UFO:
-   ```
-   Unprotect[Commutator, NonCommutativeMultiply, MatrixSymbol];
-   FR$Parallel = False;
-   $FeynRulesPath = SetDirectory["/path/to/feynrules-current"];
-   << FeynRules`
-   LoadModel["SMMod.fr", "/path/to/<model>.fr"];
-   WriteUFO[LSM + LBSM, Output -> "/path/to/<model>_UFO", AddDecays -> False];
-   ```
-   Then generate the UFO's `param_card.dat` with MadGraph5 (see `docs/tutorial.md`).
+2. **UFO.** With FeynRules, the build also writes each model's UFO, `<model>_UFO`, with
+   its `param_card.dat` (default inputs). FeynRules loads the `.fr` with `SMMod.fr` and runs
+   `WriteUFO[LSM + LBSM]`, in a `wolframscript` process of its own for each model. The UFO
+   then gets MadGraph5's Python 3 edits (`convert model`), and its `write_param_card.py`
+   the number of spin states of the QNUMBERS blocks, 2S+1 (FeynRules' template writes
+   2(2S+1)+1). Without `wolframscript` or FeynRules the build warns and writes the rest.
 3. **Choose the inputs.** The model report lists the input parameters (param_card block
    and key, type, the blocks they appear on) and the symbolic mass matrices. Set the
    inputs in the param_card.
@@ -131,7 +125,14 @@ charges: B=0
 ```
 
 The models are named after the input file (`model-1.dict` -> `model_1_1`, `model_1_2`,
-...) unless `name` is set.
+...) unless `name` is set. The UFOs need the paths of `wolframscript` and FeynRules, if
+they are not the defaults (`wolframscript` on the PATH, FeynRules in `~/FeynRules`):
+
+```ini
+[ufo]
+wolframscript: /Applications/Wolfram.app/Contents/MacOS/wolframscript
+feynrules: ~/path/to/feynrules-current
+```
 
 ## Conventions
 
