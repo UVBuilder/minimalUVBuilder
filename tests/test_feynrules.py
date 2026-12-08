@@ -440,6 +440,20 @@ class TestValidMixing:
         pm.vertices.append(ParticleVertex(n3, [higgs, higgs]))
         assert not mm.valid_mixing(mixing)
 
+    def test_class_spanning_two_blocks(self):
+        '''Two neutral Majorana singlets have no dim-4 coupling to each other: X1 and X2
+        come from two blocks, merged into one class with a diagonal 2x2 matrix.'''
+        from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
+        data = {"masses": {1000022: 200.0, 1000006: 1000.0, 1000023: 1500.0},
+                "decays": {1000022: {}, 1000006: {(1000022, 6): 1.0},
+                           1000023: {(1000006, -6): 0.5, (-1000006, 6): 0.5}},
+                "labels": {1000022: 'X1', 1000006: 'T1', 1000023: 'X2'}}
+        builder = ModelBuilder(modelData=data, possible_dm_reps={'spin': [SCALAR, DIRAC_SPINOR]})
+        models = list(builder.generateMultipletModels())
+        assert len(models) == 4
+        (mixing,) = models[-1].possible_mixings
+        assert 'UMixMX1X2' in [m.standard_symbol for m in mixing.get_mixing_matrices()]
+
 
 class TestMixChunks:
 

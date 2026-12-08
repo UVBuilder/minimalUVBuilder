@@ -488,25 +488,33 @@ class MultipletModel:
     
 
     def valid_mixing(self, mixing: ParticleMixing) -> bool:
-        '''Valid iff (i) every BSM particle is assigned, (ii) particles of the same
-        rep (one physical FeynRules class) sit in the same mixing block, so the
-        block's column index is the class family index, and (iii) every decay
-        vertex is realized by a tree-level coupling (which excludes decays with
-        fewer than two BSM particles, see `valid_decays`).'''
+        '''Valid iff (i) every BSM particle is assigned and (ii) every decay vertex is
+        realized by a tree-level coupling (which excludes decays with fewer than two
+        BSM particles, see `valid_decays`).'''
         # Z2-even decays (X -> SM SM) cannot come from BSM-pair operators
         if any(sum(not p.isSM for p in v.getParticles()) < 2
                for v in self.particle_model.vertices):
             return False
         bsm = self.particle_model.bsm_particles
-        one_block_per_class = all(p in mixing for p in bsm) and all(
-            mixing[p] == mixing[q]
-            for p, q in itertools.combinations(bsm, 2) if p.rep == q.rep)
-        return (one_block_per_class
+        return (all(p in mixing for p in bsm)
                 and len(self.valid_decays(mixing)) == len(self.particle_model.vertices))
 
+    @staticmethod
+    def one_block_per_class(mixing: ParticleMixing) -> ParticleMixing:
+        '''The mixing with the blocks of each physical class (particles of the same rep)
+        merged: one mixing matrix per FeynRules class, block-diagonal when its particles
+        come from blocks that do not mix. Which particle sits in which block is then
+        fixed by the masses.'''
+        merged = ParticleMixing()
+        for p in mixing:
+            merged[p] = set().union(*(mixing[q] for q in mixing if q.rep == p.rep))
+        return merged
+
     @property
-    def possible_mixings(self) -> List[List[ParticleMixing]]:
-        '''The assignments of the BSM particles to the mixing blocks that pass valid_mixing.'''
+    def possible_mixings(self) -> List[ParticleMixing]:
+        '''The mixings of the BSM particles, one block per physical class, whose
+        assignment of particles to mass blocks realizes every decay (valid_mixing);
+        assignments giving the same classes are one mixing.'''
         matched_clusters = self._match_clusters(
             self.mass_clusters, self.particle_model.bsm_particles)
 
@@ -514,7 +522,9 @@ class MultipletModel:
 
         for possibility in matched_clusters:
             mixings = self._to_mixings(possibility)
-            if self.valid_mixing(mixings): all_mixings.append(mixings)
+            if self.valid_mixing(mixings):
+                merged = self.one_block_per_class(mixings)
+                if merged not in all_mixings: all_mixings.append(merged)
 
         return all_mixings
 

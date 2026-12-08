@@ -286,7 +286,7 @@ def getGaugeDefinitions(multiplet, mixings, symbol=None, conjugate=False, phases
     Row = 1-based position of the field in its mixing matrix; the implicit sum
     over j runs over the family index of the physical class, which equals the
     matrix column index (PDG order, one block per class: see
-    ParticleMixing.get_cluster and MultipletModel.valid_mixing).
+    ParticleMixing.get_cluster and MultipletModel.one_block_per_class).
 
     Real multiplets with isospin dim > 1 (Multiplet.is_real_nontrivial): component
     -m is (-1)^m times the conjugate of the definition of component m, e.g.
