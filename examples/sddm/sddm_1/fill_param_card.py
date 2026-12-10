@@ -9,8 +9,8 @@ CARD: by default sddm_1_UFO/param_card.dat next to this script; OUTPUT: by defau
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 M2PhiI1Y0
-    BSMMASS 2 M2PhiI2Y3
+    BSMMASSPAR 1 M2PhiI1Y0
+    BSMMASSPAR 2 M2PhiI2Y3
     BSMTRILINEAR 1 RmuPhiI1Y0PhiI2Y3
     IMBSMTRILINEAR 1 ImuPhiI1Y0PhiI2Y3
     BSMQUARTIC 1 lambdaPhiI1Y0PhiI1Y0
@@ -340,8 +340,8 @@ BLOCKS = {
     'UMixRZ1Z2Z3': ('RealScalar', [1000022, 1000023, 1000025], ['UMixRZ1Z2Z3']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0',
-    ('BSMMASS', (2,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0',
+    ('BSMMASSPAR', (2,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'lambdaPhiI1Y0PhiI1Y0',
@@ -364,8 +364,8 @@ NAMES = {
     ('UMIXRZ1Z2Z3', (3, 3)): 'UMixRZ1Z2Z33x3',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0',
-    ('BSMMASS', (2,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0',
+    ('BSMMASSPAR', (2,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'lambdaPhiI1Y0PhiI1Y0',

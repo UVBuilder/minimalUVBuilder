@@ -185,8 +185,8 @@ and the mass matrices. The inputs:
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| M2PhiC3I1Y4B1 | BSMMASS | 1 | mass² | MASS | GeV² |
-| MChiI1Y0 | BSMMASS | 2 | mass | MASS | GeV |
+| M2PhiC3I1Y4B1 | BSMMASSPAR | 1 | mass² | MASS | GeV² |
+| MChiI1Y0 | BSMMASSPAR | 2 | mass | MASS | GeV |
 | RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - | unitless |
 | IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - | unitless |
 | RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - | unitless |
@@ -258,7 +258,7 @@ The couplings to the charm and up quarks are set to zero, so that T1 decays only
 top. In [`stop_2_UFO/param_card.dat`](../examples/stop/stop_2/stop_2_UFO/param_card.dat):
 
 ```
-Block BSMMASS
+Block BSMMASSPAR
     1 9.84843858e+05 # M2PhiC3I1Y4B1
     2 2.00000000e+02 # MChiI1Y0
 Block BSMQUARTIC

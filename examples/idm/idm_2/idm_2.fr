@@ -47,7 +47,7 @@ M$Parameters = {
   (* Mass terms: external parameters *)
   MChiI2Y3ChiI2Ym3 == {
     ParameterType    -> External,
-    BlockName        -> BSMMASS,
+    BlockName        -> BSMMASSPAR,
     OrderBlock       -> 1,
     Value            -> 1000,
     ComplexParameter -> False,

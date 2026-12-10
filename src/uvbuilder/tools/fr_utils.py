@@ -67,7 +67,7 @@ FRChunk = Dict[str, list]
 # Parameter and Lagrangian sectors, in output order: (key, title, SLHA block of
 # the External parameters; imaginary parts go to IM<block>)
 SECTORS = (
-    ('Mass', 'Mass terms', 'BSMMASS'),
+    ('Mass', 'Mass terms', 'BSMMASSPAR'),
     ('Trilinear', 'Trilinear couplings', 'BSMTRILINEAR'),
     ('Yukawa', 'Yukawa couplings', 'BSMYUKAWA'),
     ('Quartic', 'Quartic couplings', 'BSMQUARTIC'),

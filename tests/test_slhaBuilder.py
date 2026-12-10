@@ -234,7 +234,7 @@ def test_card_of_the_top_down_sddm_point(tmp_path):
     before = template.read_text()
     card = _read_card(write_card(frm, template, tmp_path / 'card.dat', SDDM_POINT))
     assert template.read_text() == before
-    assert card[('BSMMASS', 1)] == 250 and card[('BSMMASS', 2)] == 200
+    assert card[('BSMMASSPAR', 1)] == 250 and card[('BSMMASSPAR', 2)] == 200
     assert card[('BSMYUKAWA', 2)] == -1.5 and card[('IMBSMYUKAWA', 2)] == 0
     assert np.allclose([card[('MASS', p)] for p in (1000022, 1000023, 1000025, 1000024)],
                        [109.28073066, 289.83963497, 430.55890431, 200.0])
@@ -282,7 +282,7 @@ def test_card_rejects_a_template_of_another_model_or_vev(tmp_path):
     template = _template(frm, tmp_path / 'template.dat')
     text = template.read_text()
     template.write_text(text.replace('e+00 # MChiI1Y0\n', 'x # MChiI1Y0\n', 1))
-    with pytest.raises(ValueError, match=r"BSMMASS 1 \(MChiI1Y0\) is '1\.000000x', not a number"):
+    with pytest.raises(ValueError, match=r"BSMMASSPAR 1 \(MChiI1Y0\) is '1\.000000x', not a number"):
         write_card(frm, template, tmp_path / 'card.dat')
     assert not (tmp_path / 'card.dat').exists()
 

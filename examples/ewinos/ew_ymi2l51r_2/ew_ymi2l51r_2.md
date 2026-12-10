@@ -25,9 +25,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
-| M2PhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
-| M2PhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI1Y0 | BSMMASSPAR | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI2Y3 | BSMMASSPAR | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI3Y0 | BSMMASSPAR | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
 | RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |

@@ -22,8 +22,8 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRZ1Z2Z3 | GeV² |
-| M2PhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXRZ1Z2Z3 | GeV² |
+| M2PhiI1Y0 | BSMMASSPAR | 1 | mass² | MASS, UMIXRZ1Z2Z3 | GeV² |
+| M2PhiI2Y3 | BSMMASSPAR | 2 | mass² | MASS, UMIXRZ1Z2Z3 | GeV² |
 | RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRZ1Z2Z3 | GeV |
 | ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRZ1Z2Z3 | GeV |
 | lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC | 1 | quartic | MASS, UMIXRZ1Z2Z3 | unitless |

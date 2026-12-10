@@ -794,7 +794,7 @@ def test_parameters_carry_block_and_order_block():
     lagrangian = [(p.name, p.block, p.order_block, p.part) for p in frm.parameters()
                   if p.kind == 'External' and p.sector in ('Mass', 'Yukawa')]
     assert lagrangian == [
-        ('MChiI1Y0', 'BSMMASS', 1, ''), ('MChiI2Y3ChiI2Ym3', 'BSMMASS', 2, ''),
+        ('MChiI1Y0', 'BSMMASSPAR', 1, ''), ('MChiI2Y3ChiI2Ym3', 'BSMMASSPAR', 2, ''),
         ('RyChiI1Y0ChiI2Y3', 'BSMYUKAWA', 1, 'R'), ('IyChiI1Y0ChiI2Y3', 'IMBSMYUKAWA', 1, 'I'),
         ('RyChiI1Y0ChiI2Ym3', 'BSMYUKAWA', 2, 'R'), ('IyChiI1Y0ChiI2Ym3', 'IMBSMYUKAWA', 2, 'I')]
 

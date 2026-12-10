@@ -9,9 +9,9 @@ CARD: by default ew_ymi2l51r_2_UFO/param_card.dat next to this script; OUTPUT: b
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 M2PhiI1Y0
-    BSMMASS 2 M2PhiI2Y3
-    BSMMASS 3 M2PhiI3Y0
+    BSMMASSPAR 1 M2PhiI1Y0
+    BSMMASSPAR 2 M2PhiI2Y3
+    BSMMASSPAR 3 M2PhiI3Y0
     BSMTRILINEAR 1 RmuPhiI1Y0PhiI2Y3
     IMBSMTRILINEAR 1 ImuPhiI1Y0PhiI2Y3
     BSMTRILINEAR 2 RmuPhiI2Y3PhiI3Y0
@@ -345,9 +345,9 @@ BLOCKS = {
     'UMixRN1N2N3N4': ('RealScalar', [1000022, 1000023, 1000025, 1000035], ['UMixRN1N2N3N4']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0',
-    ('BSMMASS', (2,)): 'M2PhiI2Y3',
-    ('BSMMASS', (3,)): 'M2PhiI3Y0',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0',
+    ('BSMMASSPAR', (2,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (3,)): 'M2PhiI3Y0',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMTRILINEAR', (2,)): 'RmuPhiI2Y3PhiI3Y0',
@@ -389,19 +389,11 @@ NAMES = {
     ('UMIXRN1N2N3N4', (4, 2)): 'UMixRN1N2N3N44x2',
     ('UMIXRN1N2N3N4', (4, 3)): 'UMixRN1N2N3N44x3',
     ('UMIXRN1N2N3N4', (4, 4)): 'UMixRN1N2N3N44x4',
-    ('VMIXCC1C2', (1, 1)): 'RVMixCC1C21x1',
-    ('VMIXCC1C2', (1, 2)): 'RVMixCC1C21x2',
-    ('VMIXCC1C2', (2, 1)): 'RVMixCC1C22x1',
-    ('VMIXCC1C2', (2, 2)): 'RVMixCC1C22x2',
-    ('IMVMIXCC1C2', (1, 1)): 'IVMixCC1C21x1',
-    ('IMVMIXCC1C2', (1, 2)): 'IVMixCC1C21x2',
-    ('IMVMIXCC1C2', (2, 1)): 'IVMixCC1C22x1',
-    ('IMVMIXCC1C2', (2, 2)): 'IVMixCC1C22x2',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0',
-    ('BSMMASS', (2,)): 'M2PhiI2Y3',
-    ('BSMMASS', (3,)): 'M2PhiI3Y0',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0',
+    ('BSMMASSPAR', (2,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (3,)): 'M2PhiI3Y0',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMTRILINEAR', (2,)): 'RmuPhiI2Y3PhiI3Y0',
@@ -439,21 +431,11 @@ MIXING = {
     ('UMIXRN1N2N3N4', (4, 2)): ('UMixRN1N2N3N4', '', 3, 1),
     ('UMIXRN1N2N3N4', (4, 3)): ('UMixRN1N2N3N4', '', 3, 2),
     ('UMIXRN1N2N3N4', (4, 4)): ('UMixRN1N2N3N4', '', 3, 3),
-    ('VMIXCC1C2', (1, 1)): ('VMixCC1C2', 'R', 0, 0),
-    ('VMIXCC1C2', (1, 2)): ('VMixCC1C2', 'R', 0, 1),
-    ('VMIXCC1C2', (2, 1)): ('VMixCC1C2', 'R', 1, 0),
-    ('VMIXCC1C2', (2, 2)): ('VMixCC1C2', 'R', 1, 1),
-    ('IMVMIXCC1C2', (1, 1)): ('VMixCC1C2', 'I', 0, 0),
-    ('IMVMIXCC1C2', (1, 2)): ('VMixCC1C2', 'I', 0, 1),
-    ('IMVMIXCC1C2', (2, 1)): ('VMixCC1C2', 'I', 1, 0),
-    ('IMVMIXCC1C2', (2, 2)): ('VMixCC1C2', 'I', 1, 1),
 }
 HEADERS = {
     'UMIXCC1C2': '# rows (gauge): PhiI2Y3q3 PhiI3Y0q3; columns (mass): C1 C2',
     'IMUMIXCC1C2': '# rows (gauge): PhiI2Y3q3 PhiI3Y0q3; columns (mass): C1 C2',
     'UMIXRN1N2N3N4': '# rows (gauge): PhiI1Y0q0 PhiI2Y3q0_R PhiI2Y3q0_I PhiI3Y0q0; columns (mass): N1 N2 N3 N4',
-    'VMIXCC1C2': '# rows (gauge): PhiI2Y3q3bar PhiI3Y0qm3; columns (mass): C1 C2',
-    'IMVMIXCC1C2': '# rows (gauge): PhiI2Y3q3bar PhiI3Y0qm3; columns (mass): C1 C2',
 }
 PDGS = [1000022, 1000023, 1000024, 1000025, 1000035, 1000037]
 

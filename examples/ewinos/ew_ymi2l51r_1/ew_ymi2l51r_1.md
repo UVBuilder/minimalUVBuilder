@@ -26,10 +26,10 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| M2PhiI1Y0F1 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
-| M2PhiI1Y0F2 | BSMMASS | 2 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
-| M2PhiI1Y6 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2 | GeV² |
-| M2PhiI2Y3 | BSMMASS | 4 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI1Y0F1 | BSMMASSPAR | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI1Y0F2 | BSMMASSPAR | 2 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI1Y6 | BSMMASSPAR | 3 | mass² | MASS, UMIXCC1C2 | GeV² |
+| M2PhiI2Y3 | BSMMASSPAR | 4 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
 | RmuPhiI1Y0F1PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | ImuPhiI1Y0F1PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | RmuPhiI1Y0F2PhiI2Y3 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXRN1N2N3N4 | GeV |

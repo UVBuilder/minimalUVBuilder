@@ -158,7 +158,7 @@ def card_entries(fr_model) -> dict:
 
 
 def write_card(fr_model, card, path=None, values=None) -> Path:
-    '''Fill a param_card of this model's UFO from its input blocks (BSMMASS, BSMYUKAWA,
+    '''Fill a param_card of this model's UFO from its input blocks (BSMMASSPAR, BSMYUKAWA,
     IMBSMYUKAWA, ...), or from values ({name: value}, then written into them):
       MASS entries of the BSM states, mixing blocks <NAME> and IM<NAME> (real blocks:
       <NAME>, each headed by a comment naming its rows and columns)  <- numeric_spectrum

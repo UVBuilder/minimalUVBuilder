@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Thu 10 Dec 2026 15:42:09
+# Date: Thu 10 Dec 2026 17:13:33
 
 
 
@@ -22,7 +22,7 @@ M2PhiI2Y3 = Parameter(name = 'M2PhiI2Y3',
                       type = 'real',
                       value = 1000000,
                       texname = '\\text{M2PhiI2Y3}',
-                      lhablock = 'BSMMASS',
+                      lhablock = 'BSMMASSPAR',
                       lhacode = [ 1 ])
 
 RlambdaPhiI2Y3PhiI2Y3 = Parameter(name = 'RlambdaPhiI2Y3PhiI2Y3',

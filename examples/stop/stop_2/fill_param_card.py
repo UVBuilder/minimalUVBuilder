@@ -9,8 +9,8 @@ CARD: by default stop_2_UFO/param_card.dat next to this script; OUTPUT: by defau
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 M2PhiC3I1Y4B1
-    BSMMASS 2 MChiI1Y0
+    BSMMASSPAR 1 M2PhiC3I1Y4B1
+    BSMMASSPAR 2 MChiI1Y0
     BSMYUKAWA 1 RzPhiC3I1Y4B1ChiI1Y0uRbar
     IMBSMYUKAWA 1 IzPhiC3I1Y4B1ChiI1Y0uRbar
     BSMYUKAWA 2 RzPhiC3I1Y4B1ChiI1Y0cRbar
@@ -340,8 +340,8 @@ BLOCKS = {
     'UMixMX1': ('MajoranaSpinor', [1000022], ['UMixMX1']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'M2PhiC3I1Y4B1',
-    ('BSMMASS', (2,)): 'MChiI1Y0',
+    ('BSMMASSPAR', (1,)): 'M2PhiC3I1Y4B1',
+    ('BSMMASSPAR', (2,)): 'MChiI1Y0',
     ('BSMYUKAWA', (1,)): 'RzPhiC3I1Y4B1ChiI1Y0uRbar',
     ('IMBSMYUKAWA', (1,)): 'IzPhiC3I1Y4B1ChiI1Y0uRbar',
     ('BSMYUKAWA', (2,)): 'RzPhiC3I1Y4B1ChiI1Y0cRbar',
@@ -353,8 +353,8 @@ NAMES = {
     ('MASS', (1000022,)): 'MX1',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'M2PhiC3I1Y4B1',
-    ('BSMMASS', (2,)): 'MChiI1Y0',
+    ('BSMMASSPAR', (1,)): 'M2PhiC3I1Y4B1',
+    ('BSMMASSPAR', (2,)): 'MChiI1Y0',
     ('BSMYUKAWA', (1,)): 'RzPhiC3I1Y4B1ChiI1Y0uRbar',
     ('IMBSMYUKAWA', (1,)): 'IzPhiC3I1Y4B1ChiI1Y0uRbar',
     ('BSMYUKAWA', (2,)): 'RzPhiC3I1Y4B1ChiI1Y0cRbar',

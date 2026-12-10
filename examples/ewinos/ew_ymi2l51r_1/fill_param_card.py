@@ -9,10 +9,10 @@ CARD: by default ew_ymi2l51r_1_UFO/param_card.dat next to this script; OUTPUT: b
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 M2PhiI1Y0F1
-    BSMMASS 2 M2PhiI1Y0F2
-    BSMMASS 3 M2PhiI1Y6
-    BSMMASS 4 M2PhiI2Y3
+    BSMMASSPAR 1 M2PhiI1Y0F1
+    BSMMASSPAR 2 M2PhiI1Y0F2
+    BSMMASSPAR 3 M2PhiI1Y6
+    BSMMASSPAR 4 M2PhiI2Y3
     BSMTRILINEAR 1 RmuPhiI1Y0F1PhiI2Y3
     IMBSMTRILINEAR 1 ImuPhiI1Y0F1PhiI2Y3
     BSMTRILINEAR 2 RmuPhiI1Y0F2PhiI2Y3
@@ -349,10 +349,10 @@ BLOCKS = {
     'UMixRN1N2N3N4': ('RealScalar', [1000022, 1000023, 1000025, 1000035], ['UMixRN1N2N3N4']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0F1',
-    ('BSMMASS', (2,)): 'M2PhiI1Y0F2',
-    ('BSMMASS', (3,)): 'M2PhiI1Y6',
-    ('BSMMASS', (4,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0F1',
+    ('BSMMASSPAR', (2,)): 'M2PhiI1Y0F2',
+    ('BSMMASSPAR', (3,)): 'M2PhiI1Y6',
+    ('BSMMASSPAR', (4,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0F1PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0F1PhiI2Y3',
     ('BSMTRILINEAR', (2,)): 'RmuPhiI1Y0F2PhiI2Y3',
@@ -399,10 +399,10 @@ NAMES = {
     ('UMIXRN1N2N3N4', (4, 4)): 'UMixRN1N2N3N44x4',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'M2PhiI1Y0F1',
-    ('BSMMASS', (2,)): 'M2PhiI1Y0F2',
-    ('BSMMASS', (3,)): 'M2PhiI1Y6',
-    ('BSMMASS', (4,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI1Y0F1',
+    ('BSMMASSPAR', (2,)): 'M2PhiI1Y0F2',
+    ('BSMMASSPAR', (3,)): 'M2PhiI1Y6',
+    ('BSMMASSPAR', (4,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0F1PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0F1PhiI2Y3',
     ('BSMTRILINEAR', (2,)): 'RmuPhiI1Y0F2PhiI2Y3',

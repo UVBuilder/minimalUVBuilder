@@ -39,7 +39,7 @@ def test_build_writes_the_fr_report_and_script_of_each_model(tmp_path, capsys):
     assert summary.startswith(f'Generated 1 model at {tmp_path / "out"}\n\nsddm\n  Flavor eigenstates\n')
     report = (tmp_path / 'out' / 'sddm' / 'sddm.md').read_text()
     assert '### Z1, Z2, Z3: Majorana fermions' in report
-    assert '| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXMZ1Z2Z3 |' in report
+    assert '| MChiI2Y3ChiI2Ym3 | BSMMASSPAR | 2 | mass | MASS, UMIXMZ1Z2Z3 |' in report
     assert '| RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
     assert 'M$ModelName = "sddm";' in (tmp_path / 'out' / 'sddm' / 'sddm.fr').read_text()
     out = capsys.readouterr().out
@@ -228,7 +228,7 @@ def test_report_writes_a_lone_state_as_its_mass_term():
     # flavor eigenstates right after the mass eigenstates; units last
     assert report.index('## Mass eigenstates') < report.index('## Flavor eigenstates') < report.index('## Input parameters')
     assert '| affects block(s) | unit |' in report and '| Re yukawa | - | unitless |' in report
-    assert '| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS | GeV² |' in report
+    assert '| M2PhiI1Y0 | BSMMASSPAR | 1 | mass² | MASS | GeV² |' in report
     assert '| X1 | 1000022 | real scalar | 0 | (B=0) |' in report
     assert '| multiplet | spin | global charges | color | SU(2) | Y |' in report
 

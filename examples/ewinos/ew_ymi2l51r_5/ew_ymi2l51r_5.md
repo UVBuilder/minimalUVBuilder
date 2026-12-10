@@ -26,9 +26,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS | 1 | mass | MASS, UMIXMN1N2N3N4 | GeV |
-| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXDC1C2, UMIXMN1N2N3N4, VMIXDC1C2 | GeV |
-| MChiI3Y0 | BSMMASS | 3 | mass | MASS, UMIXDC1C2, UMIXMN1N2N3N4, VMIXDC1C2 | GeV |
+| MChiI1Y0 | BSMMASSPAR | 1 | mass | MASS, UMIXMN1N2N3N4 | GeV |
+| MChiI2Y3ChiI2Ym3 | BSMMASSPAR | 2 | mass | MASS, UMIXDC1C2, UMIXMN1N2N3N4, VMIXDC1C2 | GeV |
+| MChiI3Y0 | BSMMASSPAR | 3 | mass | MASS, UMIXDC1C2, UMIXMN1N2N3N4, VMIXDC1C2 | GeV |
 | RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa | MASS, UMIXMN1N2N3N4 | unitless |
 | IyChiI1Y0ChiI2Y3 | IMBSMYUKAWA | 1 | Im yukawa | MASS, UMIXMN1N2N3N4 | unitless |
 | RyChiI1Y0ChiI2Ym3 | BSMYUKAWA | 2 | Re yukawa | MASS, UMIXMN1N2N3N4 | unitless |

@@ -174,7 +174,7 @@ The inputs are grouped by the fields of their term:
 
 | block | terms |
 |---|---|
-| `BSMMASS` | mass terms (two fields) |
+| `BSMMASSPAR` | mass parameters (terms with two fields) |
 | `BSMTRILINEAR` | three scalars |
 | `BSMYUKAWA` | two fermions and a scalar |
 | `BSMQUARTIC` | four scalars |

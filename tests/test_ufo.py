@@ -36,7 +36,7 @@ def test_fixes_and_card_of_a_feynrules_ufo(tmp_path):
     ufo.fix_qnumbers(out)
     spins = _qnumbers(ufo.write_param_card(out))
     assert spins[1000006] == 1 and spins[1000022] == 2        # stop scalar, DM Majorana fermion
-    assert 'Block BSMMASS' in (out / 'param_card.dat').read_text()
+    assert 'Block BSMMASSPAR' in (out / 'param_card.dat').read_text()
 
 
 def test_missing_mathematica_or_feynrules(tmp_path, monkeypatch):

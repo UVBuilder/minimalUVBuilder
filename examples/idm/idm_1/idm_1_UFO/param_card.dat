@@ -79,9 +79,9 @@ DECAY  3 0.000000 # s : 0.0
 DECAY  5 0.000000 # b : 0.0 
 
 ###################################
-## INFORMATION FOR BSMMASS
+## INFORMATION FOR BSMMASSPAR
 ###################################
-Block BSMMASS 
+Block BSMMASSPAR 
     1 4.7343841464960002e+04 # M2PhiI2Y3 
 
 ###################################

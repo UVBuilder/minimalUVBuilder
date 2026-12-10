@@ -34,10 +34,10 @@ def test_parameter_block_requires_type_and_complexity(missing):
 
 
 def test_parameter_entry_of_a_real_coupling():
-    p = parameter_block('M', 'Mass', value=1, complex_parameter=False, block_name='BSMMASS')
+    p = parameter_block('M', 'Mass', value=1, complex_parameter=False, block_name='BSMMASSPAR')
     assert (p.name, p.sector, p.kind, p.sort_key) == ('M', 'Mass', 'External', ('M', 0))
     assert p.base == 'M'
-    assert dict(p.options) == {'ParameterType': 'External', 'BlockName': 'BSMMASS',
+    assert dict(p.options) == {'ParameterType': 'External', 'BlockName': 'BSMMASSPAR',
                                'Value': 1, 'ComplexParameter': False}
     assert p.render(OrderBlock=3).count('OrderBlock') == 1
 

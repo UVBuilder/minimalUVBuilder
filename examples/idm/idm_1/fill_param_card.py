@@ -9,7 +9,7 @@ CARD: by default idm_1_UFO/param_card.dat next to this script; OUTPUT: by defaul
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 M2PhiI2Y3
+    BSMMASSPAR 1 M2PhiI2Y3
     BSMQUARTIC 1 RlambdaPhiI2Y3PhiI2Y3
     IMBSMQUARTIC 1 IlambdaPhiI2Y3PhiI2Y3
     BSMQUARTIC 2 lambdaPhiI2Y3PhiI2Y3barP1
@@ -336,7 +336,7 @@ BLOCKS = {
     'UMixRH0A0': ('RealScalar', [1000022, 1000023], ['UMixRH0A0']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'RlambdaPhiI2Y3PhiI2Y3',
     ('IMBSMQUARTIC', (1,)): 'IlambdaPhiI2Y3PhiI2Y3',
     ('BSMQUARTIC', (2,)): 'lambdaPhiI2Y3PhiI2Y3barP1',
@@ -350,7 +350,7 @@ NAMES = {
     ('UMIXRH0A0', (2, 2)): 'UMixRH0A02x2',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'M2PhiI2Y3',
+    ('BSMMASSPAR', (1,)): 'M2PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'RlambdaPhiI2Y3PhiI2Y3',
     ('IMBSMQUARTIC', (1,)): 'IlambdaPhiI2Y3PhiI2Y3',
     ('BSMQUARTIC', (2,)): 'lambdaPhiI2Y3PhiI2Y3barP1',

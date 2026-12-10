@@ -9,9 +9,9 @@ CARD: by default ew_ymi2l51r_5_UFO/param_card.dat next to this script; OUTPUT: b
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 MChiI1Y0
-    BSMMASS 2 MChiI2Y3ChiI2Ym3
-    BSMMASS 3 MChiI3Y0
+    BSMMASSPAR 1 MChiI1Y0
+    BSMMASSPAR 2 MChiI2Y3ChiI2Ym3
+    BSMMASSPAR 3 MChiI3Y0
     BSMYUKAWA 1 RyChiI1Y0ChiI2Y3
     IMBSMYUKAWA 1 IyChiI1Y0ChiI2Y3
     BSMYUKAWA 2 RyChiI1Y0ChiI2Ym3
@@ -342,9 +342,9 @@ BLOCKS = {
     'UMixMN1N2N3N4': ('MajoranaSpinor', [1000022, 1000023, 1000025, 1000035], ['UMixMN1N2N3N4']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'MChiI1Y0',
-    ('BSMMASS', (2,)): 'MChiI2Y3ChiI2Ym3',
-    ('BSMMASS', (3,)): 'MChiI3Y0',
+    ('BSMMASSPAR', (1,)): 'MChiI1Y0',
+    ('BSMMASSPAR', (2,)): 'MChiI2Y3ChiI2Ym3',
+    ('BSMMASSPAR', (3,)): 'MChiI3Y0',
     ('BSMYUKAWA', (1,)): 'RyChiI1Y0ChiI2Y3',
     ('IMBSMYUKAWA', (1,)): 'IyChiI1Y0ChiI2Y3',
     ('BSMYUKAWA', (2,)): 'RyChiI1Y0ChiI2Ym3',
@@ -409,9 +409,9 @@ NAMES = {
     ('IMVMIXDC1C2', (2, 2)): 'IVMixDC1C22x2',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'MChiI1Y0',
-    ('BSMMASS', (2,)): 'MChiI2Y3ChiI2Ym3',
-    ('BSMMASS', (3,)): 'MChiI3Y0',
+    ('BSMMASSPAR', (1,)): 'MChiI1Y0',
+    ('BSMMASSPAR', (2,)): 'MChiI2Y3ChiI2Ym3',
+    ('BSMMASSPAR', (3,)): 'MChiI3Y0',
     ('BSMYUKAWA', (1,)): 'RyChiI1Y0ChiI2Y3',
     ('IMBSMYUKAWA', (1,)): 'IyChiI1Y0ChiI2Y3',
     ('BSMYUKAWA', (2,)): 'RyChiI1Y0ChiI2Ym3',

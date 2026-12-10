@@ -9,7 +9,7 @@ CARD: by default idm_2_UFO/param_card.dat next to this script; OUTPUT: by defaul
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 MChiI2Y3ChiI2Ym3
+    BSMMASSPAR 1 MChiI2Y3ChiI2Ym3
 """
 
 import argparse
@@ -332,7 +332,7 @@ BLOCKS = {
     'UMixMH0A0': ('MajoranaSpinor', [1000022, 1000023], ['UMixMH0A0']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'MChiI2Y3ChiI2Ym3',
+    ('BSMMASSPAR', (1,)): 'MChiI2Y3ChiI2Ym3',
     ('MASS', (1000024,)): 'MHp',
     ('MASS', (1000022,)): 'MH0',
     ('MASS', (1000023,)): 'MA0',
@@ -346,7 +346,7 @@ NAMES = {
     ('IMUMIXMH0A0', (2, 2)): 'IUMixMH0A02x2',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'MChiI2Y3ChiI2Ym3',
+    ('BSMMASSPAR', (1,)): 'MChiI2Y3ChiI2Ym3',
 }
 MIXING = {
     ('UMIXMH0A0', (1, 1)): ('UMixMH0A0', 'R', 0, 0),
