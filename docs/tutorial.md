@@ -156,7 +156,7 @@ stop_2
 
 Summary in summary.txt; each model's .fr, .md and fill_param_card.py in ./<model>/
 A UFO is written by FeynRules (through wolframscript): a few minutes per model.
-Write the UFO of stop_1? [y/n, Y/N: all models] Y
+Write the UFO of stop_1? [y/n, Y/N: all models, or a list, e.g. 1-3,5] Y
 writing the UFO of stop_1 (1/2)...
 .../stop_1/stop_1_UFO written (112 s)
 writing the UFO of stop_2 (2/2)...
@@ -164,14 +164,15 @@ writing the UFO of stop_2 (2/2)...
 A new param_card has the default inputs (masses 1000 GeV, couplings 1) but the masses of the protomodel,
 which do not follow from them. Filling it recomputes its masses, mixing matrices and widths (DECAY Auto)
 from the default inputs, so the card is consistent.
-Fill the param_card of stop_1? [y/n, Y/N: all models] Y
+Fill the param_card of stop_1? [y/n, Y/N: all models, or a list, e.g. 1-3,5] Y
 ...
 ```
 
 The build prints the summary of the models (written to `summary.txt`), then asks, model
 by model, whether to write its UFO and fill its param_card: `y` or `n` answers for one
-model, `Y` or `N` for all the remaining ones (`write` and `fill` in the `[ufo]` section
-of `config.ini` set the answers, `yes` or `no`). Each folder holds the FeynRules model
+model, `Y` or `N` for all the remaining ones, and a list of model numbers, such as `1-3,5`
+or `2 4`, for all of them at once (`write` and `fill` in the `[ufo]` section of
+`config.ini` set the answers: `yes`, `no` or a list). Each folder holds the FeynRules model
 file (`.fr`), the model report (`.md`), the script that fills the param_card
 (`fill_param_card.py`) and the UFO with its param_card (see
 [The UFO and the param_card](#the-ufo-and-the-param_card)). Each UFO takes FeynRules about two minutes. The rest of this section follows `stop_2`.

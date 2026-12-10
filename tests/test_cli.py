@@ -74,7 +74,8 @@ def test_build_rejects_options_in_the_dict_and_wrong_configs(tmp_path, capsys):
     for text, message in [('[dm]\nspin: fermion\n', 'unknown option(s) spin in [dm]'),
                           ('[dm]\nspins: vector\n', "dm spins 'vector'"),
                           ('[dm]\nspins = fermion\n', 'contains parsing errors'),
-                          ('[build]\nn_max: 0\n', "n_max '0'")]:
+                          ('[build]\nn_max: 0\n', "n_max '0'"),
+                          ('[ufo]\nwrite: some\n', "ufo write 'some': yes, no, ask, or a list")]:
         assert main(['build', '-i', source, '-c', _config(tmp_path, text)]) == 1, text
         assert message in capsys.readouterr().err, text
     assert main(['build', '-i', source, '-c', str(tmp_path / 'missing.ini')]) == 1
@@ -228,3 +229,21 @@ def test_report_writes_a_lone_state_as_its_mass_term():
     assert report.index('## Mass eigenstates') < report.index('## Flavor eigenstates') < report.index('## Input parameters')
     assert '| affects block(s) | unit |' in report and '| Re yukawa | - | unitless |' in report
     assert '| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS | GeV² |' in report
+
+
+def test_model_numbers_lists_and_ranges():
+    from uvbuilder.config import model_numbers
+    assert model_numbers('1-3, 5') == model_numbers('1-3,5') == model_numbers('1 2 3 5') == {1, 2, 3, 5}
+    for text in ('', 'all', '3-', '1-x', '{1..4}'):
+        with pytest.raises(ValueError):
+            model_numbers(text)
+
+
+def test_prompt_takes_a_list_of_models_once(monkeypatch):
+    from uvbuilder.cli import _choices
+    replies = iter(['x', '2, 4'])                                # an invalid reply is asked again
+    monkeypatch.setattr('sys.stdin.isatty', lambda: True)
+    monkeypatch.setattr('builtins.input', lambda prompt: next(replies))
+    ask = _choices('ask', 'Write the UFO', '')
+    assert [ask(f'm_{i}', i) for i in range(1, 6)] == [False, True, False, True, False]
+    assert _choices({1, 3}, 'Write the UFO', '')('m_3', 3)      # a list in config.ini: no question

@@ -6,6 +6,7 @@
 """
 
 import configparser
+import re
 from pathlib import Path
 
 DEFAULT = Path(__file__).parent / 'data' / 'config.ini'
@@ -45,10 +46,23 @@ def dm_charges(text: str):
         raise ValueError(f'dm charges {text!r}: none, or charges of B, L, D as in B=0,D=1') from None
 
 
+def model_numbers(text: str) -> set:
+    '''Model numbers of a list such as 1-3, 5 (commas or spaces; a-b is a range).'''
+    numbers = set()
+    for item in text.replace(',', ' ').split():
+        if not (match := re.fullmatch(r'(\d+)(?:-(\d+))?', item)):
+            raise ValueError(f'{text!r}: a list of model numbers, e.g. 1-3, 5')
+        first, last = match.groups()
+        numbers.update(range(int(first), int(last or first) + 1))
+    if not numbers:
+        raise ValueError(f'{text!r}: a list of model numbers, e.g. 1-3, 5')
+    return numbers
+
+
 def build_options(config: configparser.ConfigParser) -> dict:
     '''ModelBuilder and FeynRulesModel arguments of the config: name, author (list),
     version, possible_dm_reps, n_max (None for all), ufo (the wolframscript and
-    FeynRules paths), write and fill (yes, no or ask).'''
+    FeynRules paths), write and fill (yes, no, ask, or a set of model numbers).'''
     from uvbuilder.tools import reps
     model, dm = config['model'], config['dm']
     spins = [s.strip() for s in dm['spins'].split(',')]
@@ -59,9 +73,12 @@ def build_options(config: configparser.ConfigParser) -> dict:
         raise ValueError(f'n_max {n_max!r}: a positive number, or -1 for all models')
     n_max = int(n_max)
     ufo = config['ufo']
+    choice = {}
     for key in ('write', 'fill'):
-        if ufo[key] not in ('yes', 'no', 'ask'):
-            raise ValueError(f"ufo {key} {ufo[key]!r}: yes, no or ask")
+        try:
+            choice[key] = ufo[key] if ufo[key] in ('yes', 'no', 'ask') else model_numbers(ufo[key])
+        except ValueError:
+            raise ValueError(f"ufo {key} {ufo[key]!r}: yes, no, ask, or a list of model numbers, e.g. 1-3, 5") from None
     return {'name': model['name'],
             'author': [a.strip() for a in model['author'].split(',')],
             'version': model['version'],
@@ -69,4 +86,4 @@ def build_options(config: configparser.ConfigParser) -> dict:
                                  'globalU1s': [dm_charges(c) for c in dm['charges'].split('|')]},
             'n_max': None if n_max == -1 else n_max,
             'ufo': {'wolframscript': ufo['wolframscript'], 'feynrules': ufo['feynrules']},
-            'write': ufo['write'], 'fill': ufo['fill']}
+            'write': choice['write'], 'fill': choice['fill']}

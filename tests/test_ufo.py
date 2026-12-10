@@ -91,7 +91,7 @@ def test_build_writes_the_ufo_and_fills_the_card_as_the_config_says(tmp_path, mo
     assert 'Write the UFO: skipped, no terminal to ask' in capsys.readouterr().out and len(calls) == 2
     bad = _config(tmp_path, '[ufo]\nwrite: True\n', name='bad.ini')
     assert main(['build', '-i', source, '-c', bad]) == 1
-    assert "ufo write 'True': yes, no or ask" in capsys.readouterr().err
+    assert "ufo write 'True': yes, no, ask, or a list of model numbers" in capsys.readouterr().err
 
 
 def test_build_asks_for_each_model(tmp_path, monkeypatch, capsys):
@@ -109,9 +109,9 @@ def test_build_asks_for_each_model(tmp_path, monkeypatch, capsys):
     assert main(['build', '-i', source, '-o', str(tmp_path / 'one'), '-c', both]) == 0
     first, second = sorted(p.name for p in (tmp_path / 'one').iterdir() if p.is_dir())
     assert calls == [f'{second}.fr']
-    assert prompts == [f'Write the UFO of {first}? [y/n, Y/N: all models] '] * 2 + \
-                      [f'Write the UFO of {second}? [y/n, Y/N: all models] ',
-                       f'Fill the param_card of {second}? [y/n, Y/N: all models] ']
+    options = '[y/n, Y/N: all models, or a list, e.g. 1-3,5] '
+    assert prompts == [f'Write the UFO of {first}? {options}'] * 2 + \
+                      [f'Write the UFO of {second}? {options}', f'Fill the param_card of {second}? {options}']
     assert 'Auto' in (tmp_path / 'one' / second / f'{second}_UFO' / 'param_card.dat').read_text()
     # Y writes every UFO after one question; N fills none
     prompts.clear()
@@ -119,6 +119,11 @@ def test_build_asks_for_each_model(tmp_path, monkeypatch, capsys):
     assert main(['build', '-i', source, '-o', str(tmp_path / 'all'), '-c', both]) == 0
     assert calls[1:] == [f'{first}.fr', f'{second}.fr'] and len(prompts) == 2
     assert 'Auto' not in (tmp_path / 'all' / second / f'{second}_UFO' / 'param_card.dat').read_text()
+    # a list answers for every model: UFO of model 2 only, after one question
+    prompts.clear()
+    monkeypatch.setattr('builtins.input', answer(['2', 'N']))
+    assert main(['build', '-i', source, '-o', str(tmp_path / 'list'), '-c', both]) == 0
+    assert calls[3:] == [f'{second}.fr'] and len(prompts) == 2
 
 
 def test_build_warns_when_the_card_cannot_be_filled(tmp_path, monkeypatch):

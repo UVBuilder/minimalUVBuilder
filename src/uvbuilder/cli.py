@@ -82,9 +82,9 @@ def _describe(fr_model) -> str:
 def build(args):
     '''`uvbuilder build`: lists the UV models of the input spectrum, at most n_max of them;
     with -o, writes each to <out>/<model>/ as .fr, .md and fill_param_card.py, and their
-    descriptions to <out>/summary.txt; then, as [ufo] write and fill say (yes, no or ask),
-    each model's UFO with its param_card, and the card filled. Exit code 1 if no model is
-    found.'''
+    descriptions to <out>/summary.txt; then, as [ufo] write and fill say (yes, no, ask or a
+    list of model numbers), each model's UFO with its param_card, and the card filled. Exit
+    code 1 if no model is found.'''
     from uvbuilder.config import DEFAULT, build_options, read_config
     from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
     from uvbuilder.report import model_report
@@ -136,32 +136,37 @@ def build(args):
     return 0
 
 
-def _choices(setting: str, what: str, explanation: str):
-    '''ask(model) -> bool for a [ufo] setting: yes, no, or ask (a y/n question per model;
-    Y or N answers it for the remaining models). Without a terminal, ask is no.'''
-    answer = {'yes': True, 'no': False}.get(setting)
+def _choices(setting, what: str, explanation: str):
+    '''ask(model, number) -> bool for a [ufo] setting: yes, no, a set of model numbers, or
+    ask (a question per model: y/n, Y/N for the remaining models, or a list of model
+    numbers for all of them). Without a terminal, ask is no.'''
+    from uvbuilder.config import model_numbers
+    answer = {'yes': True, 'no': False}.get(setting) if isinstance(setting, str) else setting
     if answer is None and not sys.stdin.isatty():
-        print(f'{what}: skipped, no terminal to ask (set it to yes or no in config.ini)')
+        print(f'{what}: skipped, no terminal to ask (set it to yes, no or a list in config.ini)')
         answer = False
     told = False
 
-    def ask(model: str) -> bool:
+    def ask(model: str, number: int) -> bool:
         nonlocal answer, told
-        if answer is not None:
-            return answer
-        if not told:
-            print(explanation)
-            told = True
-        while True:
+        while answer is None:
+            if not told:
+                print(explanation)
+                told = True
             try:
-                reply = input(f'{what} of {model}? [y/n, Y/N: all models] ').strip()
+                reply = input(f'{what} of {model}? [y/n, Y/N: all models, or a list, e.g. 1-3,5] ').strip()
             except EOFError:
                 reply = 'N'
-            if reply in ('Y', 'N'):
-                answer = reply == 'Y'
-                return answer
             if reply in ('y', 'n'):
                 return reply == 'y'
+            if reply in ('Y', 'N'):
+                answer = reply == 'Y'
+            else:
+                try:
+                    answer = model_numbers(reply)
+                except ValueError:
+                    pass
+        return number in answer if isinstance(answer, set) else answer
     return ask
 
 
@@ -175,7 +180,7 @@ def _ufos_and_cards(folders: dict, options: dict) -> None:
         return
     write = _choices(options['write'], 'Write the UFO',
                      'A UFO is written by FeynRules (through wolframscript): this can take up to a few minutes depending on the model.')
-    chosen = [name for name in folders if write(name)]
+    chosen = [name for i, name in enumerate(folders, 1) if write(name, i)]
     ufos = {}
     for i, name in enumerate(chosen, 1):
         print(f'writing the UFO of {name} ({i}/{len(chosen)})...', flush=True)
@@ -187,7 +192,8 @@ def _ufos_and_cards(folders: dict, options: dict) -> None:
                     'masses of the input dictionary,\nwhich do not follow from them. Filling it recomputes its '
                     'masses, mixing matrices and widths (DECAY Auto)\nfrom the default inputs, so the card '
                     'is consistent.')
-    for name in [name for name in ufos if fill(name)]:
+    numbers = {name: i for i, name in enumerate(folders, 1)}
+    for name in [name for name in ufos if fill(name, numbers[name])]:
         run = subprocess.run([sys.executable, str(folders[name] / 'fill_param_card.py')],
                              capture_output=True, text=True)
         if run.returncode:
