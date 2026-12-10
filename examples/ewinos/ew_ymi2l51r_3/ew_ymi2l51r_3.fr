@@ -26,7 +26,7 @@ M$ModelName = "ew_ymi2l51r_3";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "30.11.2026"
+  Date    -> "10.12.2026"
 };
 
 FeynmanGauge = True;
@@ -47,21 +47,21 @@ IndexStyle[SGenQ3C1,A];
 M$Parameters = {
 
   (* Mass terms: external parameters *)
-  MPhiI2Y3F1 == {
+  M2PhiI2Y3F1 == {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1000,
+    Value            -> 1000000,
     ComplexParameter -> False,
-    Description      -> "Mass of PhiI2Y3F1"
+    Description      -> "Squared mass of PhiI2Y3F1"
   },
-  MPhiI2Y3F2 == {
+  M2PhiI2Y3F2 == {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
-    Value            -> 1000,
+    Value            -> 1000000,
     ComplexParameter -> False,
-    Description      -> "Mass of PhiI2Y3F2"
+    Description      -> "Squared mass of PhiI2Y3F2"
   },
 
   (* Quartic couplings: external parameters *)
@@ -367,8 +367,8 @@ LBSMKin := Block[{mu}, ExpandIndices[
 
 (* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)
 LBSMMassTerms := ExpandIndices[
-    - (1/2)*MPhiI2Y3F1^2 PhiI2Y3F1bar[i1] PhiI2Y3F1[i1]
-    - (1/2)*MPhiI2Y3F2^2 PhiI2Y3F2bar[i1] PhiI2Y3F2[i1]
+    - (1/2)*M2PhiI2Y3F1 PhiI2Y3F1bar[i1] PhiI2Y3F1[i1]
+    - (1/2)*M2PhiI2Y3F2 PhiI2Y3F2bar[i1] PhiI2Y3F2[i1]
   , FlavorExpand -> {SGenQ0C1, SGenQ3C1, SU2D, SU2W}];
 LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];
 

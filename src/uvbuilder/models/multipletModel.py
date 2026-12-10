@@ -128,7 +128,8 @@ default_component_label = fr_component_label
 def default_operator_parameter(
         multiplets: List[Multiplet]):
     '''Default parameter of the operator of these multiplets (docs/conventions.md):
-    M^2 (M^2/2 for a real scalar) or M (M/2 for a Majorana mass), mu, y, z or lambda,
+    M2 (M2/2 for a real scalar: the mass squared) or M (M/2 for a Majorana mass), mu, y, z
+    or lambda,
     followed by the multiplet labels.'''
 
     anchor = multiplets[0]
@@ -148,9 +149,9 @@ def default_operator_parameter(
     else: raise NotImplementedError(f'no default parameter name for {multiplets}')
 
     if kind == 'scalar bilinear':
-        # mass term of a multiplet with its conjugate: the mass, squared
+        # mass term of a multiplet with its conjugate: the mass squared, M2<label>
         declared = max(multiplets, key=lambda m: m.rep)
-        return sp.Symbol(f'M{declared.label}')**2 / (2 if declared.selfConjugate else 1)
+        return sp.Symbol(f'M2{declared.label}') / (2 if declared.selfConjugate else 1)
 
     complex_bilinear_label = multiplets[1].label if multiplets[1].label != anchor.label else ""
     default_symbols = {

@@ -20,8 +20,8 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS | 1 | mass | MASS | GeV |
-| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS | GeV |
+| M2PhiC3I1Y4B1 | BSMMASS | 1 | mass² | MASS | GeV² |
+| MChiI1Y0 | BSMMASS | 2 | mass | MASS | GeV |
 | RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - | unitless |
 | IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - | unitless |
 | RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - | unitless |
@@ -35,7 +35,7 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 ### T1: complex scalar, alone in its block
 
 ```math
--\mathcal{L} \supset \left(M_{\mathrm{PhiC3I1Y4B1}}^{2} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}
+-\mathcal{L} \supset \left(M^{2}_{\mathrm{PhiC3I1Y4B1}} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}
 ```
 
 ### X1: Majorana fermion, alone in its block

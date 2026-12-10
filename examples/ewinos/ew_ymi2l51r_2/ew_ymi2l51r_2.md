@@ -25,9 +25,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| MPhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV |
-| MPhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
-| MPhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
+| M2PhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV² |
 | RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 | GeV |
 | RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
@@ -47,8 +47,8 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 ```math
 \begin{array}{c|cc}
  & \mathrm{PhiI2Y3q3} & \mathrm{PhiI3Y0q3} \\ \hline
-\mathrm{PhiI2Y3q3bar} & M_{\mathrm{PhiI2Y3}}^{2} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} + \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & \frac{\sqrt{6} v \left(i \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} - \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}}\right)}{6} \\
-\mathrm{PhiI3Y0q3bar} & - \frac{\sqrt{6} v \left(i \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} + \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}}\right)}{6} & M_{\mathrm{PhiI3Y0}}^{2} - \frac{\sqrt{6} \lambda_{\mathrm{PhiI3Y0PhiI3Y0}} v^{2}}{6} \\
+\mathrm{PhiI2Y3q3bar} & M^{2}_{\mathrm{PhiI2Y3}} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} + \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & \frac{\sqrt{6} v \left(i \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} - \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}}\right)}{6} \\
+\mathrm{PhiI3Y0q3bar} & - \frac{\sqrt{6} v \left(i \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} + \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}}\right)}{6} & M^{2}_{\mathrm{PhiI3Y0}} - \frac{\sqrt{6} \lambda_{\mathrm{PhiI3Y0PhiI3Y0}} v^{2}}{6} \\
 \end{array}
 ```
 
@@ -57,9 +57,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 ```math
 \begin{array}{c|cccc}
  & \mathrm{PhiI1Y0q0} & \mathrm{PhiI2Y3q0\_R} & \mathrm{PhiI2Y3q0\_I} & \mathrm{PhiI3Y0q0} \\ \hline
-\mathrm{PhiI1Y0q0} & M_{\mathrm{PhiI1Y0}}^{2} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2} & - \mathrm{Re}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & \mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & - \frac{\sqrt{6} \lambda_{\mathrm{PhiI1Y0PhiI3Y0}} v^{2}}{12} \\
-\mathrm{PhiI2Y3q0\_R} & - \mathrm{Re}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & M_{\mathrm{PhiI2Y3}}^{2} + \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} & - \frac{\sqrt{6} \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} \\
-\mathrm{PhiI2Y3q0\_I} & \mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} & M_{\mathrm{PhiI2Y3}}^{2} - \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & \frac{\sqrt{6} \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} \\
-\mathrm{PhiI3Y0q0} & - \frac{\sqrt{6} \lambda_{\mathrm{PhiI1Y0PhiI3Y0}} v^{2}}{12} & - \frac{\sqrt{6} \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & \frac{\sqrt{6} \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & M_{\mathrm{PhiI3Y0}}^{2} - \frac{\sqrt{6} \lambda_{\mathrm{PhiI3Y0PhiI3Y0}} v^{2}}{6} \\
+\mathrm{PhiI1Y0q0} & M^{2}_{\mathrm{PhiI1Y0}} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2} & - \mathrm{Re}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & \mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & - \frac{\sqrt{6} \lambda_{\mathrm{PhiI1Y0PhiI3Y0}} v^{2}}{12} \\
+\mathrm{PhiI2Y3q0\_R} & - \mathrm{Re}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & M^{2}_{\mathrm{PhiI2Y3}} + \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} & - \frac{\sqrt{6} \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} \\
+\mathrm{PhiI2Y3q0\_I} & \mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} & M^{2}_{\mathrm{PhiI2Y3}} - \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} & \frac{\sqrt{6} \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} \\
+\mathrm{PhiI3Y0q0} & - \frac{\sqrt{6} \lambda_{\mathrm{PhiI1Y0PhiI3Y0}} v^{2}}{12} & - \frac{\sqrt{6} \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & \frac{\sqrt{6} \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & M^{2}_{\mathrm{PhiI3Y0}} - \frac{\sqrt{6} \lambda_{\mathrm{PhiI3Y0PhiI3Y0}} v^{2}}{6} \\
 \end{array}
 ```

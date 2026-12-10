@@ -238,13 +238,13 @@ def _lint_lines(fr):
 
 
 def test_scalar_mass_terms_have_no_cg_and_are_halved():
-    # hermitian: LBSMMass adds the conjugate, so the coefficient is halved (1/2 M^2 for a
-    # real scalar becomes 1/4 M^2)
+    # hermitian: LBSMMass adds the conjugate, so the coefficient is halved (1/2 M2 for a
+    # real scalar becomes 1/4 M2)
     lines = _lint_lines(_sddm_doublet_partner_fr())
-    assert '- (1/4)*MPhiI1Y0^2 PhiI1Y0 PhiI1Y0' in lines
-    assert '- (1/2)*MPhiI2Y3^2 PhiI2Y3bar[i1] PhiI2Y3[i1]' in lines
+    assert '- (1/4)*M2PhiI1Y0 PhiI1Y0 PhiI1Y0' in lines
+    assert '- (1/2)*M2PhiI2Y3 PhiI2Y3bar[i1] PhiI2Y3[i1]' in lines
     lines = _lint_lines(_sddm_fr({'PhiI1Y0F1', 'PhiI1Y0F2', 'PhiI3Y0'}))
-    assert '- (1/4)*MPhiI3Y0^2 PhiI3Y0bar[i1] PhiI3Y0[i1]' in lines
+    assert '- (1/4)*M2PhiI3Y0 PhiI3Y0bar[i1] PhiI3Y0[i1]' in lines
 
 
 def test_hermitian_operators_halved_and_conjugates_emitted_once():

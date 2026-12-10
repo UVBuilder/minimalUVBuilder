@@ -184,8 +184,8 @@ and the mass matrices. The inputs:
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS | 1 | mass | MASS | GeV |
-| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS | GeV |
+| M2PhiC3I1Y4B1 | BSMMASS | 1 | mass² | MASS | GeV² |
+| MChiI1Y0 | BSMMASS | 2 | mass | MASS | GeV |
 | RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - | unitless |
 | IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - | unitless |
 | RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - | unitless |
@@ -194,8 +194,8 @@ and the mass matrices. The inputs:
 | IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA | 3 | Im yukawa | - | unitless |
 | lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC | 1 | quartic | MASS | unitless |
 
+- `M2PhiC3I1Y4B1`: the squared mass parameter of the stop.
 - `MChiI1Y0`: the Majorana mass of X1.
-- `MPhiC3I1Y4B1`: the mass parameter of the stop, which enters squared.
 - `z...uRbar`, `z...cRbar`, `z...tRbar`: the couplings of the stop to X1 and the
   right-handed up, charm and top quarks. They are complex, so their real (`R`) and
   imaginary (`I`) parts are separate entries, in the blocks `BSMYUKAWA` and
@@ -203,14 +203,13 @@ and the mass matrices. The inputs:
 - `lambda...`: the coupling of the stop to the Higgs, which shifts its mass.
 - The column `affects block(s)` gives the param_card blocks the parameter changes when
   the card is filled: here only the masses (`MASS`), since each state is alone in its
-  block. The last column is the unit of the input (`mass²`: the input is the mass $M$,
-  in GeV, which enters squared).
+  block. The last column is the unit of the input.
 
 The parameter names and blocks are described in [`docs/conventions.md`](conventions.md#parameter-names). Each state is
 alone in its block, so the report writes its mass term instead of a mass matrix:
 
 ```math
--\mathcal{L} \supset \left(M_{\mathrm{PhiC3I1Y4B1}}^{2} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}, \qquad
+-\mathcal{L} \supset \left(M^{2}_{\mathrm{PhiC3I1Y4B1}} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}, \qquad
 -\mathcal{L} \supset \frac{1}{2}\,M_{\mathrm{ChiI1Y0}}\,\mathrm{ChiI1Y0q0}\,\mathrm{ChiI1Y0q0} + \mathrm{h.c.},
 ```
 
@@ -218,7 +217,7 @@ and the masses are
 
 ```math
 m_{X1} = |M_{\mathrm{ChiI1Y0}}|, \qquad
-m_{T1}^2 = M_{\mathrm{PhiC3I1Y4B1}}^2 + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}}\, v^2}{2},
+m_{T1}^2 = M^2_{\mathrm{PhiC3I1Y4B1}} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}}\, v^2}{2},
 ```
 
 with the Higgs vev v = 246.22 GeV.
@@ -241,17 +240,17 @@ applies the edits of MadGraph5's `convert model`
 ([MadGraph5 pull request #446](https://github.com/mg5amcnlo/mg5amcnlo/pull/446)). It then writes the param_card with the
 UFO's `write_param_card.py`, whose QNUMBERS blocks it corrects first: FeynRules' template
 writes `2 * spin + 1` states, but the spin of a UFO particle is already 2S+1. The card,
-`stop_2/stop_2_UFO/param_card.dat`, holds the default inputs, masses of 1000 GeV and
-couplings of 1; answering yes to filling it recomputes the masses from them (see below).
+`stop_2/stop_2_UFO/param_card.dat`, holds the default inputs, masses of 1000 GeV (squared
+masses of 1000² GeV²) and couplings of 1; answering yes to filling it recomputes the masses from them (see below).
 
 ### Choosing the inputs
 
 To reproduce the input masses, take X1 at 200 GeV and the couplings of the stop to
-the top and to the Higgs at 0.5; the stop mass parameter then follows from the formula
-above:
+the top and to the Higgs at 0.5; the squared mass parameter of the stop then follows from
+the formula above:
 
 ```math
-M_{\mathrm{PhiC3I1Y4B1}} = \sqrt{1000^2 - 0.5\, v^2/2} = 992.392996 \ \mathrm{GeV}.
+M^2_{\mathrm{PhiC3I1Y4B1}} = 1000^2 - 0.5\, v^2/2 = 984843.86 \ \mathrm{GeV}^2.
 ```
 
 The couplings to the charm and up quarks are set to zero, so that T1 decays only to the
@@ -259,8 +258,8 @@ top. In [`stop_2_UFO/param_card.dat`](../examples/stop/stop_2/stop_2_UFO/param_c
 
 ```
 Block BSMMASS
-    1 2.00000000e+02 # MChiI1Y0
-    2 9.92392996e+02 # MPhiC3I1Y4B1
+    1 9.84843858e+05 # M2PhiC3I1Y4B1
+    2 2.00000000e+02 # MChiI1Y0
 Block BSMQUARTIC
     1 5.00000000e-01 # lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar
 Block BSMYUKAWA
@@ -316,10 +315,10 @@ T1 is at 1000 GeV up to the rounding of the input. The card is ready for
 For `stop_1` the steps are the same. There X1 is a real scalar with
 
 ```math
-m_{X1}^2 = M_{\mathrm{PhiI1Y0}}^2 + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}}\, v^2,
+m_{X1}^2 = M^2_{\mathrm{PhiI1Y0}} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}}\, v^2,
 ```
 
-so with λ = 0.1 the input `MPhiI1Y0` = 184.221451 gives 200 GeV; the Dirac mass
+so with λ = 0.1 the input `M2PhiI1Y0` = 33937.54 GeV² gives 200 GeV; the Dirac mass
 `MChiC3I1Y4B1ChiC3bI1Ym4Bm1` = 1000 gives T1, and the coupling to the top
 `RzChiC3I1Y4B1PhiI1Y0tRbar` is 0.5, the others zero
 ([`stop_1_UFO/param_card.dat`](../examples/stop/stop_1/stop_1_UFO/param_card.dat)).

@@ -9,8 +9,8 @@ CARD: by default stop_1_UFO/param_card.dat next to this script; OUTPUT: by defau
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 MChiC3I1Y4B1ChiC3bI1Ym4Bm1
-    BSMMASS 2 MPhiI1Y0
+    BSMMASS 1 M2PhiI1Y0
+    BSMMASS 2 MChiC3I1Y4B1ChiC3bI1Ym4Bm1
     BSMYUKAWA 1 RzChiC3I1Y4B1PhiI1Y0uRbar
     IMBSMYUKAWA 1 IzChiC3I1Y4B1PhiI1Y0uRbar
     BSMYUKAWA 2 RzChiC3I1Y4B1PhiI1Y0cRbar
@@ -243,6 +243,13 @@ def set_value(line, value) -> str:
     return re.sub(r'\S+(\s*)$', lambda m: value + m.group(1), code, count=1) + sep + comment
 
 
+# written once in every filled card, below the header of the UFO's card
+WARNING = ['#' * 114,
+           '## PARAM_CARD FILLED BY UVBUILDER fill_param_card',
+           "## !!!! WARNING: PLEASE NOTE THESE PARAMETERS ARE CONSISTENT, BUT PROBABLY WON'T MATCH YOUR PROTOMODEL VALUES !!!!",
+           '#' * 114]
+
+
 def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, values=None) -> Path:
     '''Fill a param_card from its input entries, or from values ({name: value}, then
     written into them), and write it to path (by default over card):
@@ -316,6 +323,9 @@ def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, va
         if block == 'DECAY' and fields:
             continue
         out.append(replace.get(n, line))
+    if WARNING[1] not in out:
+        at = next((i + 2 for i, line in enumerate(out[:5]) if 'AUTOMATICALY GENERATED' in line), 0)
+        out[at:at] = WARNING
     path.write_text('\n'.join(out) + '\n', encoding='utf-8')
     return path
 
@@ -324,14 +334,14 @@ def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, va
 
 MODEL = 'stop_1'
 VEV = 246.220569073486
-INPUT_NAMES = ['MChiC3I1Y4B1ChiC3bI1Ym4Bm1', 'MPhiI1Y0', 'RzChiC3I1Y4B1PhiI1Y0uRbar', 'IzChiC3I1Y4B1PhiI1Y0uRbar', 'RzChiC3I1Y4B1PhiI1Y0cRbar', 'IzChiC3I1Y4B1PhiI1Y0cRbar', 'RzChiC3I1Y4B1PhiI1Y0tRbar', 'IzChiC3I1Y4B1PhiI1Y0tRbar', 'lambdaPhiI1Y0PhiI1Y0']
+INPUT_NAMES = ['M2PhiI1Y0', 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1', 'RzChiC3I1Y4B1PhiI1Y0uRbar', 'IzChiC3I1Y4B1PhiI1Y0uRbar', 'RzChiC3I1Y4B1PhiI1Y0cRbar', 'IzChiC3I1Y4B1PhiI1Y0cRbar', 'RzChiC3I1Y4B1PhiI1Y0tRbar', 'IzChiC3I1Y4B1PhiI1Y0tRbar', 'lambdaPhiI1Y0PhiI1Y0']
 BLOCKS = {
     'UMixDT1': ('DiracSpinor', [1000006], ['UMixDT1', 'VMixDT1']),
     'UMixRX1': ('RealScalar', [1000022], ['UMixRX1']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
-    ('BSMMASS', (2,)): 'MPhiI1Y0',
+    ('BSMMASS', (1,)): 'M2PhiI1Y0',
+    ('BSMMASS', (2,)): 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
     ('BSMYUKAWA', (1,)): 'RzChiC3I1Y4B1PhiI1Y0uRbar',
     ('IMBSMYUKAWA', (1,)): 'IzChiC3I1Y4B1PhiI1Y0uRbar',
     ('BSMYUKAWA', (2,)): 'RzChiC3I1Y4B1PhiI1Y0cRbar',
@@ -343,8 +353,8 @@ NAMES = {
     ('MASS', (1000022,)): 'MX1',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
-    ('BSMMASS', (2,)): 'MPhiI1Y0',
+    ('BSMMASS', (1,)): 'M2PhiI1Y0',
+    ('BSMMASS', (2,)): 'MChiC3I1Y4B1ChiC3bI1Ym4Bm1',
     ('BSMYUKAWA', (1,)): 'RzChiC3I1Y4B1PhiI1Y0uRbar',
     ('IMBSMYUKAWA', (1,)): 'IzChiC3I1Y4B1PhiI1Y0uRbar',
     ('BSMYUKAWA', (2,)): 'RzChiC3I1Y4B1PhiI1Y0cRbar',
@@ -364,8 +374,8 @@ def mass_matrices(values):
     '''{block: mass matrix} at the input values ({name: value}, R and I parts
     of the complex couplings).'''
     check_inputs(values, INPUT_NAMES)
+    M2PhiI1Y0 = values['M2PhiI1Y0']
     MChiC3I1Y4B1ChiC3bI1Ym4Bm1 = values['MChiC3I1Y4B1ChiC3bI1Ym4Bm1']
-    MPhiI1Y0 = values['MPhiI1Y0']
     lambdaPhiI1Y0PhiI1Y0 = values['lambdaPhiI1Y0PhiI1Y0']
     zChiC3I1Y4B1PhiI1Y0cRbar = complex(values['RzChiC3I1Y4B1PhiI1Y0cRbar'], values['IzChiC3I1Y4B1PhiI1Y0cRbar'])
     zChiC3I1Y4B1PhiI1Y0tRbar = complex(values['RzChiC3I1Y4B1PhiI1Y0tRbar'], values['IzChiC3I1Y4B1PhiI1Y0tRbar'])
@@ -375,7 +385,7 @@ def mass_matrices(values):
         'UMixDT1': numpy.array([
             [MChiC3I1Y4B1ChiC3bI1Ym4Bm1]], dtype=complex),
         'UMixRX1': numpy.array([
-            [MPhiI1Y0**2 + lambdaPhiI1Y0PhiI1Y0*v**2]], dtype=complex),
+            [M2PhiI1Y0 + lambdaPhiI1Y0PhiI1Y0*v**2]], dtype=complex),
     }
 
 

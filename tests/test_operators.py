@@ -21,13 +21,13 @@ def test_sectors_and_descriptions_of_the_fermion_model():
 
 def test_sectors_and_descriptions_of_the_scalar_models():
     operators = _by_description(DOUBLET_PARTNER)
-    assert operators['Mass of PhiI1Y0'].sector == operators['Mass of PhiI2Y3'].sector == 'Mass'
+    assert operators['Squared mass of PhiI1Y0'].sector == operators['Squared mass of PhiI2Y3'].sector == 'Mass'
     assert operators['Trilinear coupling PhiI1Y0 PhiI2Y3 Phibar'].sector == 'Trilinear'
     # the invariant is named only when the same fields have several
     assert operators['Quartic coupling PhiI2Y3 PhiI2Y3 Phibar Phibar'].sector == 'Quartic'
     assert {'Quartic coupling PhiI2Y3bar PhiI2Y3 Phibar Phi (SU(2) invariant P1)',
             'Quartic coupling PhiI2Y3bar PhiI2Y3 Phibar Phi (SU(2) invariant P2)'} <= set(operators)
-    assert 'Mass of PhiI3Y0' in _by_description(REAL_TRIPLET)
+    assert 'Squared mass of PhiI3Y0' in _by_description(REAL_TRIPLET)
 
 
 def test_only_the_neutral_higgs_component_survives_at_the_vev():
@@ -72,10 +72,10 @@ def _terms(terms):
 def test_real_triplet_mass_term_is_positive_definite():
     '''sum_i T^*_i T_i with T_- = -(T_+)^*: -M^2 T_- T_+ + 1/2 M^2 T_0 T_0 = M^2 |T_+|^2 + 1/2 M^2 T_0^2,
     the term fr_mass_term writes (the CG singlet has the opposite sign).'''
-    M = sp.Symbol('MPhiI3Y0')
-    op = _by_description(REAL_TRIPLET)['Mass of PhiI3Y0']
-    assert _terms(op.expand_singlets()) == {('PhiI3Y0qm3', 'PhiI3Y0q3'): -M**2,
-                                            ('PhiI3Y0q0', 'PhiI3Y0q0'): M**2 / 2}
+    M2 = sp.Symbol('M2PhiI3Y0')
+    op = _by_description(REAL_TRIPLET)['Squared mass of PhiI3Y0']
+    assert _terms(op.expand_singlets()) == {('PhiI3Y0qm3', 'PhiI3Y0q3'): -M2,
+                                            ('PhiI3Y0q0', 'PhiI3Y0q0'): M2 / 2}
     assert op.is_hermitian and op.lagrangian_terms() == op.expand_singlets()
 
 

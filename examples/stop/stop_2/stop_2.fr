@@ -26,7 +26,7 @@ M$ModelName = "stop_2";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "30.11.2026"
+  Date    -> "10.12.2026"
 };
 
 FeynmanGauge = True;
@@ -44,21 +44,21 @@ FeynmanGauge = True;
 M$Parameters = {
 
   (* Mass terms: external parameters *)
-  MChiI1Y0 == {
+  M2PhiC3I1Y4B1 == {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 1,
-    Value            -> 1000,
+    Value            -> 1000000,
     ComplexParameter -> False,
-    Description      -> "Majorana mass of ChiI1Y0"
+    Description      -> "Squared mass of PhiC3I1Y4B1"
   },
-  MPhiC3I1Y4B1 == {
+  MChiI1Y0 == {
     ParameterType    -> External,
     BlockName        -> BSMMASS,
     OrderBlock       -> 2,
     Value            -> 1000,
     ComplexParameter -> False,
-    Description      -> "Mass of PhiC3I1Y4B1"
+    Description      -> "Majorana mass of ChiI1Y0"
   },
 
   (* Yukawa couplings: external parameters *)
@@ -228,8 +228,8 @@ LBSMKin := Block[{mu}, ExpandIndices[
 
 (* Mass terms, each written once: LBSMMass adds the hermitian conjugate *)
 LBSMMassTerms := ExpandIndices[
+    - (1/2)*M2PhiC3I1Y4B1 PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1]
     - (1/2)*MChiI1Y0 (ChiI1Y0Lw[sp1].ChiI1Y0Lw[sp1])
-    - (1/2)*MPhiC3I1Y4B1^2 PhiC3I1Y4B1bar[c1] PhiC3I1Y4B1[c1]
   , FlavorExpand -> {SU2D, SU2W}];
 LBSMMass := LBSMMassTerms + HC[LBSMMassTerms];
 

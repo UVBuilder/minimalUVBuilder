@@ -532,7 +532,7 @@ class Operator:
             invariant = f' (SU(2) invariant {suffix})' if several else ''
             return f'{self.sector} coupling {labels}{invariant}'
         if self.is_scalar_mass_term:
-            return f'Mass of {max(self.multiplets, key=lambda m: m.rep).label}'
+            return f'Squared mass of {max(self.multiplets, key=lambda m: m.rep).label}'
         first, second = self.multiplets
         return (f'Majorana mass of {first.label}' if first is second
                 else f'Dirac mass of {first.label} {second.label}')
@@ -571,9 +571,10 @@ class Operator:
         for symbol in self.output_parameter(tracker).free_symbols:
             name = str(symbol)
             if real:
-                # masses default to 1000 GeV, couplings to 1
+                # masses default to 1000 GeV (squared masses to 1000^2 GeV^2), couplings to 1
+                default = 10**6 if self.is_scalar_mass_term else 1000 if sector == 'Mass' else 1
                 chunk['Parameters'].append(parameter_block(
-                    name, sector, value=1000 if sector == 'Mass' else 1, description=description,
+                    name, sector, value=default, description=description,
                     complex_parameter=False,
                     interaction_order=order, block_name=block))
                 continue

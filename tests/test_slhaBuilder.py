@@ -70,22 +70,22 @@ def test_scalar_blocks_with_hermitian_conjugate_and_real_parts():
     names = {'PhiI1Y0', 'PhiI2Y3'}
     mu, lam = S('muPhiI1Y0PhiI2Y3'), S('lambdaPhiI2Y3PhiI2Y3')
     p1, p2 = S('lambdaPhiI2Y3PhiI2Y3barP1'), S('lambdaPhiI2Y3PhiI2Y3barP2')
-    m2 = S('MPhiI2Y3')**2 + p1 * v**2 / 4 - r3 * p2 * v**2 / 12
+    m2 = S('M2PhiI2Y3') + p1 * v**2 / 4 - r3 * p2 * v**2 / 12
     c = sp.conjugate
     a, abar = r3 * lam * v**2 / 6, r3 * c(lam) * v**2 / 6      # v real
     assert _same(_matrix(names, 'UMixRZ1Z2Z3'), [
-        [S('MPhiI1Y0')**2 + S('lambdaPhiI1Y0PhiI1Y0') * v**2,
+        [S('M2PhiI1Y0') + S('lambdaPhiI1Y0PhiI1Y0') * v**2,
          -v * (mu + c(mu)) / 2, -sp.I * v * (mu - c(mu)) / 2],
         [-v * (mu + c(mu)) / 2, m2 + a + abar, sp.I * (a - abar)],
         [-sp.I * v * (mu - c(mu)) / 2, sp.I * (a - abar), m2 - a - abar]])
     assert _same(_matrix(names, 'UMixCW1'),
-                 [[S('MPhiI2Y3')**2 + p1 * v**2 / 4 + r3 * p2 * v**2 / 12]])
+                 [[S('M2PhiI2Y3') + p1 * v**2 / 4 + r3 * p2 * v**2 / 12]])
 
 
 def test_real_triplet_components_are_degenerate():
     # .fr: - 1/2 M^2 T^*_i T_i, the only splitting would come from H^dagger T H (absent)
     names = {'PhiI1Y0F1', 'PhiI1Y0F2', 'PhiI3Y0'}
-    m2 = S('MPhiI3Y0')**2 - r6 * S('lambdaPhiI3Y0PhiI3Y0') * v**2 / 6
+    m2 = S('M2PhiI3Y0') - r6 * S('lambdaPhiI3Y0PhiI3Y0') * v**2 / 6
     assert _same(_matrix(names, 'UMixCW1'), [[m2]])
     assert sp.simplify(_matrix(names, 'UMixRZ1Z2Z3')[2, 2] - m2) == 0
 
@@ -175,7 +175,7 @@ def test_spectrum_of_dirac_blocks_has_u_and_v():
 def test_spectrum_of_scalar_blocks():
     frm = _sddm_model({'PhiI1Y0', 'PhiI2Y3'})
     values = {p.name: 0.0 for p in input_parameters(frm)}
-    values.update({'MPhiI1Y0': 100.0, 'MPhiI2Y3': 300.0, 'RmuPhiI1Y0PhiI2Y3': 50.0,
+    values.update({'M2PhiI1Y0': 100.0**2, 'M2PhiI2Y3': 300.0**2, 'RmuPhiI1Y0PhiI2Y3': 50.0,
                    'RlambdaPhiI2Y3PhiI2Y3': 0.5})
     masses, mixings = numeric_spectrum(frm)(values)
     assert set(mixings) == {'UMixRZ1Z2Z3'} and np.isclose(masses[1000024], 300.0)
@@ -255,7 +255,7 @@ def test_card_of_the_top_down_sddm_point(tmp_path):
 def test_card_of_a_real_scalar_block(tmp_path):
     frm = _sddm_model({'PhiI1Y0', 'PhiI2Y3'})
     values = {p.name: 0.0 for p in input_parameters(frm)}
-    values.update({'MPhiI1Y0': 100.0, 'MPhiI2Y3': 300.0, 'RmuPhiI1Y0PhiI2Y3': 50.0,
+    values.update({'M2PhiI1Y0': 100.0**2, 'M2PhiI2Y3': 300.0**2, 'RmuPhiI1Y0PhiI2Y3': 50.0,
                    'RlambdaPhiI2Y3PhiI2Y3': 0.5})
     path = write_card(frm, _template(frm, tmp_path / 'template.dat'), tmp_path / 'card.dat', values)
     O = numeric_spectrum(frm)(values)[1]['UMixRZ1Z2Z3']

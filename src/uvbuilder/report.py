@@ -15,7 +15,7 @@ KIND = {'MajoranaSpinor': 'Majorana fermion', 'DiracSpinor': 'Dirac fermion',
         'RealScalar': 'real scalar', 'ComplexScalar': 'complex scalar'}
 DIAGONALIZATION = {'MajoranaSpinor': 'Takagi', 'DiracSpinor': 'SVD',
                    'RealScalar': 'orthogonal', 'ComplexScalar': 'unitary'}
-UNIT = {'mass': 'GeV', 'mass²': 'GeV', 'trilinear': 'GeV', 'yukawa': 'unitless', 'quartic': 'unitless'}
+UNIT = {'mass': 'GeV', 'mass²': 'GeV²', 'trilinear': 'GeV', 'yukawa': 'unitless', 'quartic': 'unitless'}
 # -L of a state alone in its block, from its 1x1 mass matrix m (conventions.md, Mass matrices)
 MASS_TERM = {'MajoranaSpinor': r'\frac{{1}}{{2}}\,{m}\,{row}\,{column} + \mathrm{{h.c.}}',
              'DiracSpinor': r'{m}\,{row}\,{column} + \mathrm{{h.c.}}',
@@ -29,12 +29,12 @@ def _mathrm(name) -> str:
 
 
 def _parameter_latex(name) -> str:
-    '''MChiI1Y0 -> M_{ChiI1Y0}, muPhi... -> \\mu_{Phi...}: the leading M or lowercase word
-    is the symbol, the rest (field labels) its subscript.'''
-    head, tail = re.match(r'(M|[a-z]+)?(.*)', name).groups()
+    '''MChiI1Y0 -> M_{ChiI1Y0}, M2PhiI1Y0 -> M^2_{PhiI1Y0}, muPhi... -> \\mu_{Phi...}: the
+    leading M2, M or lowercase word is the symbol, the rest (field labels) its subscript.'''
+    head, tail = re.match(r'(M2|M|[a-z]+)?(.*)', name).groups()
     if not head:
         return _mathrm(name)
-    head = sp.latex(sp.Symbol(head))
+    head = 'M^{2}' if head == 'M2' else sp.latex(sp.Symbol(head))
     return f'{head}_{{{_mathrm(tail)}}}' if tail else head
 
 
@@ -82,11 +82,11 @@ def _table(rows, header) -> list:
 
 
 def _parameter_type(p) -> str:
-    '''Type of an input in the report: mass, mass² (a scalar mass, entering squared), or
+    '''Type of an input in the report: mass, mass² (the squared mass of a scalar), or
     the kind of coupling (yukawa, trilinear, quartic), with Re or Im for the parts of a
     complex coupling.'''
     if p.sector == 'Mass':
-        return 'mass²' if p.description.strip('"').startswith('Mass of') else 'mass'
+        return 'mass²' if p.description.strip('"').startswith('Squared mass of') else 'mass'
     part = {'R': 'Re ', 'I': 'Im '}.get(p.part, '')
     return part + p.sector.lower()
 

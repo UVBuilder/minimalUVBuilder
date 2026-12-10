@@ -250,6 +250,13 @@ def set_value(line, value) -> str:
     return re.sub(r'\S+(\s*)$', lambda m: value + m.group(1), code, count=1) + sep + comment
 
 
+# written once in every filled card, below the header of the UFO's card
+WARNING = ['#' * 114,
+           '## PARAM_CARD FILLED BY UVBUILDER fill_param_card',
+           "## !!!! WARNING: PLEASE NOTE THESE PARAMETERS ARE CONSISTENT, BUT PROBABLY WON'T MATCH YOUR PROTOMODEL VALUES !!!!",
+           '#' * 114]
+
+
 def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, values=None) -> Path:
     '''Fill a param_card from its input entries, or from values ({name: value}, then
     written into them), and write it to path (by default over card):
@@ -323,6 +330,9 @@ def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, va
         if block == 'DECAY' and fields:
             continue
         out.append(replace.get(n, line))
+    if WARNING[1] not in out:
+        at = next((i + 2 for i, line in enumerate(out[:5]) if 'AUTOMATICALY GENERATED' in line), 0)
+        out[at:at] = WARNING
     path.write_text('\n'.join(out) + '\n', encoding='utf-8')
     return path
 

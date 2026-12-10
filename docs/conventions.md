@@ -20,7 +20,8 @@ singlet; the formulas below are those of `Multiplet.mass_partner`.
 
 where a real multiplet ($Y = 0$, integer $j$) satisfies $\phi_m^* = (-1)^m \phi_{-m}$, so
 that the second form is also $\frac12 M^2 \sum_m |\phi_m|^2$. A real singlet has
-$-\mathcal{L} \supset \frac12 M^2 \phi^2$. The input to the param_card is $M$, which enters squared.
+$-\mathcal{L} \supset \frac12 M^2 \phi^2$. The input to the param_card is $M^2$ itself, the parameter
+`M2<multiplet>`, in GeV².
 
 ### Fermions
 
@@ -138,7 +139,8 @@ term:
 
 | prefix | term |
 |---|---|
-| `M` | mass: of a scalar (it enters squared, $M^2$) or of a Majorana fermion (`MChiI1Y0`), or Dirac mass of a fermion pair (`MChiI2Y3ChiI2Ym3`) |
+| `M2` | squared mass of a scalar (`M2PhiI1Y0`) |
+| `M` | mass of a Majorana fermion (`MChiI1Y0`), or Dirac mass of a fermion pair (`MChiI2Y3ChiI2Ym3`) |
 | `mu` | cubic coupling of scalars with the Higgs doublet |
 | `y` | Yukawa coupling of two fermions with the Higgs doublet |
 | `z` | coupling of three fields without the Higgs doublet, e.g. two new fields and an SM fermion (`zPhiC3I1Y4ChiI1Y0tRbar`) |

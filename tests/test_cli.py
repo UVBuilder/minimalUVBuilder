@@ -222,8 +222,9 @@ def test_report_writes_a_lone_state_as_its_mass_term():
     from tests.test_fill_script import EXAMPLES, _models
     report = model_report(_models(EXAMPLES / 'stop')['stop_1'])
     assert '### T1: Dirac fermion, alone in its block' in report and 'UMix' not in report
-    assert (r'-\mathcal{L} \supset \frac{1}{2}\,\left(M_{\mathrm{PhiI1Y0}}^{2} + '
+    assert (r'-\mathcal{L} \supset \frac{1}{2}\,\left(M^{2}_{\mathrm{PhiI1Y0}} + '
             r'\lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}') in report
     # flavor eigenstates right after the mass eigenstates; units last
     assert report.index('## Mass eigenstates') < report.index('## Flavor eigenstates') < report.index('## Input parameters')
     assert '| affects block(s) | unit |' in report and '| Re yukawa | - | unitless |' in report
+    assert '| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS | GeV² |' in report

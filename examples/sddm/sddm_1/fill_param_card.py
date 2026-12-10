@@ -9,8 +9,8 @@ CARD: by default sddm_1_UFO/param_card.dat next to this script; OUTPUT: by defau
 CARD. Every changed entry is logged to fill_param_card.log next to this script. The
 inputs (block, key, name):
 
-    BSMMASS 1 MPhiI1Y0
-    BSMMASS 2 MPhiI2Y3
+    BSMMASS 1 M2PhiI1Y0
+    BSMMASS 2 M2PhiI2Y3
     BSMTRILINEAR 1 RmuPhiI1Y0PhiI2Y3
     IMBSMTRILINEAR 1 ImuPhiI1Y0PhiI2Y3
     BSMQUARTIC 1 lambdaPhiI1Y0PhiI1Y0
@@ -243,6 +243,13 @@ def set_value(line, value) -> str:
     return re.sub(r'\S+(\s*)$', lambda m: value + m.group(1), code, count=1) + sep + comment
 
 
+# written once in every filled card, below the header of the UFO's card
+WARNING = ['#' * 114,
+           '## PARAM_CARD FILLED BY UVBUILDER fill_param_card',
+           "## !!!! WARNING: PLEASE NOTE THESE PARAMETERS ARE CONSISTENT, BUT PROBABLY WON'T MATCH YOUR PROTOMODEL VALUES !!!!",
+           '#' * 114]
+
+
 def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, values=None) -> Path:
     '''Fill a param_card from its input entries, or from values ({name: value}, then
     written into them), and write it to path (by default over card):
@@ -316,6 +323,9 @@ def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, va
         if block == 'DECAY' and fields:
             continue
         out.append(replace.get(n, line))
+    if WARNING[1] not in out:
+        at = next((i + 2 for i, line in enumerate(out[:5]) if 'AUTOMATICALY GENERATED' in line), 0)
+        out[at:at] = WARNING
     path.write_text('\n'.join(out) + '\n', encoding='utf-8')
     return path
 
@@ -324,14 +334,14 @@ def fill_card(card, path, names, inputs, mixing, headers, pdgs, compute, vev, va
 
 MODEL = 'sddm_1'
 VEV = 246.220569073486
-INPUT_NAMES = ['MPhiI1Y0', 'MPhiI2Y3', 'RmuPhiI1Y0PhiI2Y3', 'ImuPhiI1Y0PhiI2Y3', 'lambdaPhiI1Y0PhiI1Y0', 'RlambdaPhiI2Y3PhiI2Y3', 'IlambdaPhiI2Y3PhiI2Y3', 'lambdaPhiI2Y3PhiI2Y3barP1', 'lambdaPhiI2Y3PhiI2Y3barP2']
+INPUT_NAMES = ['M2PhiI1Y0', 'M2PhiI2Y3', 'RmuPhiI1Y0PhiI2Y3', 'ImuPhiI1Y0PhiI2Y3', 'lambdaPhiI1Y0PhiI1Y0', 'RlambdaPhiI2Y3PhiI2Y3', 'IlambdaPhiI2Y3PhiI2Y3', 'lambdaPhiI2Y3PhiI2Y3barP1', 'lambdaPhiI2Y3PhiI2Y3barP2']
 BLOCKS = {
     'UMixCW1': ('ComplexScalar', [1000024], ['UMixCW1']),
     'UMixRZ1Z2Z3': ('RealScalar', [1000022, 1000023, 1000025], ['UMixRZ1Z2Z3']),
 }
 NAMES = {
-    ('BSMMASS', (1,)): 'MPhiI1Y0',
-    ('BSMMASS', (2,)): 'MPhiI2Y3',
+    ('BSMMASS', (1,)): 'M2PhiI1Y0',
+    ('BSMMASS', (2,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'lambdaPhiI1Y0PhiI1Y0',
@@ -354,8 +364,8 @@ NAMES = {
     ('UMIXRZ1Z2Z3', (3, 3)): 'UMixRZ1Z2Z33x3',
 }
 INPUTS = {
-    ('BSMMASS', (1,)): 'MPhiI1Y0',
-    ('BSMMASS', (2,)): 'MPhiI2Y3',
+    ('BSMMASS', (1,)): 'M2PhiI1Y0',
+    ('BSMMASS', (2,)): 'M2PhiI2Y3',
     ('BSMTRILINEAR', (1,)): 'RmuPhiI1Y0PhiI2Y3',
     ('IMBSMTRILINEAR', (1,)): 'ImuPhiI1Y0PhiI2Y3',
     ('BSMQUARTIC', (1,)): 'lambdaPhiI1Y0PhiI1Y0',
@@ -385,8 +395,8 @@ def mass_matrices(values):
     '''{block: mass matrix} at the input values ({name: value}, R and I parts
     of the complex couplings).'''
     check_inputs(values, INPUT_NAMES)
-    MPhiI1Y0 = values['MPhiI1Y0']
-    MPhiI2Y3 = values['MPhiI2Y3']
+    M2PhiI1Y0 = values['M2PhiI1Y0']
+    M2PhiI2Y3 = values['M2PhiI2Y3']
     lambdaPhiI1Y0PhiI1Y0 = values['lambdaPhiI1Y0PhiI1Y0']
     lambdaPhiI2Y3PhiI2Y3 = complex(values['RlambdaPhiI2Y3PhiI2Y3'], values['IlambdaPhiI2Y3PhiI2Y3'])
     lambdaPhiI2Y3PhiI2Y3barP1 = values['lambdaPhiI2Y3PhiI2Y3barP1']
@@ -395,11 +405,11 @@ def mass_matrices(values):
     v = VEV
     return {
         'UMixCW1': numpy.array([
-            [MPhiI2Y3**2 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 + (1/12)*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2]], dtype=complex),
+            [M2PhiI2Y3 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 + (1/12)*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2]], dtype=complex),
         'UMixRZ1Z2Z3': numpy.array([
-            [MPhiI1Y0**2 + lambdaPhiI1Y0PhiI1Y0*v**2, (1/2)*v*(-muPhiI1Y0PhiI2Y3 - numpy.conj(muPhiI1Y0PhiI2Y3)), (1/2)*1j*v*(-muPhiI1Y0PhiI2Y3 + numpy.conj(muPhiI1Y0PhiI2Y3))],
-            [(1/2)*v*(-muPhiI1Y0PhiI2Y3 - numpy.conj(muPhiI1Y0PhiI2Y3)), MPhiI2Y3**2 + (1/6)*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3*v**2 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 - 1/12*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2 + (1/6)*numpy.sqrt(3)*v**2*numpy.conj(lambdaPhiI2Y3PhiI2Y3), (1/6)*numpy.sqrt(3)*1j*v**2*(lambdaPhiI2Y3PhiI2Y3 - numpy.conj(lambdaPhiI2Y3PhiI2Y3))],
-            [(1/2)*1j*v*(-muPhiI1Y0PhiI2Y3 + numpy.conj(muPhiI1Y0PhiI2Y3)), (1/6)*numpy.sqrt(3)*1j*v**2*(lambdaPhiI2Y3PhiI2Y3 - numpy.conj(lambdaPhiI2Y3PhiI2Y3)), MPhiI2Y3**2 - 1/6*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3*v**2 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 - 1/12*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2 - 1/6*numpy.sqrt(3)*v**2*numpy.conj(lambdaPhiI2Y3PhiI2Y3)]], dtype=complex),
+            [M2PhiI1Y0 + lambdaPhiI1Y0PhiI1Y0*v**2, (1/2)*v*(-muPhiI1Y0PhiI2Y3 - numpy.conj(muPhiI1Y0PhiI2Y3)), (1/2)*1j*v*(-muPhiI1Y0PhiI2Y3 + numpy.conj(muPhiI1Y0PhiI2Y3))],
+            [(1/2)*v*(-muPhiI1Y0PhiI2Y3 - numpy.conj(muPhiI1Y0PhiI2Y3)), M2PhiI2Y3 + (1/6)*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3*v**2 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 - 1/12*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2 + (1/6)*numpy.sqrt(3)*v**2*numpy.conj(lambdaPhiI2Y3PhiI2Y3), (1/6)*numpy.sqrt(3)*1j*v**2*(lambdaPhiI2Y3PhiI2Y3 - numpy.conj(lambdaPhiI2Y3PhiI2Y3))],
+            [(1/2)*1j*v*(-muPhiI1Y0PhiI2Y3 + numpy.conj(muPhiI1Y0PhiI2Y3)), (1/6)*numpy.sqrt(3)*1j*v**2*(lambdaPhiI2Y3PhiI2Y3 - numpy.conj(lambdaPhiI2Y3PhiI2Y3)), M2PhiI2Y3 - 1/6*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3*v**2 + (1/4)*lambdaPhiI2Y3PhiI2Y3barP1*v**2 - 1/12*numpy.sqrt(3)*lambdaPhiI2Y3PhiI2Y3barP2*v**2 - 1/6*numpy.sqrt(3)*v**2*numpy.conj(lambdaPhiI2Y3PhiI2Y3)]], dtype=complex),
     }
 
 

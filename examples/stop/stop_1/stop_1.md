@@ -21,8 +21,8 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 | parameter | block | key | type | affects block(s) | unit |
 | --- | --- | --- | --- | --- | --- |
-| MChiC3I1Y4B1ChiC3bI1Ym4Bm1 | BSMMASS | 1 | mass | MASS | GeV |
-| MPhiI1Y0 | BSMMASS | 2 | mass² | MASS | GeV |
+| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS | GeV² |
+| MChiC3I1Y4B1ChiC3bI1Ym4Bm1 | BSMMASS | 2 | mass | MASS | GeV |
 | RzChiC3I1Y4B1PhiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - | unitless |
 | IzChiC3I1Y4B1PhiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - | unitless |
 | RzChiC3I1Y4B1PhiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - | unitless |
@@ -42,5 +42,5 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 ### X1: real scalar, alone in its block
 
 ```math
--\mathcal{L} \supset \frac{1}{2}\,\left(M_{\mathrm{PhiI1Y0}}^{2} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}
+-\mathcal{L} \supset \frac{1}{2}\,\left(M^{2}_{\mathrm{PhiI1Y0}} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}
 ```
