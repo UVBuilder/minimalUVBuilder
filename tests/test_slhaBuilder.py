@@ -328,3 +328,24 @@ def test_card_uses_the_output_names_of_renamed_particles(tmp_path):
     (pdg,) = [q.pdg for m in frm.mixings.get_mixing_matrices() for q in m.particles if q.label == 'B']
     assert f'  {pdg} ' in path.read_text() and '# MB1' in path.read_text()
     assert _read_card(path)[('MASS', pdg)] == numeric_spectrum(frm)(values)[0][pdg]
+
+
+# negative charged scalars: charged singlet and real triplet
+NEGATIVE = {'masses': {1000022: 100.0, 1000024: 205.0, 1000037: 415.0},
+            'decays': {1000022: {}, 1000024: {(1000022, -24): 1.0},
+                       1000037: {(1000022, -24): 0.5, (1000024, 23): 0.5}},
+            'labels': {1000022: 'Z1', 1000024: 'W1', 1000037: 'W2'}}
+
+
+def test_complex_scalar_block_has_one_matrix_the_fr_uses(tmp_path):
+    import re
+    from uvbuilder.modelBuilder.modelBuilder import ModelBuilder
+    from uvbuilder.tools.reps import SCALAR
+    frm = next(ModelBuilder(modelData=NEGATIVE, possible_dm_reps={'spin': [SCALAR]})
+               .generateFeynRulesModels(outputFile=str(tmp_path / 'neg.fr'), name='neg'))
+    used = set(re.findall(r'(\w+Mix\w+)\[', frm.get_classes_definitions()))
+    assert used == {'UMixCW1W2'} and 'UMixCW1W2' in mass_matrices(frm)
+    values = {p.name: 0.0 for p in input_parameters(frm)}
+    values.update({'M2PhiI1Y6': 200.0**2, 'M2PhiI3Y0': 400.0**2, 'RlambdaPhiI3Y0PhiI1Y6bar': 0.5})
+    card = _read_card(write_card(frm, _template(frm, tmp_path / 'template.dat'), tmp_path / 'card.dat', values))
+    assert 'UMIXCW1W2' in {k[0] for k in card} and not any(k[0].startswith('VMIX') for k in card)

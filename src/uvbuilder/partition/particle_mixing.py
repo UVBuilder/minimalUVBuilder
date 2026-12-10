@@ -98,7 +98,7 @@ class MixingMatrix:
     @property
     def is_right_block(self) -> bool:
         '''True for the block of RH-bar components (Dirac V matrix).'''
-        return self.p_components[0].rep != self.particles[0].components[0].rep
+        return self.type == 'DiracSpinor' and self.p_components[0].rep != self.particles[0].components[0].rep
 
     @property
     def standard_symbol(self) -> str:
@@ -295,6 +295,15 @@ class ParticleMixing(UserDict):
             particles = sorted({p for f in f_components for p in self.inverse[f]},
                                key=family_key)
             matrices.append(MixingMatrix(p_components, f_components, particles))
+
+        # complex scalars: keep the block of the fields written in the .fr
+        conjugates = lambda m: sum(str(f).endswith('bar') or f.i3 < 0 for f in m.f_components)
+        for m in [m for m in matrices if m.type == 'ComplexScalar']:
+            twin = [n for n in matrices if n is not m and n.particles == m.particles]
+            if twin and conjugates(m) == conjugates(twin[0]):
+                raise ValueError(f'{m.standard_symbol}: complex scalars with written fields of both charges')
+            if twin and conjugates(m) > conjugates(twin[0]):
+                matrices.remove(m)
 
         return sorted(matrices, key=lambda m: m.standard_symbol)
 

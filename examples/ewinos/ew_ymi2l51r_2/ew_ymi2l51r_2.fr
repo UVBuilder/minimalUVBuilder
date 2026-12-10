@@ -226,24 +226,6 @@ M$Parameters = {
     ComplexParameter -> False,
     Description      -> "Mixing matrix of N1, N2, N3, N4 (real orthogonal)"
   },
-  RVMixCC1C2 == {
-    ParameterType    -> External,
-    BlockName        -> VMIXCC1C2,
-    Indices          -> {Index[SGenQ3C1], Index[SGenQ3C1]},
-    Value            -> {RVMixCC1C2[1, 1] -> 1, RVMixCC1C2[1, 2] -> 0,
-                         RVMixCC1C2[2, 1] -> 0, RVMixCC1C2[2, 2] -> 1},
-    ComplexParameter -> False,
-    Description      -> "Mixing matrix of C1, C2 (real part)"
-  },
-  IVMixCC1C2 == {
-    ParameterType    -> External,
-    BlockName        -> IMVMIXCC1C2,
-    Indices          -> {Index[SGenQ3C1], Index[SGenQ3C1]},
-    Value            -> {IVMixCC1C2[1, 1] -> 0, IVMixCC1C2[1, 2] -> 0,
-                         IVMixCC1C2[2, 1] -> 0, IVMixCC1C2[2, 2] -> 0},
-    ComplexParameter -> False,
-    Description      -> "Mixing matrix of C1, C2 (imaginary part)"
-  },
 
   (* Mixing matrices: internal parameters *)
   UMixCC1C2 == {
@@ -251,14 +233,6 @@ M$Parameters = {
     Indices          -> {Index[SGenQ3C1], Index[SGenQ3C1]},
     Unitary          -> True,
     Value            -> {UMixCC1C2[i_, j_] :> RUMixCC1C2[i, j] + I*IUMixCC1C2[i, j]},
-    ComplexParameter -> True,
-    Description      -> "Mixing matrix of C1, C2"
-  },
-  VMixCC1C2 == {
-    ParameterType    -> Internal,
-    Indices          -> {Index[SGenQ3C1], Index[SGenQ3C1]},
-    Unitary          -> True,
-    Value            -> {VMixCC1C2[i_, j_] :> RVMixCC1C2[i, j] + I*IVMixCC1C2[i, j]},
     ComplexParameter -> True,
     Description      -> "Mixing matrix of C1, C2"
   },
