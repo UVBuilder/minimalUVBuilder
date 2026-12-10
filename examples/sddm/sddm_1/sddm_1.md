@@ -4,19 +4,19 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| Z1 | 1000022 | real scalar | 0 |
-| Z2 | 1000023 | real scalar | 0 |
-| W1 | 1000024 | complex scalar | 1 |
-| Z3 | 1000025 | real scalar | 0 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| Z1 | 1000022 | real scalar | 0 | None |
+| Z2 | 1000023 | real scalar | 0 | None |
+| W1 | 1000024 | complex scalar | 1 | None |
+| Z3 | 1000025 | real scalar | 0 | None |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
-| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
+| PhiI1Y0 | Scalar | None | 1 | 1 | 0 |
+| PhiI2Y3 | Scalar | None | 1 | 2 | 1/2 |
 
 ## Input parameters
 
@@ -34,13 +34,15 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### W1: complex scalar, alone in its block
+### W1: complex scalar
 
 ```math
 -\mathcal{L} \supset \left(M^{2}_{\mathrm{PhiI2Y3}} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} + \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12}\right)\,\mathrm{PhiI2Y3q3bar}\,\mathrm{PhiI2Y3q3}
 ```
 
-### UMixRZ1Z2Z3: real scalar, orthogonal → Z1, Z2, Z3
+### Z1, Z2, Z3: real scalars
+
+Mass matrix $M^2$, diagonalized by the rotation matrix $U$ = `UMixRZ1Z2Z3`: $U^T M^2 U = \mathrm{diag}(m^2_{\mathrm{Z1}}, m^2_{\mathrm{Z2}}, m^2_{\mathrm{Z3}})$.
 
 ```math
 \begin{array}{c|ccc}

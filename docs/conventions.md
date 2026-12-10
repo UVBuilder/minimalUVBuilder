@@ -94,7 +94,9 @@ and negative inputs are absorbed into the mass eigenstates:
   $m\,\psi\chi + \mathrm{h.c.}$ (Dirac) or $\frac12 m\,\psi\psi + \mathrm{h.c.}$ (Majorana), with $m$
   its $1\times1$ mass matrix ($M^2$ for scalars).
 - The param_card block of a mixing matrix is its name in capitals (`UMIX...`), with the
-  imaginary parts in `IMUMIX...`; Dirac blocks have two matrices, $U$ and $V$.
+  imaginary parts in `IMUMIX...`; Dirac blocks have two matrices, $U$ and $V$. The report
+  names them with the mass matrix of their block, e.g. $U$ = `UMixDC1C2`, $V$ = `VMixDC1C2`:
+  $U^T M V = \mathrm{diag}(m_{C1}, m_{C2})$.
 - A neutral complex scalar $\Phi$ mixing with real states is written in the real basis
   $\Phi = (\Phi_R + i\Phi_I)/\sqrt2$: its block has the rows $\Phi_R$ and $\Phi_I$.
 

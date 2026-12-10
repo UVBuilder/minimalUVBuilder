@@ -4,20 +4,20 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| Z1 | 1000022 | Majorana fermion | 0 |
-| Z2 | 1000023 | Majorana fermion | 0 |
-| W1 | 1000024 | Dirac fermion | 1 |
-| Z3 | 1000025 | Majorana fermion | 0 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| Z1 | 1000022 | Majorana fermion | 0 | None |
+| Z2 | 1000023 | Majorana fermion | 0 | None |
+| W1 | 1000024 | Dirac fermion | 1 | None |
+| Z3 | 1000025 | Majorana fermion | 0 | None |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| ChiI1Y0Lw | LH WeylSpinor | 1 | 0 | 1 | () |
-| ChiI2Ym3Lw | LH WeylSpinor | 2 | -1/2 | 1 | () |
-| ChiI2Y3Lw | LH WeylSpinor | 2 | 1/2 | 1 | () |
+| ChiI1Y0Lw | LH WeylSpinor | None | 1 | 1 | 0 |
+| ChiI2Ym3Lw | LH WeylSpinor | None | 1 | 2 | -1/2 |
+| ChiI2Y3Lw | LH WeylSpinor | None | 1 | 2 | 1/2 |
 
 ## Input parameters
 
@@ -32,13 +32,15 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### W1: Dirac fermion, alone in its block
+### W1: Dirac fermion
 
 ```math
 -\mathcal{L} \supset M_{\mathrm{ChiI2Y3ChiI2Ym3}}\,\mathrm{ChiI2Y3q3}\,\mathrm{ChiI2Ym3qm3} + \mathrm{h.c.}
 ```
 
-### UMixMZ1Z2Z3: Majorana fermion, Takagi → Z1, Z2, Z3
+### Z1, Z2, Z3: Majorana fermions
+
+Mass matrix $M$, diagonalized by the rotation matrix $U$ = `UMixMZ1Z2Z3`: $U^T M U = \mathrm{diag}(m_{\mathrm{Z1}}, m_{\mathrm{Z2}}, m_{\mathrm{Z3}})$.
 
 ```math
 \begin{array}{c|ccc}

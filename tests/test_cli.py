@@ -38,7 +38,7 @@ def test_build_writes_the_fr_report_and_script_of_each_model(tmp_path, capsys):
     summary = (tmp_path / 'out' / 'summary.txt').read_text()
     assert summary.startswith(f'Generated 1 model at {tmp_path / "out"}\n\nsddm\n  Flavor eigenstates\n')
     report = (tmp_path / 'out' / 'sddm' / 'sddm.md').read_text()
-    assert '### UMixMZ1Z2Z3: Majorana fermion, Takagi' in report
+    assert '### Z1, Z2, Z3: Majorana fermions' in report
     assert '| MChiI2Y3ChiI2Ym3 | BSMMASS | 2 | mass | MASS, UMIXMZ1Z2Z3 |' in report
     assert '| RyChiI1Y0ChiI2Y3 | BSMYUKAWA | 1 | Re yukawa |' in report and r'M_{\mathrm{ChiI1Y0}}' in report
     assert 'M$ModelName = "sddm";' in (tmp_path / 'out' / 'sddm' / 'sddm.fr').read_text()
@@ -213,7 +213,7 @@ def test_report_writes_real_scalar_blocks_in_the_card_entries():
     from uvbuilder.report import model_report
     from tests.test_slhaBuilder import _sddm_model
     report = model_report(_sddm_model({'PhiI1Y0', 'PhiI2Y3'}))
-    assert ': real scalar, orthogonal' in report and '| mass² |' in report
+    assert ': real scalars\n' in report and '| mass² |' in report
     # mu = Rmu + i Imu, no conjugate left
     assert r'\overline' not in report and r'\mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v' in report
 
@@ -222,13 +222,23 @@ def test_report_writes_a_lone_state_as_its_mass_term():
     from uvbuilder.report import model_report
     from tests.test_fill_script import EXAMPLES, _models
     report = model_report(_models(EXAMPLES / 'stop')['stop_1'])
-    assert '### T1: Dirac fermion, alone in its block' in report and 'UMix' not in report
+    assert '### T1: Dirac fermion\n' in report and 'UMix' not in report
     assert (r'-\mathcal{L} \supset \frac{1}{2}\,\left(M^{2}_{\mathrm{PhiI1Y0}} + '
             r'\lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}') in report
     # flavor eigenstates right after the mass eigenstates; units last
     assert report.index('## Mass eigenstates') < report.index('## Flavor eigenstates') < report.index('## Input parameters')
     assert '| affects block(s) | unit |' in report and '| Re yukawa | - | unitless |' in report
     assert '| M2PhiI1Y0 | BSMMASS | 1 | mass² | MASS | GeV² |' in report
+    assert '| X1 | 1000022 | real scalar | 0 | (B=0) |' in report
+    assert '| multiplet | spin | global charges | color | SU(2) | Y |' in report
+
+
+def test_report_names_the_rotation_matrices_of_mixing_blocks():
+    from uvbuilder.report import model_report
+    from tests.test_slhaBuilder import MAJORANA, _sddm_model
+    report = model_report(_sddm_model(MAJORANA))
+    assert ('Mass matrix $M$, diagonalized by the rotation matrix $U$ = `UMixMZ1Z2Z3`: '
+            '$U^T M U = \\mathrm{diag}(m_{\\mathrm{Z1}}, m_{\\mathrm{Z2}}, m_{\\mathrm{Z3}})$.') in report
 
 
 def test_model_numbers_lists_and_ranges():

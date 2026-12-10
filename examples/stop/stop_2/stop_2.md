@@ -4,17 +4,17 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| T1 | 1000006 | complex scalar | 2/3 |
-| X1 | 1000022 | Majorana fermion | 0 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| T1 | 1000006 | complex scalar | 2/3 | (B=1/3) |
+| X1 | 1000022 | Majorana fermion | 0 | (B=0) |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| PhiC3I1Y4B1 | Scalar | 1 | 2/3 | 3 | (B=1/3) |
-| ChiI1Y0Lw | LH WeylSpinor | 1 | 0 | 1 | (B=0) |
+| PhiC3I1Y4B1 | Scalar | (B=1/3) | 3 | 1 | 2/3 |
+| ChiI1Y0Lw | LH WeylSpinor | (B=0) | 1 | 1 | 0 |
 
 ## Input parameters
 
@@ -32,13 +32,13 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### T1: complex scalar, alone in its block
+### T1: complex scalar
 
 ```math
 -\mathcal{L} \supset \left(M^{2}_{\mathrm{PhiC3I1Y4B1}} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}
 ```
 
-### X1: Majorana fermion, alone in its block
+### X1: Majorana fermion
 
 ```math
 -\mathcal{L} \supset \frac{1}{2}\,M_{\mathrm{ChiI1Y0}}\,\mathrm{ChiI1Y0q0}\,\mathrm{ChiI1Y0q0} + \mathrm{h.c.}

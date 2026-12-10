@@ -4,25 +4,25 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| N1 | 1000022 | Majorana fermion | 0 |
-| N2 | 1000023 | Majorana fermion | 0 |
-| C1 | 1000024 | Dirac fermion | 1 |
-| N3 | 1000025 | Majorana fermion | 0 |
-| N4 | 1000035 | Majorana fermion | 0 |
-| C2 | 1000037 | Dirac fermion | 1 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| N1 | 1000022 | Majorana fermion | 0 | None |
+| N2 | 1000023 | Majorana fermion | 0 | None |
+| C1 | 1000024 | Dirac fermion | 1 | None |
+| N3 | 1000025 | Majorana fermion | 0 | None |
+| N4 | 1000035 | Majorana fermion | 0 | None |
+| C2 | 1000037 | Dirac fermion | 1 | None |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| ChiI1Ym6Lw | LH WeylSpinor | 1 | -1 | 1 | () |
-| ChiI1Y0F1Lw | LH WeylSpinor | 1 | 0 | 1 | () |
-| ChiI1Y0F2Lw | LH WeylSpinor | 1 | 0 | 1 | () |
-| ChiI1Y6Lw | LH WeylSpinor | 1 | 1 | 1 | () |
-| ChiI2Ym3Lw | LH WeylSpinor | 2 | -1/2 | 1 | () |
-| ChiI2Y3Lw | LH WeylSpinor | 2 | 1/2 | 1 | () |
+| ChiI1Ym6Lw | LH WeylSpinor | None | 1 | 1 | -1 |
+| ChiI1Y0F1Lw | LH WeylSpinor | None | 1 | 1 | 0 |
+| ChiI1Y0F2Lw | LH WeylSpinor | None | 1 | 1 | 0 |
+| ChiI1Y6Lw | LH WeylSpinor | None | 1 | 1 | 1 |
+| ChiI2Ym3Lw | LH WeylSpinor | None | 1 | 2 | -1/2 |
+| ChiI2Y3Lw | LH WeylSpinor | None | 1 | 2 | 1/2 |
 
 ## Input parameters
 
@@ -47,7 +47,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### UMixDC1C2: Dirac fermion, SVD → C1, C2
+### C1, C2: Dirac fermions
+
+Mass matrix $M$, diagonalized by the rotation matrices $U$ = `UMixDC1C2` and $V$ = `VMixDC1C2`: $U^T M V = \mathrm{diag}(m_{\mathrm{C1}}, m_{\mathrm{C2}})$.
 
 ```math
 \begin{array}{c|cc}
@@ -57,7 +59,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 \end{array}
 ```
 
-### UMixMN1N2N3N4: Majorana fermion, Takagi → N1, N2, N3, N4
+### N1, N2, N3, N4: Majorana fermions
+
+Mass matrix $M$, diagonalized by the rotation matrix $U$ = `UMixMN1N2N3N4`: $U^T M U = \mathrm{diag}(m_{\mathrm{N1}}, m_{\mathrm{N2}}, m_{\mathrm{N3}}, m_{\mathrm{N4}})$.
 
 ```math
 \begin{array}{c|cccc}

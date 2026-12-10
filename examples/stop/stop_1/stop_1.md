@@ -4,18 +4,18 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| T1 | 1000006 | Dirac fermion | 2/3 |
-| X1 | 1000022 | real scalar | 0 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| T1 | 1000006 | Dirac fermion | 2/3 | (B=1/3) |
+| X1 | 1000022 | real scalar | 0 | (B=0) |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| PhiI1Y0 | Scalar | 1 | 0 | 1 | (B=0) |
-| ChiC3bI1Ym4Bm1Lw | LH WeylSpinor | 1 | -2/3 | 3* | (B=-1/3) |
-| ChiC3I1Y4B1Lw | LH WeylSpinor | 1 | 2/3 | 3 | (B=1/3) |
+| PhiI1Y0 | Scalar | (B=0) | 1 | 1 | 0 |
+| ChiC3bI1Ym4Bm1Lw | LH WeylSpinor | (B=-1/3) | 3* | 1 | -2/3 |
+| ChiC3I1Y4B1Lw | LH WeylSpinor | (B=1/3) | 3 | 1 | 2/3 |
 
 ## Input parameters
 
@@ -33,13 +33,13 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### T1: Dirac fermion, alone in its block
+### T1: Dirac fermion
 
 ```math
 -\mathcal{L} \supset M_{\mathrm{ChiC3I1Y4B1ChiC3bI1Ym4Bm1}}\,\mathrm{ChiC3I1Y4B1q2}\,\mathrm{ChiC3bI1Ym4Bm1qm2} + \mathrm{h.c.}
 ```
 
-### X1: real scalar, alone in its block
+### X1: real scalar
 
 ```math
 -\mathcal{L} \supset \frac{1}{2}\,\left(M^{2}_{\mathrm{PhiI1Y0}} + \lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}

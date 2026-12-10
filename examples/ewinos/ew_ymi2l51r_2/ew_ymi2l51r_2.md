@@ -4,22 +4,22 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | class | charge |
-| --- | --- | --- | --- |
-| N1 | 1000022 | real scalar | 0 |
-| N2 | 1000023 | real scalar | 0 |
-| C1 | 1000024 | complex scalar | 1 |
-| N3 | 1000025 | real scalar | 0 |
-| N4 | 1000035 | real scalar | 0 |
-| C2 | 1000037 | complex scalar | 1 |
+| particle | PDG | class | charge | global charges |
+| --- | --- | --- | --- | --- |
+| N1 | 1000022 | real scalar | 0 | None |
+| N2 | 1000023 | real scalar | 0 | None |
+| C1 | 1000024 | complex scalar | 1 | None |
+| N3 | 1000025 | real scalar | 0 | None |
+| N4 | 1000035 | real scalar | 0 | None |
+| C2 | 1000037 | complex scalar | 1 | None |
 
 ## Flavor eigenstates
 
-| multiplet | spin | SU(2) | Y | color | global charges |
+| multiplet | spin | global charges | color | SU(2) | Y |
 | --- | --- | --- | --- | --- | --- |
-| PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
-| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
-| PhiI3Y0 | Scalar | 3 | 0 | 1 | () |
+| PhiI1Y0 | Scalar | None | 1 | 1 | 0 |
+| PhiI2Y3 | Scalar | None | 1 | 2 | 1/2 |
+| PhiI3Y0 | Scalar | None | 1 | 3 | 0 |
 
 ## Input parameters
 
@@ -42,7 +42,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass matrices
 
-### UMixCC1C2: complex scalar, unitary → C1, C2
+### C1, C2: complex scalars
+
+Mass matrix $M^2$, diagonalized by the rotation matrix $U$ = `UMixCC1C2`: $U^\dagger M^2 U = \mathrm{diag}(m^2_{\mathrm{C1}}, m^2_{\mathrm{C2}})$.
 
 ```math
 \begin{array}{c|cc}
@@ -52,7 +54,9 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 \end{array}
 ```
 
-### UMixRN1N2N3N4: real scalar, orthogonal → N1, N2, N3, N4
+### N1, N2, N3, N4: real scalars
+
+Mass matrix $M^2$, diagonalized by the rotation matrix $U$ = `UMixRN1N2N3N4`: $U^T M^2 U = \mathrm{diag}(m^2_{\mathrm{N1}}, m^2_{\mathrm{N2}}, m^2_{\mathrm{N3}}, m^2_{\mathrm{N4}})$.
 
 ```math
 \begin{array}{c|cccc}
