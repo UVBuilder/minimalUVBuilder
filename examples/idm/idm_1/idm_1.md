@@ -4,31 +4,34 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | spin | charge | mass (input) |
-| --- | --- | --- | --- | --- |
-| H0 | 1000022 | real scalar | 0 | 1.00E+02 [GeV] |
-| A0 | 1000023 | real scalar | 0 | 2.00E+02 [GeV] |
-| Hp | 1000024 | complex scalar | 1 | 2.50E+02 [GeV] |
+| particle | PDG | class | charge |
+| --- | --- | --- | --- |
+| H0 | 1000022 | real scalar | 0 |
+| A0 | 1000023 | real scalar | 0 |
+| Hp | 1000024 | complex scalar | 1 |
+
+## Flavor eigenstates
+
+| multiplet | spin | SU(2) | Y | color | global charges |
+| --- | --- | --- | --- | --- | --- |
+| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
 
 ## Input parameters
 
-| parameter | block | key | type | appears on block |
-| --- | --- | --- | --- | --- |
-| MPhiI2Y3 | BSMMASS | 1 | mass² | MASS, UMIXRH0A0 |
-| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 1 | Re quartic | MASS, UMIXRH0A0 |
-| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 1 | Im quartic | MASS, UMIXRH0A0 |
-| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 2 | quartic | MASS, UMIXRH0A0 |
-| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 3 | quartic | MASS, UMIXRH0A0 |
+| parameter | block | key | type | affects block(s) | unit |
+| --- | --- | --- | --- | --- | --- |
+| MPhiI2Y3 | BSMMASS | 1 | mass² | MASS, UMIXRH0A0 | GeV |
+| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 1 | Re quartic | MASS, UMIXRH0A0 | unitless |
+| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 1 | Im quartic | MASS, UMIXRH0A0 | unitless |
+| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 2 | quartic | MASS, UMIXRH0A0 | unitless |
+| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 3 | quartic | MASS, UMIXRH0A0 | unitless |
 
 ## Mass matrices
 
-### UMixCHp: complex scalar, single state → Hp
+### Hp: complex scalar, alone in its block
 
 ```math
-\begin{array}{c|c}
- & \mathrm{PhiI2Y3q3} \\ \hline
-\mathrm{PhiI2Y3q3bar} & M_{\mathrm{PhiI2Y3}}^{2} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} + \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} \\
-\end{array}
+-\mathcal{L} \supset \left(M_{\mathrm{PhiI2Y3}}^{2} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} + \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12}\right)\,\mathrm{PhiI2Y3q3bar}\,\mathrm{PhiI2Y3q3}
 ```
 
 ### UMixRH0A0: real scalar, orthogonal → H0, A0
@@ -40,9 +43,3 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 \mathrm{PhiI2Y3q0\_I} & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} & M_{\mathrm{PhiI2Y3}}^{2} - \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3PhiI2Y3}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3PhiI2Y3barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3PhiI2Y3barP2}} v^{2}}{12} \\
 \end{array}
 ```
-
-## Multiplets
-
-| multiplet | spin | SU(2) | Y | color | global charges |
-| --- | --- | --- | --- | --- | --- |
-| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |

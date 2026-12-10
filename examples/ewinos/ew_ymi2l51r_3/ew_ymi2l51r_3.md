@@ -4,35 +4,42 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | spin | charge | mass (input) |
-| --- | --- | --- | --- | --- |
-| N1 | 1000022 | real scalar | 0 | 2.57E+02 [GeV] |
-| N2 | 1000023 | real scalar | 0 | 6.17E+02 [GeV] |
-| C1 | 1000024 | complex scalar | 1 | 6.18E+02 [GeV] |
-| N3 | 1000025 | real scalar | 0 | 1.64E+03 [GeV] |
-| N4 | 1000035 | real scalar | 0 | 1.64E+03 [GeV] |
-| C2 | 1000037 | complex scalar | 1 | 1.64E+03 [GeV] |
+| particle | PDG | class | charge |
+| --- | --- | --- | --- |
+| N1 | 1000022 | real scalar | 0 |
+| N2 | 1000023 | real scalar | 0 |
+| C1 | 1000024 | complex scalar | 1 |
+| N3 | 1000025 | real scalar | 0 |
+| N4 | 1000035 | real scalar | 0 |
+| C2 | 1000037 | complex scalar | 1 |
+
+## Flavor eigenstates
+
+| multiplet | spin | SU(2) | Y | color | global charges |
+| --- | --- | --- | --- | --- | --- |
+| PhiI2Y3F1 | Scalar | 2 | 1/2 | 1 | () |
+| PhiI2Y3F2 | Scalar | 2 | 1/2 | 1 | () |
 
 ## Input parameters
 
-| parameter | block | key | type | appears on block |
-| --- | --- | --- | --- | --- |
-| MPhiI2Y3F1 | BSMMASS | 1 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| MPhiI2Y3F2 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3F1PhiI2Y3F1 | BSMQUARTIC | 1 | Re quartic | MASS, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3F1PhiI2Y3F1 | IMBSMQUARTIC | 1 | Im quartic | MASS, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3F1PhiI2Y3F1barP1 | BSMQUARTIC | 2 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3F1PhiI2Y3F1barP2 | BSMQUARTIC | 3 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3F1PhiI2Y3F2 | BSMQUARTIC | 4 | Re quartic | MASS, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3F1PhiI2Y3F2 | IMBSMQUARTIC | 4 | Im quartic | MASS, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3F1PhiI2Y3F2barP1 | BSMQUARTIC | 5 | Re quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3F1PhiI2Y3F2barP1 | IMBSMQUARTIC | 5 | Im quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3F1PhiI2Y3F2barP2 | BSMQUARTIC | 6 | Re quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3F1PhiI2Y3F2barP2 | IMBSMQUARTIC | 6 | Im quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3F2PhiI2Y3F2 | BSMQUARTIC | 7 | Re quartic | MASS, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3F2PhiI2Y3F2 | IMBSMQUARTIC | 7 | Im quartic | MASS, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3F2PhiI2Y3F2barP1 | BSMQUARTIC | 8 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3F2PhiI2Y3F2barP2 | BSMQUARTIC | 9 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| parameter | block | key | type | affects block(s) | unit |
+| --- | --- | --- | --- | --- | --- |
+| MPhiI2Y3F1 | BSMMASS | 1 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| MPhiI2Y3F2 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| RlambdaPhiI2Y3F1PhiI2Y3F1 | BSMQUARTIC | 1 | Re quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3F1PhiI2Y3F1 | IMBSMQUARTIC | 1 | Im quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3F1PhiI2Y3F1barP1 | BSMQUARTIC | 2 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3F1PhiI2Y3F1barP2 | BSMQUARTIC | 3 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| RlambdaPhiI2Y3F1PhiI2Y3F2 | BSMQUARTIC | 4 | Re quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3F1PhiI2Y3F2 | IMBSMQUARTIC | 4 | Im quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| RlambdaPhiI2Y3F1PhiI2Y3F2barP1 | BSMQUARTIC | 5 | Re quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3F1PhiI2Y3F2barP1 | IMBSMQUARTIC | 5 | Im quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| RlambdaPhiI2Y3F1PhiI2Y3F2barP2 | BSMQUARTIC | 6 | Re quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3F1PhiI2Y3F2barP2 | IMBSMQUARTIC | 6 | Im quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| RlambdaPhiI2Y3F2PhiI2Y3F2 | BSMQUARTIC | 7 | Re quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3F2PhiI2Y3F2 | IMBSMQUARTIC | 7 | Im quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3F2PhiI2Y3F2barP1 | BSMQUARTIC | 8 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3F2PhiI2Y3F2barP2 | BSMQUARTIC | 9 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
 
 ## Mass matrices
 
@@ -57,10 +64,3 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 \mathrm{PhiI2Y3q0F2\_I} & \frac{v^{2} \left(- 2 \sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2}} + 3 \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2barP1}} - \sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2barP2}}\right)}{12} & \frac{v^{2} \left(- 2 \sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2}} + 3 \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2barP1}} - \sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3F1PhiI2Y3F2barP2}}\right)}{12} & - \frac{\sqrt{3} \mathrm{Im}\,\lambda_{\mathrm{PhiI2Y3F2PhiI2Y3F2}} v^{2}}{3} & M_{\mathrm{PhiI2Y3F2}}^{2} - \frac{\sqrt{3} \mathrm{Re}\,\lambda_{\mathrm{PhiI2Y3F2PhiI2Y3F2}} v^{2}}{3} + \frac{\lambda_{\mathrm{PhiI2Y3F2PhiI2Y3F2barP1}} v^{2}}{4} - \frac{\sqrt{3} \lambda_{\mathrm{PhiI2Y3F2PhiI2Y3F2barP2}} v^{2}}{12} \\
 \end{array}
 ```
-
-## Multiplets
-
-| multiplet | spin | SU(2) | Y | color | global charges |
-| --- | --- | --- | --- | --- | --- |
-| PhiI2Y3F1 | Scalar | 2 | 1/2 | 1 | () |
-| PhiI2Y3F2 | Scalar | 2 | 1/2 | 1 | () |

@@ -4,48 +4,42 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | spin | charge | mass (input) |
-| --- | --- | --- | --- | --- |
-| T1 | 1000006 | complex scalar | 2/3 | 1.00E+03 [GeV] |
-| X1 | 1000022 | Majorana fermion | 0 | 2.00E+02 [GeV] |
+| particle | PDG | class | charge |
+| --- | --- | --- | --- |
+| T1 | 1000006 | complex scalar | 2/3 |
+| X1 | 1000022 | Majorana fermion | 0 |
 
-## Input parameters
-
-| parameter | block | key | type | appears on block |
-| --- | --- | --- | --- | --- |
-| MChiI1Y0 | BSMMASS | 1 | mass | MASS |
-| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS |
-| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - |
-| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - |
-| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - |
-| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA | 2 | Im yukawa | - |
-| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA | 3 | Re yukawa | - |
-| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA | 3 | Im yukawa | - |
-| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC | 1 | quartic | MASS |
-
-## Mass matrices
-
-### UMixCT1: complex scalar, single state → T1
-
-```math
-\begin{array}{c|c}
- & \mathrm{PhiC3I1Y4B1q2} \\ \hline
-\mathrm{PhiC3I1Y4B1q2bar} & M_{\mathrm{PhiC3I1Y4B1}}^{2} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2} \\
-\end{array}
-```
-
-### UMixMX1: Majorana fermion, single state → X1
-
-```math
-\begin{array}{c|c}
- & \mathrm{ChiI1Y0q0} \\ \hline
-\mathrm{ChiI1Y0q0} & M_{\mathrm{ChiI1Y0}} \\
-\end{array}
-```
-
-## Multiplets
+## Flavor eigenstates
 
 | multiplet | spin | SU(2) | Y | color | global charges |
 | --- | --- | --- | --- | --- | --- |
 | PhiC3I1Y4B1 | Scalar | 1 | 2/3 | 3 | (B=1/3) |
 | ChiI1Y0Lw | LH WeylSpinor | 1 | 0 | 1 | (B=0) |
+
+## Input parameters
+
+| parameter | block | key | type | affects block(s) | unit |
+| --- | --- | --- | --- | --- | --- |
+| MChiI1Y0 | BSMMASS | 1 | mass | MASS | GeV |
+| MPhiC3I1Y4B1 | BSMMASS | 2 | mass² | MASS | GeV |
+| RzPhiC3I1Y4B1ChiI1Y0uRbar | BSMYUKAWA | 1 | Re yukawa | - | unitless |
+| IzPhiC3I1Y4B1ChiI1Y0uRbar | IMBSMYUKAWA | 1 | Im yukawa | - | unitless |
+| RzPhiC3I1Y4B1ChiI1Y0cRbar | BSMYUKAWA | 2 | Re yukawa | - | unitless |
+| IzPhiC3I1Y4B1ChiI1Y0cRbar | IMBSMYUKAWA | 2 | Im yukawa | - | unitless |
+| RzPhiC3I1Y4B1ChiI1Y0tRbar | BSMYUKAWA | 3 | Re yukawa | - | unitless |
+| IzPhiC3I1Y4B1ChiI1Y0tRbar | IMBSMYUKAWA | 3 | Im yukawa | - | unitless |
+| lambdaPhiC3I1Y4B1PhiC3I1Y4B1bar | BSMQUARTIC | 1 | quartic | MASS | unitless |
+
+## Mass matrices
+
+### T1: complex scalar, alone in its block
+
+```math
+-\mathcal{L} \supset \left(M_{\mathrm{PhiC3I1Y4B1}}^{2} + \frac{\lambda_{\mathrm{PhiC3I1Y4B1PhiC3I1Y4B1bar}} v^{2}}{2}\right)\,\mathrm{PhiC3I1Y4B1q2bar}\,\mathrm{PhiC3I1Y4B1q2}
+```
+
+### X1: Majorana fermion, alone in its block
+
+```math
+-\mathcal{L} \supset \frac{1}{2}\,M_{\mathrm{ChiI1Y0}}\,\mathrm{ChiI1Y0q0}\,\mathrm{ChiI1Y0q0} + \mathrm{h.c.}
+```

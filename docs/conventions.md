@@ -2,7 +2,8 @@
 
 The conventions of the models `uvbuilder build` writes and of the masses and mixing
 matrices `fill_param_card.py` computes. Each model report (`<model>.md`) lists the model's
-states, input parameters and mass matrices; this file explains them.
+mass and flavor eigenstates, input parameters (with their units) and mass matrices; this
+file explains them.
 
 ## Mass terms
 
@@ -87,7 +88,10 @@ and negative inputs are absorbed into the mass eigenstates:
   a warning, since their mixing matrix is then not unique.
 - A state alone in its block has mass $|M|$ (fermions) or $\sqrt{M^2}$ (scalars); for
   fermions the sign of $M$ goes into the phase $P$ above. Its param_card entry is only
-  its MASS.
+  its MASS. It has no mixing matrix, so the report writes its mass term,
+  $-\mathcal{L} \supset m\,\phi^*\phi$ (complex scalar), $\frac12 m\,\rho\rho$ (real scalar),
+  $m\,\psi\chi + \mathrm{h.c.}$ (Dirac) or $\frac12 m\,\psi\psi + \mathrm{h.c.}$ (Majorana), with $m$
+  its $1\times1$ mass matrix ($M^2$ for scalars).
 - The param_card block of a mixing matrix is its name in capitals (`UMIX...`), with the
   imaginary parts in `IMUMIX...`; Dirac blocks have two matrices, $U$ and $V$.
 - A neutral complex scalar $\Phi$ mixing with real states is written in the real basis

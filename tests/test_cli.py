@@ -215,3 +215,15 @@ def test_report_writes_real_scalar_blocks_in_the_card_entries():
     assert ': real scalar, orthogonal' in report and '| mass² |' in report
     # mu = Rmu + i Imu, no conjugate left
     assert r'\overline' not in report and r'\mathrm{Im}\,\mu_{\mathrm{PhiI1Y0PhiI2Y3}} v' in report
+
+
+def test_report_writes_a_lone_state_as_its_mass_term():
+    from uvbuilder.report import model_report
+    from tests.test_fill_script import EXAMPLES, _models
+    report = model_report(_models(EXAMPLES / 'stop')['stop_1'])
+    assert '### T1: Dirac fermion, alone in its block' in report and 'UMix' not in report
+    assert (r'-\mathcal{L} \supset \frac{1}{2}\,\left(M_{\mathrm{PhiI1Y0}}^{2} + '
+            r'\lambda_{\mathrm{PhiI1Y0PhiI1Y0}} v^{2}\right)\,\mathrm{PhiI1Y0q0}\,\mathrm{PhiI1Y0q0}') in report
+    # flavor eigenstates right after the mass eigenstates; units last
+    assert report.index('## Mass eigenstates') < report.index('## Flavor eigenstates') < report.index('## Input parameters')
+    assert '| affects block(s) | unit |' in report and '| Re yukawa | - | unitless |' in report

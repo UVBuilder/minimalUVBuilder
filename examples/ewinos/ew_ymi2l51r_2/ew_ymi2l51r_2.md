@@ -4,33 +4,41 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 
 ## Mass eigenstates
 
-| particle | PDG | spin | charge | mass (input) |
-| --- | --- | --- | --- | --- |
-| N1 | 1000022 | real scalar | 0 | 2.57E+02 [GeV] |
-| N2 | 1000023 | real scalar | 0 | 6.17E+02 [GeV] |
-| C1 | 1000024 | complex scalar | 1 | 6.18E+02 [GeV] |
-| N3 | 1000025 | real scalar | 0 | 1.64E+03 [GeV] |
-| N4 | 1000035 | real scalar | 0 | 1.64E+03 [GeV] |
-| C2 | 1000037 | complex scalar | 1 | 1.64E+03 [GeV] |
+| particle | PDG | class | charge |
+| --- | --- | --- | --- |
+| N1 | 1000022 | real scalar | 0 |
+| N2 | 1000023 | real scalar | 0 |
+| C1 | 1000024 | complex scalar | 1 |
+| N3 | 1000025 | real scalar | 0 |
+| N4 | 1000035 | real scalar | 0 |
+| C2 | 1000037 | complex scalar | 1 |
+
+## Flavor eigenstates
+
+| multiplet | spin | SU(2) | Y | color | global charges |
+| --- | --- | --- | --- | --- | --- |
+| PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
+| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
+| PhiI3Y0 | Scalar | 3 | 0 | 1 | () |
 
 ## Input parameters
 
-| parameter | block | key | type | appears on block |
-| --- | --- | --- | --- | --- |
-| MPhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 |
-| MPhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| MPhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 |
-| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 |
-| RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| ImuPhiI2Y3PhiI3Y0 | IMBSMTRILINEAR | 2 | Im trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC | 1 | quartic | MASS, UMIXRN1N2N3N4 |
-| lambdaPhiI1Y0PhiI3Y0 | BSMQUARTIC | 2 | quartic | MASS, UMIXRN1N2N3N4 |
-| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 3 | Re quartic | MASS, UMIXRN1N2N3N4 |
-| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 3 | Im quartic | MASS, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 4 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 5 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
-| lambdaPhiI3Y0PhiI3Y0 | BSMQUARTIC | 6 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 |
+| parameter | block | key | type | affects block(s) | unit |
+| --- | --- | --- | --- | --- | --- |
+| MPhiI1Y0 | BSMMASS | 1 | mass² | MASS, UMIXRN1N2N3N4 | GeV |
+| MPhiI2Y3 | BSMMASS | 2 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| MPhiI3Y0 | BSMMASS | 3 | mass² | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| RmuPhiI1Y0PhiI2Y3 | BSMTRILINEAR | 1 | Re trilinear | MASS, UMIXRN1N2N3N4 | GeV |
+| ImuPhiI1Y0PhiI2Y3 | IMBSMTRILINEAR | 1 | Im trilinear | MASS, UMIXRN1N2N3N4 | GeV |
+| RmuPhiI2Y3PhiI3Y0 | BSMTRILINEAR | 2 | Re trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| ImuPhiI2Y3PhiI3Y0 | IMBSMTRILINEAR | 2 | Im trilinear | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | GeV |
+| lambdaPhiI1Y0PhiI1Y0 | BSMQUARTIC | 1 | quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI1Y0PhiI3Y0 | BSMQUARTIC | 2 | quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| RlambdaPhiI2Y3PhiI2Y3 | BSMQUARTIC | 3 | Re quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| IlambdaPhiI2Y3PhiI2Y3 | IMBSMQUARTIC | 3 | Im quartic | MASS, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3PhiI2Y3barP1 | BSMQUARTIC | 4 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI2Y3PhiI2Y3barP2 | BSMQUARTIC | 5 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
+| lambdaPhiI3Y0PhiI3Y0 | BSMQUARTIC | 6 | quartic | MASS, UMIXCC1C2, UMIXRN1N2N3N4 | unitless |
 
 ## Mass matrices
 
@@ -55,11 +63,3 @@ Inputs for `fill_param_card.py`. Conventions: `docs/conventions.md` (uvbuilder r
 \mathrm{PhiI3Y0q0} & - \frac{\sqrt{6} \lambda_{\mathrm{PhiI1Y0PhiI3Y0}} v^{2}}{12} & - \frac{\sqrt{6} \mathrm{Re}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & \frac{\sqrt{6} \mathrm{Im}\,\mu_{\mathrm{PhiI2Y3PhiI3Y0}} v}{6} & M_{\mathrm{PhiI3Y0}}^{2} - \frac{\sqrt{6} \lambda_{\mathrm{PhiI3Y0PhiI3Y0}} v^{2}}{6} \\
 \end{array}
 ```
-
-## Multiplets
-
-| multiplet | spin | SU(2) | Y | color | global charges |
-| --- | --- | --- | --- | --- | --- |
-| PhiI1Y0 | Scalar | 1 | 0 | 1 | () |
-| PhiI2Y3 | Scalar | 2 | 1/2 | 1 | () |
-| PhiI3Y0 | Scalar | 3 | 0 | 1 | () |

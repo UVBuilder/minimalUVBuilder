@@ -15,6 +15,12 @@ KIND = {'MajoranaSpinor': 'Majorana fermion', 'DiracSpinor': 'Dirac fermion',
         'RealScalar': 'real scalar', 'ComplexScalar': 'complex scalar'}
 DIAGONALIZATION = {'MajoranaSpinor': 'Takagi', 'DiracSpinor': 'SVD',
                    'RealScalar': 'orthogonal', 'ComplexScalar': 'unitary'}
+UNIT = {'mass': 'GeV', 'mass²': 'GeV', 'trilinear': 'GeV', 'yukawa': 'unitless', 'quartic': 'unitless'}
+# -L of a state alone in its block, from its 1x1 mass matrix m (conventions.md, Mass matrices)
+MASS_TERM = {'MajoranaSpinor': r'\frac{{1}}{{2}}\,{m}\,{row}\,{column} + \mathrm{{h.c.}}',
+             'DiracSpinor': r'{m}\,{row}\,{column} + \mathrm{{h.c.}}',
+             'RealScalar': r'\frac{{1}}{{2}}\,{m}\,{row}\,{column}',
+             'ComplexScalar': r'{m}\,{row}\,{column}'}
 
 
 def _mathrm(name) -> str:
@@ -60,6 +66,15 @@ def _matrix_latex(M, rows, columns, names) -> list:
     return ['```math'] + lines + [r'\end{array}', '```']
 
 
+def _mass_term_latex(block_type, m, row, column, names) -> list:
+    '''-L of a state alone in its block: its 1x1 mass matrix m times its two fields.'''
+    entry = sp.latex(m, symbol_names=names)
+    if isinstance(m, sp.Add):
+        entry = r'\left(' + entry + r'\right)'
+    term = MASS_TERM[block_type].format(m=entry, row=_mathrm(str(row)), column=_mathrm(str(column)))
+    return ['```math', r'-\mathcal{L} \supset ' + term, '```']
+
+
 def _table(rows, header) -> list:
     '''Markdown table.'''
     line = lambda r: '| ' + ' | '.join(r) + ' |'
@@ -86,8 +101,9 @@ def _card_blocks(key, block) -> list:
 
 
 def model_report(fr_model) -> str:
-    '''Markdown report of the model: mass eigenstates, input parameters (param_card block
-    and key, type, the blocks they appear on), mass matrices in LaTeX and multiplets.'''
+    '''Markdown report of the model: mass eigenstates, multiplets (flavor eigenstates), input
+    parameters (param_card block and key, type, the blocks they affect, unit), and the mass
+    matrices in LaTeX (for a state alone in its block, its mass term).'''
     mm = fr_model.multiplet_model
     label = lambda q: fr_model.renames['particle'].get(q.label, q.label)
     # where a coupling enters with its conjugate (real scalar blocks), the matrix is written
@@ -100,18 +116,23 @@ def model_report(fr_model) -> str:
            '`docs/conventions.md` (uvbuilder repository).', '', '## Mass eigenstates', '']
     kind = {q: KIND[b.type] for (b, *_), _ in blocks.values() for q in b.particles}
     states = sorted(kind, key=lambda q: q.pdg)
-    out += _table([[label(q), str(q.pdg), kind[q], str(q.eCharge), f'{q.mass}'] for q in states],
-                  ['particle', 'PDG', 'spin', 'charge', 'mass (input)']) + ['']
-    # the param_card blocks (masses, mixing matrices) each parameter appears on
+    out += _table([[label(q), str(q.pdg), kind[q], str(q.eCharge)] for q in states],
+                  ['particle', 'PDG', 'class', 'charge']) + ['']
+    out += ['## Flavor eigenstates', '']
+    out += _table([[m.fr_symbol(), str(m.rep.spin), str(m.rep.isospin.dim), str(m.rep.hypercharge),
+                    str(m.rep.colordim), str(m.rep.globalU1s)] for m in mm.non_conjugated_multiplets],
+                  ['multiplet', 'spin', 'SU(2)', 'Y', 'color', 'global charges']) + ['']
+    # the param_card blocks (masses, mixing matrices) each parameter affects
     appearing = {}
     for key, ((block, *_), M) in blocks.items():
         for s in M.free_symbols:
             appearing.setdefault(str(s), set()).update(_card_blocks(key, block))
     rows = [[p.name, p.block.upper(), str(p.order_block), _parameter_type(p),
-             ', '.join(sorted(appearing.get(p.name, set()) | appearing.get(p.base, set()))) or '-']
+             ', '.join(sorted(appearing.get(p.name, set()) | appearing.get(p.base, set()))) or '-',
+             UNIT[_parameter_type(p).split()[-1]]]
             for p in input_parameters(fr_model)]
     out += ['## Input parameters', ''] + _table(rows, ['parameter', 'block', 'key', 'type',
-                                                       'appears on block']) + ['']
+                                                       'affects block(s)', 'unit']) + ['']
     out += ['## Mass matrices', '']
     for key, (blocks_, M) in blocks.items():
         block = blocks_[0]
@@ -123,12 +144,12 @@ def model_report(fr_model) -> str:
             columns = [f.label for f in block.f_components]
         else:
             columns = rows_
-        how = DIAGONALIZATION[block.type] if block.dim > 1 else 'single state'
         states = ', '.join(label(q) for q in block.particles)
-        out += [f'### {key}: {KIND[block.type]}, {how} → {states}', '']
+        if block.dim == 1:
+            # a state alone in its block has no mixing matrix: its mass term instead
+            out += [f'### {states}: {KIND[block.type]}, alone in its block', '']
+            out += _mass_term_latex(block.type, M[0, 0], rows_[0], columns[0], names) + ['']
+            continue
+        out += [f'### {key}: {KIND[block.type]}, {DIAGONALIZATION[block.type]} → {states}', '']
         out += _matrix_latex(M, rows_, columns, names) + ['']
-    out += ['## Multiplets', '']
-    out += _table([[m.fr_symbol(), str(m.rep.spin), str(m.rep.isospin.dim), str(m.rep.hypercharge),
-                    str(m.rep.colordim), str(m.rep.globalU1s)] for m in mm.non_conjugated_multiplets],
-                  ['multiplet', 'spin', 'SU(2)', 'Y', 'color', 'global charges'])
-    return '\n'.join(out) + '\n'
+    return '\n'.join(out).rstrip('\n') + '\n'
