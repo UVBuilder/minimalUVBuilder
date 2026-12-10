@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Thu 10 Dec 2026 10:43:46
+# Date: Thu 10 Dec 2026 15:43:30
 
 
 from object_library import all_couplings, Coupling
@@ -227,7 +227,7 @@ GC_54 = Coupling(name = 'GC_54',
 
 GC_55 = Coupling(name = 'GC_55',
                  value = '-2*complex(0,1)*lambdaPhiI1Y0PhiI1Y0',
-                 order = {'QED':2})
+                 order = {'NP':1,'QED':1})
 
 GC_56 = Coupling(name = 'GC_56',
                  value = '(ee**2*complex(0,1))/(2.*sw**2)',
@@ -403,7 +403,7 @@ GC_98 = Coupling(name = 'GC_98',
 
 GC_99 = Coupling(name = 'GC_99',
                  value = '-2*complex(0,1)*lambdaPhiI1Y0PhiI1Y0*vev',
-                 order = {'QED':1})
+                 order = {'NP':1})
 
 GC_100 = Coupling(name = 'GC_100',
                   value = '-0.25*(ee**2*vev)/sw**2',
@@ -587,15 +587,15 @@ GC_144 = Coupling(name = 'GC_144',
 
 GC_145 = Coupling(name = 'GC_145',
                   value = '-(complex(0,1)*zChiC3I1Y4B1PhiI1Y0cRbar)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_146 = Coupling(name = 'GC_146',
                   value = '-(complex(0,1)*zChiC3I1Y4B1PhiI1Y0tRbar)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_147 = Coupling(name = 'GC_147',
                   value = '-(complex(0,1)*zChiC3I1Y4B1PhiI1Y0uRbar)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_148 = Coupling(name = 'GC_148',
                   value = '(ee*complex(0,1)*complexconjugate(CKM1x1))/(sw*cmath.sqrt(2))',
@@ -647,13 +647,13 @@ GC_159 = Coupling(name = 'GC_159',
 
 GC_160 = Coupling(name = 'GC_160',
                   value = '-(complex(0,1)*complexconjugate(zChiC3I1Y4B1PhiI1Y0cRbar))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_161 = Coupling(name = 'GC_161',
                   value = '-(complex(0,1)*complexconjugate(zChiC3I1Y4B1PhiI1Y0tRbar))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_162 = Coupling(name = 'GC_162',
                   value = '-(complex(0,1)*complexconjugate(zChiC3I1Y4B1PhiI1Y0uRbar))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 

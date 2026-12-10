@@ -79,7 +79,8 @@ its classes and indices, and are loaded together with it.
   - the SU(2) representations of dimension 3 to 10 (indices `SU2d3`, ..., `SU2d10`, with
     their generators) and the color sextet, so the generated files declare no gauge
     representations;
-  - no `NP` interaction order;
+  - the interaction order `NP` of the new couplings, in the hierarchy
+    `{QCD, 1}, {QED, 2}, {NP, 2}` (see [`docs/conventions.md`](docs/conventions.md#coupling-orders));
   - particle names, PDG codes, masses and SM parameters are those of `SM.fr`.
 - **Where it is used:** in FeynRules, `LoadModel["SMMod.fr", "<model>.fr"]` and
   `WriteUFO[LSM + LBSM, ...]`; by `uvbuilder build`, which reads it to map the

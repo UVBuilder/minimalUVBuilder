@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Wed 2 Dec 2026 09:43:03
+# Date: Thu 10 Dec 2026 15:42:52
 
 
 from object_library import all_couplings, Coupling
@@ -483,75 +483,75 @@ GC_118 = Coupling(name = 'GC_118',
 
 GC_119 = Coupling(name = 'GC_119',
                   value = '-(UMixMZ1Z2Z31x1*yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_120 = Coupling(name = 'GC_120',
                   value = '-(UMixMZ1Z2Z31x2*yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_121 = Coupling(name = 'GC_121',
                   value = '-(UMixMZ1Z2Z31x3*yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_122 = Coupling(name = 'GC_122',
                   value = 'PW1*UMixMZ1Z2Z31x1*yChiI1Y0ChiI2Ym3',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_123 = Coupling(name = 'GC_123',
                   value = 'PW1*UMixMZ1Z2Z31x2*yChiI1Y0ChiI2Ym3',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_124 = Coupling(name = 'GC_124',
                   value = 'PW1*UMixMZ1Z2Z31x3*yChiI1Y0ChiI2Ym3',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_125 = Coupling(name = 'GC_125',
                   value = 'complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_126 = Coupling(name = 'GC_126',
                   value = 'UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_127 = Coupling(name = 'GC_127',
                   value = '(complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_128 = Coupling(name = 'GC_128',
                   value = '(UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_129 = Coupling(name = 'GC_129',
                   value = 'complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_130 = Coupling(name = 'GC_130',
                   value = 'UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_131 = Coupling(name = 'GC_131',
                   value = '(complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_132 = Coupling(name = 'GC_132',
                   value = '(UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x1*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x1*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_133 = Coupling(name = 'GC_133',
                   value = '(complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_134 = Coupling(name = 'GC_134',
                   value = '(UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x2*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMZ1Z2Z31x2*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_135 = Coupling(name = 'GC_135',
                   value = 'complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_136 = Coupling(name = 'GC_136',
                   value = 'UMixMZ1Z2Z31x3*UMixMZ1Z2Z32x3*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMZ1Z2Z31x3*UMixMZ1Z2Z33x3*yChiI1Y0ChiI2Ym3*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_137 = Coupling(name = 'GC_137',
                   value = '-(ydo/cmath.sqrt(2))',
@@ -779,73 +779,73 @@ GC_192 = Coupling(name = 'GC_192',
 
 GC_193 = Coupling(name = 'GC_193',
                   value = 'complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_194 = Coupling(name = 'GC_194',
                   value = 'complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_195 = Coupling(name = 'GC_195',
                   value = 'complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(yChiI1Y0ChiI2Y3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_196 = Coupling(name = 'GC_196',
                   value = '-(complexconjugate(PW1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(yChiI1Y0ChiI2Ym3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_197 = Coupling(name = 'GC_197',
                   value = '-(complexconjugate(PW1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(yChiI1Y0ChiI2Ym3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_198 = Coupling(name = 'GC_198',
                   value = '-(complexconjugate(PW1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(yChiI1Y0ChiI2Ym3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_199 = Coupling(name = 'GC_199',
                   value = '-(complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_200 = Coupling(name = 'GC_200',
                   value = 'complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_201 = Coupling(name = 'GC_201',
                   value = '-((complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_202 = Coupling(name = 'GC_202',
                   value = '(complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_203 = Coupling(name = 'GC_203',
                   value = '-(complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_204 = Coupling(name = 'GC_204',
                   value = 'complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_205 = Coupling(name = 'GC_205',
                   value = '-((complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_206 = Coupling(name = 'GC_206',
                   value = '(complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x1)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_207 = Coupling(name = 'GC_207',
                   value = '-((complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_208 = Coupling(name = 'GC_208',
                   value = '(complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMZ1Z2Z31x2)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_209 = Coupling(name = 'GC_209',
                   value = '-(complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_210 = Coupling(name = 'GC_210',
                   value = 'complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z32x3)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMZ1Z2Z31x3)*complexconjugate(UMixMZ1Z2Z33x3)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 

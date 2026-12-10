@@ -27,7 +27,7 @@ M$ModelName = "sddm_2";
 M$Information = {
   Authors -> {"Andre Lessa", "Lucas Heck"},
   Version -> "1.0",
-  Date    -> "30.11.2026"
+  Date    -> "10.12.2026"
 };
 
 FeynmanGauge = True;
@@ -102,14 +102,14 @@ M$Parameters = {
     ParameterType    -> Internal,
     Value            -> RyChiI1Y0ChiI2Y3 + I*IyChiI1Y0ChiI2Y3,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Yukawa coupling ChiI1Y0 ChiI2Y3 Phibar"
   },
   yChiI1Y0ChiI2Ym3 == {
     ParameterType    -> Internal,
     Value            -> RyChiI1Y0ChiI2Ym3 + I*IyChiI1Y0ChiI2Ym3,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Yukawa coupling ChiI1Y0 ChiI2Ym3 Phi"
   },
 

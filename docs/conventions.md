@@ -112,6 +112,18 @@ and negative inputs are absorbed into the mass eigenstates:
   is $y_{\mathrm{ChiI1Y0ChiI2Y3}}$, and the rows and columns are the gauge components of
   the FeynRules model.
 
+## Coupling orders
+
+Every coupling of the new fields has the interaction order `NP` = 1, so that in MadGraph5
+`NP` counts the new vertices: `NP=0` keeps only the gauge interactions of the new states
+(mixing included), `NP<=2` up to two new vertices. The quartic couplings with two Higgs
+fields also have `QED` = 1: the vev has `QED` = -1 in `SMMod.fr`, so their vertex with one
+Higgs leg has `NP` = 1, `QED` = 0. Mass terms have no order.
+
+The hierarchy is `{QCD, 1}, {QED, 2}, {NP, 2}`: by default MadGraph5 keeps the diagrams of
+lowest weight, so a new exchange competing with QCD, e.g. the t-channel X1 in
+`p p > t1 t1~`, needs `NP<=2`.
+
 ## Names
 
 ### Field names

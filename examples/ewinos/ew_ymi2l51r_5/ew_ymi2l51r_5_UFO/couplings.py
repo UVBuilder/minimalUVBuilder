@@ -1,6 +1,6 @@
 # This file was automatically created by FeynRules 2.3.49
 # Mathematica version: 14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)
-# Date: Wed 2 Dec 2026 09:49:21
+# Date: Thu 10 Dec 2026 15:41:40
 
 
 from object_library import all_couplings, Coupling
@@ -471,179 +471,179 @@ GC_115 = Coupling(name = 'GC_115',
 
 GC_116 = Coupling(name = 'GC_116',
                   value = '-(UMixDC1C21x1*UMixMN1N2N3N41x1*yChiI1Y0ChiI2Y3) - (UMixDC1C22x1*UMixMN1N2N3N42x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x1*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_117 = Coupling(name = 'GC_117',
                   value = '-(UMixDC1C21x2*UMixMN1N2N3N41x1*yChiI1Y0ChiI2Y3) - (UMixDC1C22x2*UMixMN1N2N3N42x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x2*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_118 = Coupling(name = 'GC_118',
                   value = '-(UMixDC1C21x1*UMixMN1N2N3N41x2*yChiI1Y0ChiI2Y3) - (UMixDC1C22x1*UMixMN1N2N3N42x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x1*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_119 = Coupling(name = 'GC_119',
                   value = '-(UMixDC1C21x2*UMixMN1N2N3N41x2*yChiI1Y0ChiI2Y3) - (UMixDC1C22x2*UMixMN1N2N3N42x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x2*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_120 = Coupling(name = 'GC_120',
                   value = '-(UMixDC1C21x1*UMixMN1N2N3N41x3*yChiI1Y0ChiI2Y3) - (UMixDC1C22x1*UMixMN1N2N3N42x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x1*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_121 = Coupling(name = 'GC_121',
                   value = '-(UMixDC1C21x2*UMixMN1N2N3N41x3*yChiI1Y0ChiI2Y3) - (UMixDC1C22x2*UMixMN1N2N3N42x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x2*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_122 = Coupling(name = 'GC_122',
                   value = '-(UMixDC1C21x1*UMixMN1N2N3N41x4*yChiI1Y0ChiI2Y3) - (UMixDC1C22x1*UMixMN1N2N3N42x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x1*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_123 = Coupling(name = 'GC_123',
                   value = '-(UMixDC1C21x2*UMixMN1N2N3N41x4*yChiI1Y0ChiI2Y3) - (UMixDC1C22x2*UMixMN1N2N3N42x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (UMixDC1C21x2*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_124 = Coupling(name = 'GC_124',
                   value = 'UMixMN1N2N3N41x1*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMN1N2N3N41x1*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (UMixMN1N2N3N42x1*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) - (UMixMN1N2N3N43x1*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_125 = Coupling(name = 'GC_125',
                   value = 'complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x1*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (complex(0,1)*UMixMN1N2N3N43x1*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_126 = Coupling(name = 'GC_126',
                   value = '(UMixMN1N2N3N41x2*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x2*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x2*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x1*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x2*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x1*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_127 = Coupling(name = 'GC_127',
                   value = '(complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x2*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x1*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x2*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x1*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_128 = Coupling(name = 'GC_128',
                   value = 'UMixMN1N2N3N41x2*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMN1N2N3N41x2*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (UMixMN1N2N3N42x2*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) - (UMixMN1N2N3N43x2*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_129 = Coupling(name = 'GC_129',
                   value = 'complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x2*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (complex(0,1)*UMixMN1N2N3N43x2*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_130 = Coupling(name = 'GC_130',
                   value = '(UMixMN1N2N3N41x3*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x3*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x3*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x1*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x3*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x1*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_131 = Coupling(name = 'GC_131',
                   value = '(complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x3*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x1*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x3*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x1*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_132 = Coupling(name = 'GC_132',
                   value = '(UMixMN1N2N3N41x3*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x2*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x3*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x2*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x3*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x2*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x3*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x2*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_133 = Coupling(name = 'GC_133',
                   value = '(complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x3*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x2*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x3*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x2*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_134 = Coupling(name = 'GC_134',
                   value = 'UMixMN1N2N3N41x3*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMN1N2N3N41x3*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (UMixMN1N2N3N42x3*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) - (UMixMN1N2N3N43x3*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_135 = Coupling(name = 'GC_135',
                   value = 'complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x3*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (complex(0,1)*UMixMN1N2N3N43x3*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_136 = Coupling(name = 'GC_136',
                   value = '(UMixMN1N2N3N41x4*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x4*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x1*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x4*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x1*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x4*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x1*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_137 = Coupling(name = 'GC_137',
                   value = '(complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N42x1*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N43x1*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x1*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x4*UMixMN1N2N3N44x1*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x1*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x4*UMixMN1N2N3N44x1*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x1*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_138 = Coupling(name = 'GC_138',
                   value = '(UMixMN1N2N3N41x4*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x2*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x4*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x2*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x4*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x2*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x4*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x2*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_139 = Coupling(name = 'GC_139',
                   value = '(complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N42x2*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N43x2*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x2*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x4*UMixMN1N2N3N44x2*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x2*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x4*UMixMN1N2N3N44x2*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x2*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_140 = Coupling(name = 'GC_140',
                   value = '(UMixMN1N2N3N41x4*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x3*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (UMixMN1N2N3N41x4*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N41x3*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (UMixMN1N2N3N42x4*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (UMixMN1N2N3N42x3*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x4*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) - (UMixMN1N2N3N43x3*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_141 = Coupling(name = 'GC_141',
                   value = '(complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N42x3*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N43x3*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) - (complex(0,1)*UMixMN1N2N3N41x3*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3)/cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x4*UMixMN1N2N3N44x3*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N42x3*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x4*UMixMN1N2N3N44x3*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3)) + (complex(0,1)*UMixMN1N2N3N43x3*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_142 = Coupling(name = 'GC_142',
                   value = 'UMixMN1N2N3N41x4*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3*cmath.sqrt(2) + UMixMN1N2N3N41x4*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (UMixMN1N2N3N42x4*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) - (UMixMN1N2N3N43x4*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_143 = Coupling(name = 'GC_143',
                   value = 'complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N42x4*yChiI1Y0ChiI2Y3*cmath.sqrt(2) - complex(0,1)*UMixMN1N2N3N41x4*UMixMN1N2N3N43x4*yChiI1Y0ChiI2Ym3*cmath.sqrt(2) + (complex(0,1)*UMixMN1N2N3N42x4*UMixMN1N2N3N44x4*yChiI2Y3ChiI3Y0)/cmath.sqrt(3) + (complex(0,1)*UMixMN1N2N3N43x4*UMixMN1N2N3N44x4*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_144 = Coupling(name = 'GC_144',
                   value = '-((complex(0,1)*UMixDC1C21x1*VMixDC1C22x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) - (complex(0,1)*UMixDC1C22x1*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_145 = Coupling(name = 'GC_145',
                   value = '-((UMixDC1C21x1*VMixDC1C22x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) + (UMixDC1C22x1*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_146 = Coupling(name = 'GC_146',
                   value = '-((complex(0,1)*UMixDC1C21x2*VMixDC1C22x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) - (complex(0,1)*UMixDC1C22x2*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_147 = Coupling(name = 'GC_147',
                   value = '-((UMixDC1C21x2*VMixDC1C22x1*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) + (UMixDC1C22x2*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_148 = Coupling(name = 'GC_148',
                   value = '-((complex(0,1)*UMixDC1C21x1*VMixDC1C22x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) - (complex(0,1)*UMixDC1C22x1*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_149 = Coupling(name = 'GC_149',
                   value = '-((UMixDC1C21x1*VMixDC1C22x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) + (UMixDC1C22x1*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_150 = Coupling(name = 'GC_150',
                   value = '-((complex(0,1)*UMixDC1C21x2*VMixDC1C22x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) - (complex(0,1)*UMixDC1C22x2*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_151 = Coupling(name = 'GC_151',
                   value = '-((UMixDC1C21x2*VMixDC1C22x2*yChiI2Y3ChiI3Y0)/cmath.sqrt(6)) + (UMixDC1C22x2*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_152 = Coupling(name = 'GC_152',
                   value = 'UMixMN1N2N3N41x1*VMixDC1C21x1*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x1*VMixDC1C22x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x1*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_153 = Coupling(name = 'GC_153',
                   value = 'UMixMN1N2N3N41x2*VMixDC1C21x1*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x2*VMixDC1C22x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x2*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_154 = Coupling(name = 'GC_154',
                   value = 'UMixMN1N2N3N41x3*VMixDC1C21x1*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x3*VMixDC1C22x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x3*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_155 = Coupling(name = 'GC_155',
                   value = 'UMixMN1N2N3N41x4*VMixDC1C21x1*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x4*VMixDC1C22x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x4*VMixDC1C21x1*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_156 = Coupling(name = 'GC_156',
                   value = 'UMixMN1N2N3N41x1*VMixDC1C21x2*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x1*VMixDC1C22x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x1*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_157 = Coupling(name = 'GC_157',
                   value = 'UMixMN1N2N3N41x2*VMixDC1C21x2*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x2*VMixDC1C22x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x2*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_158 = Coupling(name = 'GC_158',
                   value = 'UMixMN1N2N3N41x3*VMixDC1C21x2*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x3*VMixDC1C22x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x3*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_159 = Coupling(name = 'GC_159',
                   value = 'UMixMN1N2N3N41x4*VMixDC1C21x2*yChiI1Y0ChiI2Ym3 - (UMixMN1N2N3N43x4*VMixDC1C22x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(3) + (UMixMN1N2N3N44x4*VMixDC1C21x2*yChiI2Ym3ChiI3Y0)/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_160 = Coupling(name = 'GC_160',
                   value = '-(ydo/cmath.sqrt(2))',
@@ -1047,177 +1047,177 @@ GC_259 = Coupling(name = 'GC_259',
 
 GC_260 = Coupling(name = 'GC_260',
                   value = 'complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_261 = Coupling(name = 'GC_261',
                   value = 'complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x2)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_262 = Coupling(name = 'GC_262',
                   value = 'complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_263 = Coupling(name = 'GC_263',
                   value = 'complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x2)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_264 = Coupling(name = 'GC_264',
                   value = 'complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_265 = Coupling(name = 'GC_265',
                   value = 'complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x2)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_266 = Coupling(name = 'GC_266',
                   value = 'complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x1)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_267 = Coupling(name = 'GC_267',
                   value = 'complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(yChiI1Y0ChiI2Y3) + (complexconjugate(UMixDC1C22x2)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixDC1C21x2)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_268 = Coupling(name = 'GC_268',
                   value = 'complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_269 = Coupling(name = 'GC_269',
                   value = '-(complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_270 = Coupling(name = 'GC_270',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_271 = Coupling(name = 'GC_271',
                   value = '-((complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_272 = Coupling(name = 'GC_272',
                   value = 'complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_273 = Coupling(name = 'GC_273',
                   value = '-(complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_274 = Coupling(name = 'GC_274',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_275 = Coupling(name = 'GC_275',
                   value = '-((complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_276 = Coupling(name = 'GC_276',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_277 = Coupling(name = 'GC_277',
                   value = '-((complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_278 = Coupling(name = 'GC_278',
                   value = 'complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_279 = Coupling(name = 'GC_279',
                   value = '-(complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_280 = Coupling(name = 'GC_280',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_281 = Coupling(name = 'GC_281',
                   value = '-((complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x1)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_282 = Coupling(name = 'GC_282',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_283 = Coupling(name = 'GC_283',
                   value = '-((complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x2)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_284 = Coupling(name = 'GC_284',
                   value = '(complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complex(0,1)*complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_285 = Coupling(name = 'GC_285',
                   value = '-((complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2)) - (complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3))/cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) - (complexconjugate(UMixMN1N2N3N42x3)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3)) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/(2.*cmath.sqrt(3))',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_286 = Coupling(name = 'GC_286',
                   value = 'complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2) - complex(0,1)*complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) + (complex(0,1)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complex(0,1)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_287 = Coupling(name = 'GC_287',
                   value = '-(complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(yChiI1Y0ChiI2Y3)*cmath.sqrt(2)) - complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(yChiI1Y0ChiI2Ym3)*cmath.sqrt(2) - (complexconjugate(UMixMN1N2N3N42x4)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(3) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_288 = Coupling(name = 'GC_288',
                   value = '(complexconjugate(UMixDC1C21x1)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6) - (complexconjugate(UMixDC1C22x1)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_289 = Coupling(name = 'GC_289',
                   value = '-((complex(0,1)*complexconjugate(UMixDC1C21x1)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)) - (complex(0,1)*complexconjugate(UMixDC1C22x1)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_290 = Coupling(name = 'GC_290',
                   value = '(complexconjugate(UMixDC1C21x2)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6) - (complexconjugate(UMixDC1C22x2)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_291 = Coupling(name = 'GC_291',
                   value = '-((complex(0,1)*complexconjugate(UMixDC1C21x2)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)) - (complex(0,1)*complexconjugate(UMixDC1C22x2)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_292 = Coupling(name = 'GC_292',
                   value = '(complexconjugate(UMixDC1C21x1)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6) - (complexconjugate(UMixDC1C22x1)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_293 = Coupling(name = 'GC_293',
                   value = '-((complex(0,1)*complexconjugate(UMixDC1C21x1)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)) - (complex(0,1)*complexconjugate(UMixDC1C22x1)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_294 = Coupling(name = 'GC_294',
                   value = '(complexconjugate(UMixDC1C21x2)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6) - (complexconjugate(UMixDC1C22x2)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_295 = Coupling(name = 'GC_295',
                   value = '-((complex(0,1)*complexconjugate(UMixDC1C21x2)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Y3ChiI3Y0))/cmath.sqrt(6)) - (complex(0,1)*complexconjugate(UMixDC1C22x2)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_296 = Coupling(name = 'GC_296',
                   value = '-(complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_297 = Coupling(name = 'GC_297',
                   value = '-(complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_298 = Coupling(name = 'GC_298',
                   value = '-(complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_299 = Coupling(name = 'GC_299',
                   value = '-(complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(VMixDC1C22x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(VMixDC1C21x1)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_300 = Coupling(name = 'GC_300',
                   value = '-(complexconjugate(UMixMN1N2N3N41x1)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x1)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x1)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_301 = Coupling(name = 'GC_301',
                   value = '-(complexconjugate(UMixMN1N2N3N41x2)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x2)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x2)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_302 = Coupling(name = 'GC_302',
                   value = '-(complexconjugate(UMixMN1N2N3N41x3)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x3)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x3)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 
 GC_303 = Coupling(name = 'GC_303',
                   value = '-(complexconjugate(UMixMN1N2N3N41x4)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI1Y0ChiI2Ym3)) + (complexconjugate(UMixMN1N2N3N43x4)*complexconjugate(VMixDC1C22x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(3) - (complexconjugate(UMixMN1N2N3N44x4)*complexconjugate(VMixDC1C21x2)*complexconjugate(yChiI2Ym3ChiI3Y0))/cmath.sqrt(6)',
-                  order = {'QED':1})
+                  order = {'NP':1})
 

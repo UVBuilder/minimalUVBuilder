@@ -117,21 +117,21 @@ M$Parameters = {
     ParameterType    -> Internal,
     Value            -> RzChiC3I1Y4B1PhiI1Y0uRbar + I*IzChiC3I1Y4B1PhiI1Y0uRbar,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Yukawa coupling PhiI1Y0 ChiC3I1Y4B1 uRbar"
   },
   zChiC3I1Y4B1PhiI1Y0cRbar == {
     ParameterType    -> Internal,
     Value            -> RzChiC3I1Y4B1PhiI1Y0cRbar + I*IzChiC3I1Y4B1PhiI1Y0cRbar,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Yukawa coupling PhiI1Y0 ChiC3I1Y4B1 cRbar"
   },
   zChiC3I1Y4B1PhiI1Y0tRbar == {
     ParameterType    -> Internal,
     Value            -> RzChiC3I1Y4B1PhiI1Y0tRbar + I*IzChiC3I1Y4B1PhiI1Y0tRbar,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Yukawa coupling PhiI1Y0 ChiC3I1Y4B1 tRbar"
   },
 
@@ -142,7 +142,7 @@ M$Parameters = {
     OrderBlock       -> 1,
     Value            -> 1,
     ComplexParameter -> False,
-    InteractionOrder -> {QED, 2},
+    InteractionOrder -> {{NP, 1}, {QED, 1}},
     Description      -> "Quartic coupling PhiI1Y0 PhiI1Y0 Phibar Phi"
   },
 

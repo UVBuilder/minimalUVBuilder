@@ -155,7 +155,7 @@ Do[With[{gen = Symbol["TSU2d" <> ToString[dim]], dd = dim},
 (* ***  (as used by mg5)  *** *)
 (* ************************** *)
 
-M$InteractionOrderHierarchy = {  {QCD, 2}, {QED,3} };
+M$InteractionOrderHierarchy = {  {QCD, 1}, {QED, 2}, {NP, 2} };
 
 
 (* ************************** *)

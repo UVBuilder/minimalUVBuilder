@@ -85,7 +85,7 @@ M$Parameters = {
     ParameterType    -> Internal,
     Value            -> RmuPhiI1Y0PhiI2Y3 + I*ImuPhiI1Y0PhiI2Y3,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 1},
+    InteractionOrder -> {NP, 1},
     Description      -> "Trilinear coupling PhiI1Y0 PhiI2Y3 Phibar"
   },
 
@@ -96,7 +96,7 @@ M$Parameters = {
     OrderBlock       -> 1,
     Value            -> 1,
     ComplexParameter -> False,
-    InteractionOrder -> {QED, 2},
+    InteractionOrder -> {{NP, 1}, {QED, 1}},
     Description      -> "Quartic coupling PhiI1Y0 PhiI1Y0 Phibar Phi"
   },
   RlambdaPhiI2Y3PhiI2Y3 == {
@@ -121,7 +121,7 @@ M$Parameters = {
     OrderBlock       -> 3,
     Value            -> 1,
     ComplexParameter -> False,
-    InteractionOrder -> {QED, 2},
+    InteractionOrder -> {{NP, 1}, {QED, 1}},
     Description      -> "Quartic coupling PhiI2Y3bar PhiI2Y3 Phibar Phi (SU(2) invariant P1)"
   },
   lambdaPhiI2Y3PhiI2Y3barP2 == {
@@ -130,7 +130,7 @@ M$Parameters = {
     OrderBlock       -> 4,
     Value            -> 1,
     ComplexParameter -> False,
-    InteractionOrder -> {QED, 2},
+    InteractionOrder -> {{NP, 1}, {QED, 1}},
     Description      -> "Quartic coupling PhiI2Y3bar PhiI2Y3 Phibar Phi (SU(2) invariant P2)"
   },
 
@@ -139,7 +139,7 @@ M$Parameters = {
     ParameterType    -> Internal,
     Value            -> RlambdaPhiI2Y3PhiI2Y3 + I*IlambdaPhiI2Y3PhiI2Y3,
     ComplexParameter -> True,
-    InteractionOrder -> {QED, 2},
+    InteractionOrder -> {{NP, 1}, {QED, 1}},
     Description      -> "Quartic coupling PhiI2Y3 PhiI2Y3 Phibar Phibar"
   },
 

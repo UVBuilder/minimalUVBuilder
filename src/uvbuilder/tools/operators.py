@@ -558,11 +558,10 @@ class Operator:
         sector, block = self.sector, SECTOR_BLOCK[self.sector]
         chunk: Dict[str, list] = {f'{sector}Terms': [interaction] if term else [],
                                   'Parameters': []}
-        # SM convention: QED order = (number of fields) - 2, i.e. Yukawas and
-        # scalar cubics {QED, 1}, quartics {QED, 2}; bilinears get none (they
-        # only enter mass terms, never a vertex). MG5 rejects order-less couplings.
+        # coupling orders: docs/conventions.md
         n_fields = len(self.multiplets)
-        order = f'{{QED, {n_fields - 2}}}' if n_fields > 2 else None
+        n_higgs = sum(m in (HiggsDoublet, HiggsDoublet.conjugateMultiplet) for m in self.multiplets)
+        order = None if n_fields == 2 else '{{NP, 1}, {QED, 1}}' if n_higgs == 2 else '{NP, 1}'
         # Hermitian operators and fermion masses have real couplings; the others are
         # complex, written as real External parts and an Internal complex parameter
         fermion_mass = n_fields == 2 and not isinstance(self.multiplets[0].rep.spin, Scalar)

@@ -352,12 +352,20 @@ class TestParameters:
         frm = _sddm_frm()
         params = frm.get_parameters()
         blocks = dict(re.findall(r'(\w+) == \{(.*?)\n\s*\}', params, re.S))
-        # Yukawas (3 fields, complex couplings): {QED, 1}; bilinears (mass terms only): no order
-        assert 'InteractionOrder -> {QED, 1}' in blocks['yDuS0']
-        assert 'InteractionOrder -> {QED, 1}' in blocks['yDdS0']
+        # Yukawas: {NP, 1}; bilinears (mass terms only): no order
+        assert 'InteractionOrder -> {NP, 1}' in blocks['yDuS0']
+        assert 'InteractionOrder -> {NP, 1}' in blocks['yDdS0']
         assert 'RyDuS0' in blocks and 'IyDuS0' in blocks
         assert 'InteractionOrder' not in blocks['MDuDd']
         assert 'InteractionOrder' not in blocks['MS0']
+
+    def test_portal_quartics_also_carry_qed_1(self):
+        # two Higgs fields: QED 1 cancels the QED -1 of the vev in the h X X vertex
+        from tests.test_fill_script import EXAMPLES, _models
+        params = _models(EXAMPLES / 'idm')['idm_1'].get_parameters()
+        blocks = dict(re.findall(r'(\w+) == \{(.*?)\n\s*\}', params, re.S))
+        for name in ('lambdaPhiI2Y3PhiI2Y3', 'lambdaPhiI2Y3PhiI2Y3barP1', 'lambdaPhiI2Y3PhiI2Y3barP2'):
+            assert 'InteractionOrder -> {{NP, 1}, {QED, 1}}' in blocks[name]
 
     def test_mixing_matrix_blocks(self):
         frm = _sddm_frm()
